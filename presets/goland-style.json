@@ -3,17 +3,17 @@
   "name": "im Theme Collection",
   "format": "Reference checklist; this is not an Orca settings import file.",
   "appearance": {
-    "ideFont": "Inter Variable (or Inter, depending on the installed font name)",
+    "ideFont": "Inter (im-adarsh.jetbrains-themes), bundled with the plugin",
     "leftSidebarAppearance": "Default",
     "windowBlur": false
   },
   "editor": {
-    "fontFamily": "JetBrains Mono",
+    "fontFamily": "JetBrains Mono (im-adarsh.jetbrains-themes)",
     "minimap": false,
     "wordWrap": true
   },
   "terminal": {
-    "fontFamily": "JetBrains Mono",
+    "fontFamily": "JetBrains Mono (im-adarsh.jetbrains-themes)",
     "fontSize": 14,
     "fontWeight": 400,
     "boldFontWeight": 700,

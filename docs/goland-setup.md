@@ -36,13 +36,13 @@ A blank override field inherits the selected theme. Native color input swatches 
 
 JetBrains documents Inter as its interface font and JetBrains Mono as its editor font: [official typography guide](https://plugins.jetbrains.com/docs/intellij/typography.html).
 
-Install [Inter](https://github.com/rsms/inter) and [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono) through their official packages. On macOS, install the font files in Font Book for the current user. On Windows, use the font file's Install action; on Linux, use your desktop's font manager or user font directory. Restart Orca if newly installed fonts are missing.
+Collection 2.5.0 (Orca 1.4.253+) bundles [Inter](https://github.com/rsms/inter) and [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono) as variable WOFF2 fonts, so there is nothing to install. Orca lists them with the plugin id, for example **JetBrains Mono (im-adarsh.jetbrains-themes)**. On older Orca, install both through their official packages instead.
 
 | Orca setting | Suggested starting value |
 |---|---|
-| IDE Font | Inter Variable or Inter, as named by your installed font |
-| Editor Font Family | JetBrains Mono |
-| Terminal Font | JetBrains Mono |
+| IDE Font | Inter (im-adarsh.jetbrains-themes) |
+| Editor Font Family | JetBrains Mono (im-adarsh.jetbrains-themes) |
+| Terminal Font | JetBrains Mono (im-adarsh.jetbrains-themes) |
 | Terminal Font Size | 14 px |
 | Font Weight / Bold Font Weight | 400 / 700 |
 | Line Height | 1.2 |
@@ -61,9 +61,9 @@ The plugin supplies Mod+Alt+1 for Project, Mod+Alt+9 for Version Control, and Mo
 
 ## What travels with the marketplace
 
-The theme files, navigation commands/shortcuts, and setup panel install together. Fonts must exist on each operating system. Host preferences remain separate. `presets/goland-style.json` is a reusable reference checklist; it is not accepted by Orca as a global-settings import.
+The theme files, navigation commands/shortcuts, and setup panel install together. Inter and JetBrains Mono travel with the plugin on Orca 1.4.253+. Host preferences remain separate. `presets/goland-style.json` is a reusable reference checklist; it is not accepted by Orca as a global-settings import.
 
-Orca's built-in security styling remains on plugin installation and consent dialogs. The installed 1.4.245 theme API does not expose Go syntax highlighting, global padding, global toolbar icons, or GoLand `.icls` imports. Separate file-icon packages use its supported 1.4.245 API; see [developer setup](developer-kit.md).
+Orca's built-in security styling remains on plugin installation and consent dialogs. Code colors follow JetBrains schemes through `tokenColors`; the theme API does not expose global padding, global toolbar icons, or GoLand `.icls` imports. Separate file-icon packages use its supported 1.4.245 API; see [developer setup](developer-kit.md).
 
 ## Expanded collection (1.7.0)
 

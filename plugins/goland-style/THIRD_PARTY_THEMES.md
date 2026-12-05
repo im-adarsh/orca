@@ -24,3 +24,11 @@ The package MIT license is in `licenses/Shiki-Themes-MIT.txt`. Additional origin
 | SynthWave 84 | https://github.com/robb0wen/synthwave-vscode | licenses/popular-themes/robb0wen--synthwave-vscode.txt |
 | Dark Plus | https://github.com/microsoft/vscode | licenses/popular-themes/microsoft--vscode.txt |
 | Light Plus | https://github.com/microsoft/vscode | licenses/popular-themes/microsoft--vscode.txt |
+
+## Bundled fonts
+
+The modern package bundles **JetBrains Mono** (variable, from `JetBrains/JetBrainsMono` commit `02bb50b`) and **Inter** (variable, from `rsms/inter` v4.1) as WOFF2. Both are under the SIL Open Font License 1.1; see `licenses/JetBrainsMono-OFL.txt` and `licenses/Inter-OFL.txt`. File hashes are in `provenance/fonts.json`.
+
+## Code colors
+
+The 13 original palettes take their code colors from JetBrains' Apache-2.0 editor schemes in `JetBrains/intellij-community` (Islands Dark, Dark, Light, Darcula, Default and High contrast). The 26 popular palettes take theirs from each theme's own `tokenColors` in `@shikijs/themes` 4.5.0. Colors below 3:1 on the editor are lightened or darkened until Orca keeps them. The pinned values are in `presets/syntax-sources.json`.

@@ -9,7 +9,7 @@
       "source": {
         "kind": "git",
         "url": "https://github.com/im-adarsh/orca.git",
-        "ref": "v1.8.1",
+        "ref": "v1.9.0",
         "path": "plugins/goland-style"
       },
       "description": "39 layered im IDE-inspired app and terminal palettes, with clear selection accents and a portable setup guide.",
@@ -18,6 +18,14 @@
         "appearance"
       ],
       "releases": [
+        {
+          "version": "2.5.0",
+          "commit": "a31e44343015cfe9d427cf5012db407d37baad7e",
+          "contentHash": "0f4e25f9632e6237d49eab4d642cfb0b1a6df59d5a48e576c2566a13046e6d7f",
+          "execution": "sandboxed-ui",
+          "minimumOrca": "1.4.253",
+          "name": "im Theme Collection"
+        },
         {
           "version": "2.4.1",
           "commit": "140979f771f8ae444866865170c51ce20c51667e",
@@ -65,7 +73,7 @@
       "source": {
         "kind": "git",
         "url": "https://github.com/im-adarsh/orca.git",
-        "ref": "v1.8.1",
+        "ref": "v1.9.0",
         "path": "plugins/jetbrains-icons"
       },
       "description": "Pinned Apache-licensed JetBrains New UI and Classic file icons, with light/dark choices and clearly identified original fallbacks.",
@@ -105,7 +113,7 @@
       "source": {
         "kind": "git",
         "url": "https://github.com/im-adarsh/orca.git",
-        "ref": "v1.8.1",
+        "ref": "v1.9.0",
         "path": "plugins/im-material-icons"
       },
       "description": "Material file icons with shared assets and distinct light/dark mappings.",
@@ -129,7 +137,7 @@
       "source": {
         "kind": "git",
         "url": "https://github.com/im-adarsh/orca.git",
-        "ref": "v1.8.1",
+        "ref": "v1.9.0",
         "path": "plugins/mrs-panel-modern"
       },
       "description": "Right-sidebar merge request panel prototype with clearly labelled sample content.",
