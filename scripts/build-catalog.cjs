@@ -33,6 +33,6 @@ const entries = packages.map(([relative, categories]) => {
 });
 fs.writeFileSync(catalogPath, JSON.stringify({
   $schema: 'https://raw.githubusercontent.com/stablyai/orca/main/docs/schemas/plugins/orca-catalog.v2.schema.json',
-  catalogVersion: 2, name: 'Adarsh Orca Marketplace', owner: 'im-adarsh', plugins: entries
+  catalogVersion: 2, name: 'IM Orca Marketplace', owner: 'im-adarsh', plugins: entries
 }, null, 2) + '\n');
 console.log('Generated ' + entries.length + ' pinned catalog entries for ' + ref + '. Existing releases retain their hashes.');
