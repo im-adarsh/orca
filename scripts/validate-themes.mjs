@@ -3,7 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
-const manifest = JSON.parse(fs.readFileSync(path.join(root, 'orca-plugin.json'), 'utf8'));
+const manifest = JSON.parse(fs.readFileSync(path.join(root, 'legacy-orca-plugin.json'), 'utf8'));
 // Orca 1.4.244 document-theme renderer validates every one of these pairs.
 export const textPairs = [
   ['background', 'foreground'], ['background', 'muted-foreground'],

@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
 const root = path.resolve(import.meta.dirname, '..');
 const read = p => JSON.parse(fs.readFileSync(path.join(root,p),'utf8'));
-const manifest = read('orca-plugin.json');
+const manifest = read('legacy-orca-plugin.json');
 assert(!manifest.contributes.themes.some(t => t.id === 'islands-darcula'), 'Consolidate the redundant Darcula variant');
 for (const family of ['themes','terminalThemes']) {
   const entries = manifest.contributes[family];
