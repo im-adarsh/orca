@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.9.3 — 2026-12-05
+
+- Rename the marketplace from "Adarsh Orca Marketplace" to "IM Orca Marketplace" (catalog, legacy index, README and the im Theme Setup panel; theme collection 2.5.2).
+
 ## 1.9.2 — 2026-12-05
 
 - Remove the MRs Panel Prototype from the repository, the catalog and the legacy marketplace index. Already installed copies keep working until uninstalled; earlier releases stay pinned in the community catalog's history.

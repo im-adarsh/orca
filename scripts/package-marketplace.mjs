@@ -10,7 +10,7 @@ manifest.manifestVersion=2;
 // 1.4.253 is the first release that loads plugin fonts.
 manifest.engines.orca='>=1.4.253';
 // Reserve a higher version so an upgraded host can migrate from the legacy build.
-manifest.version='2.5.1';
+manifest.version='2.5.2';
 manifest.license='MIT';
 // Bundled so each laptop gets the JetBrains fonts without a manual install; Orca namespaces them by plugin id.
 manifest.contributes.fonts=[
