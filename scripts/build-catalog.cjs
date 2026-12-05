@@ -11,7 +11,8 @@ const previous = fs.existsSync(catalogPath) ? JSON.parse(fs.readFileSync(catalog
 const packages = [
   ['plugins/goland-style', ['themes', 'appearance']],
   ['plugins/jetbrains-icons', ['icons', 'appearance']],
-  ['plugins/im-material-icons', ['icons', 'appearance']]
+  ['plugins/im-material-icons', ['icons', 'appearance']],
+  ['plugins/herdr-style', ['themes', 'appearance']]
 ];
 const entries = packages.map(([relative, categories]) => {
   if (execFileSync('git', ['status', '--porcelain', '--', relative], {cwd: root, encoding: 'utf8'}).trim() ||
@@ -20,7 +21,8 @@ const entries = packages.map(([relative, categories]) => {
   }
   const folder = path.join(root, relative);
   const manifest = JSON.parse(fs.readFileSync(path.join(folder, 'orca-plugin.json')));
-  const id = manifest.publisher + '.' + manifest.id;
+  // Orca names a plugin by its repository owner; `publisher` is deprecated and may be absent.
+  const id = (manifest.publisher || 'im-adarsh') + '.' + manifest.id;
   const older = previous.find(entry => entry.id === id)?.releases || [];
   const contentHash = hashPluginTree(folder).hash;
   const existing = older.find(release => release.version === manifest.version);

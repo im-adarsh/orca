@@ -11,7 +11,7 @@ Requires **Orca 1.4.244 or newer**; the JetBrains chrome, code colors and bundle
 - **Git URL:** `https://github.com/im-adarsh/orca.git`
 - **Git ref:** `main`
 
-Add the source, install **im Theme Collection**, review it, and enable it. The catalog pins the plugin to immutable release `v1.9.3`. The same packages are also listed in Orca's **community** catalog (labelled *Community · unreviewed*): search for them in Orca's plugin browser, or see [orca.dev/plugins/im-adarsh/orca](https://orca.dev/plugins/im-adarsh/orca). Public downloads use HTTPS, so a GitHub SSH key is unnecessary. This is a personal marketplace published by `im-adarsh`.
+Add the source, install **im Theme Collection**, review it, and enable it. The catalog pins the plugin to immutable release `v1.10.0`. The same packages are also listed in Orca's **community** catalog (labelled *Community · unreviewed*): search for them in Orca's plugin browser, or see [orca.dev/plugins/im-adarsh/orca](https://orca.dev/plugins/im-adarsh/orca). Public downloads use HTTPS, so a GitHub SSH key is unnecessary. This is a personal marketplace published by `im-adarsh`.
 
 Already added the source? Refresh it before updating. The development Git remote remains SSH. Direct installation also works with **Install plugin → Git URL**: `https://github.com/im-adarsh/orca.git#v1.8.1`. For **Local folder**, supply an absolute filesystem path to this checkout, not a Git URL.
 
@@ -22,6 +22,12 @@ If Install says “Could not prepare this plugin for review,” follow [the inst
 The current source removes **Developer Commands** and **Agent Profiles**, including their launcher, presets, panel sources, and dedicated tooling. The theme collection now contributes only **im Theme Setup** and requests no workspace or terminal permissions. Refresh your marketplace source and update the theme package to remove them from an older installation.
 
 The newer catalog includes **im Studio File Icons** (JetBrains-style, four variants), gated to **Orca 1.4.245+**. Install **Excalidraw** from Orca’s official catalog; personal catalogs cannot list official plugin identities. The current validation uses installed Orca 1.4.245, which supports file-icon themes; previous release evidence used 1.4.244. See [developer setup, compatibility, and verification](docs/developer-kit.md).
+
+## herdr-style themes
+
+**im Herdr-style Themes** (Orca 1.4.253+) brings [herdr](https://github.com/ogulcancelik/herdr)'s look to Orca. It has 17 themes from herdr's built-in palettes: Catppuccin Mocha/Latte, Tokyo Night/Day, Dracula, Nord, Gruvbox dark/light, One Dark/Light, Solarized dark/light, Kanagawa/Lotus, Rosé Pine/Dawn and Vesper. The sidebar, tabs, panes and editor share one surface, with thin dividers and the accent on the active tab and focus rings. It bundles JetBrains Mono, is content-only (no approval prompt), and is not affiliated with herdr.
+
+Pick the same `im-herdr-…` name for app and terminal, then apply [the herdr setup checklist](presets/herdr-setup.json): JetBrains Mono for the IDE font too, Inactive Pane Opacity 80% (Orca has no focused-pane outline), Window Blur off, Default sidebar. Orca's corner radius and pane borders are fixed by Orca; no theme can change them. Details: [plugins/herdr-style](plugins/herdr-style/README.md).
 
 ## Pick a family
 
@@ -100,7 +106,7 @@ The collection now contains **39 matched app/terminal pairs**. The 26 additions 
 
 REA inspected the pinned shipped theme modules; Superdesign proposed the palette directions. All palettes now have stronger structural shades and hue-tinted selection fills that do not rely on a preview-only stripe. The preview supports grouped search. Source editor backgrounds and mode identities remain intact; text and information-bearing terminal colors are adapted for readability. Since 2.5.0 they also carry each source theme's own code colors; native pane geometry is not installed.
 
-Use `npm run generate:themes` followed by `npm run package:marketplace` to rebuild offline. The generated modern collection is version **2.5.2**; the legacy manifest is **1.9.3**, and the legacy `orca-marketplace.json` listing stays on `v1.8.1` for Orca 1.4.244. Package and original-author notices are included in [THIRD_PARTY_THEMES.md](THIRD_PARTY_THEMES.md) and `licenses/`. The catalog pins release `v1.9.3`. The collection's source manifest is `legacy-orca-plugin.json`, not a root `orca-plugin.json`, so Orca's community directory lists the packages from `orca-catalog.json`. Code is MIT ([LICENSE](LICENSE)); third-party palettes, icons and fonts keep their own licences.
+Use `npm run generate:themes` followed by `npm run package:marketplace` to rebuild offline. The generated modern collection is version **2.5.2**; the legacy manifest is **1.9.3**, and the legacy `orca-marketplace.json` listing stays on `v1.8.1` for Orca 1.4.244. Package and original-author notices are included in [THIRD_PARTY_THEMES.md](THIRD_PARTY_THEMES.md) and `licenses/`. The catalog pins release `v1.10.0`. The collection's source manifest is `legacy-orca-plugin.json`, not a root `orca-plugin.json`, so Orca's community directory lists the packages from `orca-catalog.json`. Code is MIT ([LICENSE](LICENSE)); third-party palettes, icons and fonts keep their own licences.
 
 The 1.8.1 / modern 2.4.1 correction restores subdued surfaces and stronger theme-colored selection fills. [Selected-item previews](previews/selected-items.png) show the paired native host patch: active tabs, tools and worktrees follow each theme’s accent. Those native styles and the zero-tint sidebar fix require an updated Orca host; a theme ZIP cannot install them. See [the review and exact REA capture](docs/popular-themes.md#selected-items-correction-181--241).
 
