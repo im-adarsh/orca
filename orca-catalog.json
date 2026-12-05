@@ -9,7 +9,7 @@
       "source": {
         "kind": "git",
         "url": "https://github.com/im-adarsh/orca.git",
-        "ref": "v1.9.3",
+        "ref": "v1.10.0",
         "path": "plugins/goland-style"
       },
       "description": "39 layered im IDE-inspired app and terminal palettes, with clear selection accents and a portable setup guide.",
@@ -89,7 +89,7 @@
       "source": {
         "kind": "git",
         "url": "https://github.com/im-adarsh/orca.git",
-        "ref": "v1.9.3",
+        "ref": "v1.10.0",
         "path": "plugins/jetbrains-icons"
       },
       "description": "Pinned Apache-licensed JetBrains New UI and Classic file icons, with light/dark choices and clearly identified original fallbacks.",
@@ -129,7 +129,7 @@
       "source": {
         "kind": "git",
         "url": "https://github.com/im-adarsh/orca.git",
-        "ref": "v1.9.3",
+        "ref": "v1.10.0",
         "path": "plugins/im-material-icons"
       },
       "description": "Material file icons with shared assets and distinct light/dark mappings.",
@@ -145,6 +145,30 @@
           "execution": "data",
           "minimumOrca": "1.4.245",
           "name": "im Material File Icons"
+        }
+      ]
+    },
+    {
+      "id": "im-adarsh.herdr-style",
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/im-adarsh/orca.git",
+        "ref": "v1.10.0",
+        "path": "plugins/herdr-style"
+      },
+      "description": "17 flat, single-surface app and terminal themes from herdr's built-in palettes, with an accent tab underline and bundled JetBrains Mono. Not affiliated with herdr.",
+      "categories": [
+        "themes",
+        "appearance"
+      ],
+      "releases": [
+        {
+          "version": "1.0.0",
+          "commit": "861b4ce959c914e50240615d60c3a88530feee4e",
+          "contentHash": "f72d31fed1977dc5248bdcff7533d946886fee08597f09e2e14c5ad5abdb5041",
+          "execution": "data",
+          "minimumOrca": "1.4.253",
+          "name": "im Herdr-style Themes"
         }
       ]
     }
