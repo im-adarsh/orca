@@ -13,7 +13,7 @@ try {
     resolveDir: path.resolve(newer), loader: 'ts'
   }, bundle: true, platform: 'node', format: 'cjs', outfile: path.join(temp, 'parser.cjs')});
   const newerParser = require(path.join(temp, 'parser.cjs'));
-  const legacy = JSON.parse(fs.readFileSync(path.join(root, 'orca-plugin.json')));
+  const legacy = JSON.parse(fs.readFileSync(path.join(root, 'legacy-orca-plugin.json')));
   for (const [name, parser] of [['shipped Orca', stockParser], ['newer Orca', newerParser]]) {
     const result = parser.parsePluginManifest(legacy);
     assert(result.ok, `${name} rejects root package: ${result.error}`);

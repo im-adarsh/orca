@@ -15,7 +15,7 @@ const { parsePluginManifest } = hostModule(api,'manifest/plugin-manifest','plugi
 const { parsePluginAppThemeArtifact } = hostModule(api,'artifacts/plugin-theme-artifact','plugin-theme-artifact');
 const { parsePluginTerminalThemeArtifact } = hostModule(api,'artifacts/plugin-terminal-theme-artifact','plugin-terminal-theme-artifact');
 const { pluginMarketplaceSchema } = hostModule(api,'catalog/plugin-marketplace','plugin-marketplace');
-const manifest = JSON.parse(fs.readFileSync(path.join(root, 'orca-plugin.json'), 'utf8'));
+const manifest = JSON.parse(fs.readFileSync(path.join(root, 'legacy-orca-plugin.json'), 'utf8'));
 const parsed = parsePluginManifest(manifest);
 if (!parsed.ok) throw new Error(parsed.error);
 pluginMarketplaceSchema.parse(JSON.parse(fs.readFileSync(path.join(root, 'orca-marketplace.json'), 'utf8')));

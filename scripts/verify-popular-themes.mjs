@@ -5,7 +5,7 @@ import crypto from 'node:crypto';
 import {gunzipSync} from 'node:zlib';
 const root=path.resolve(import.meta.dirname,'..');
 const read=p=>JSON.parse(fs.readFileSync(path.join(root,p),'utf8'));
-const manifest=read('orca-plugin.json');
+const manifest=read('legacy-orca-plugin.json');
 const expected=['dracula','one-dark-pro','one-light','catppuccin-mocha','catppuccin-latte','tokyo-night','nord','github-dark','github-light','gruvbox-dark','gruvbox-light','solarized-dark','solarized-light','rose-pine','rose-pine-dawn','night-owl','night-owl-light','ayu-dark','ayu-light','monokai','kanagawa-wave','kanagawa-lotus','material-theme-palenight','synthwave-84','dark-plus','light-plus'].map(n=>'im-'+n);
 assert.equal(manifest.contributes.themes.length,39,'All 26 additions plus 13 existing themes must be registered');
 const input=read('presets/popular-theme-palettes.json');

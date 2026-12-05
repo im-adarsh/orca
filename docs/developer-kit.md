@@ -6,12 +6,12 @@ Developer Commands and Agent Profiles have been removed from the source and gene
 
 ## Package layout
 
-- `orca-plugin.json` and `orca-marketplace.json` retain the 1.4.244-compatible theme collection.
+- `legacy-orca-plugin.json` is the theme collection's source manifest (format 1). It is not at the root, so Orca's community directory reads `orca-catalog.json`. `orca-marketplace.json` keeps 1.4.244 users on the immutable `v1.8.1` tag.
 - `plugins/goland-style/` is generated from the same theme/setup source for the newer manifest field names and icon identifiers. Do not edit generated files directly.
 - `plugins/jetbrains-icons/` is a separate data-only package, with four icon variants.
 - `orca-catalog.json` pins the committed release packages. Historical release hashes remain unchanged.
 
-JetBrains File Icons require Orca 1.4.245+. Excalidraw belongs to Orca’s official catalog; listing its reserved identity in a personal catalog causes Orca to reject the source. The installed host checked was 1.4.244; see [compatibility observations](developer-compatibility.json). Existing developer-kit JSON evidence records historical tests of the removed panels and is retained for provenance.
+im Studio File Icons (JetBrains-style) require Orca 1.4.245+. Excalidraw belongs to Orca’s official catalog; listing its reserved identity in a personal catalog causes Orca to reject the source. The installed host checked was 1.4.244; see [compatibility observations](developer-compatibility.json). Existing developer-kit JSON evidence records historical tests of the removed panels and is retained for provenance.
 
 ## Validation and packaging
 

@@ -53,7 +53,7 @@ assert.equal(new Set(input.map(t=>t.id)).size,26,'Expected 26 distinct inputs');
 for(const source of input){assert(/^im-[a-z0-9-]+$/.test(source.id),'Unsafe theme id');assert(['dark','light'].includes(source.mode),'Invalid source mode');}
 assert.deepEqual(directions.map(t=>t.id).sort(),input.map(t=>t.id).sort(),'Superdesign must cover every source');
 for(const spec of directions)for(const key of ['accent','sidebar','card','popover','selection'])assert(/^#[\da-f]{6}$/i.test(spec[key]),spec.id+': invalid design '+key);
-const manifest=read('orca-plugin.json');
+const manifest=read('legacy-orca-plugin.json');
 const originals=read('presets/original-theme-palettes.json').themes;
 const additions=new Set(input.map(t=>t.id));
 const entries=manifest.contributes.themes.filter(t=>!additions.has(t.id));
@@ -124,14 +124,14 @@ for(const source of [
 }
 manifest.contributes.themes=entries;
 manifest.contributes.terminalThemes=entries.map(t=>({id:t.id+'-terminal',label:t.label,path:t.path.replace('.json','-terminal.json')}));
-manifest.version='1.9.0';manifest.description=`${entries.length} layered im IDE-inspired app and terminal palettes, with clear selection accents and a portable setup guide.`;
-write('orca-plugin.json',manifest);
+manifest.version='1.9.1';manifest.description=`${entries.length} layered im IDE-inspired app and terminal palettes, with clear selection accents and a portable setup guide.`;
+write('legacy-orca-plugin.json',manifest);
 const profile=read('presets/goland-style.json');profile.themePairs=entries.map(e=>({app:e.label,terminal:e.label,mode:read(e.path).base}));write('presets/goland-style.json',profile);
 const palettes=entries.map(e=>({id:e.id,name:e.label,family:input.find(s=>s.id===e.id)?.family||'Originals',...read(e.path),terminal:read(e.path.replace('.json','-terminal.json')).terminal}));
 const panelPath=path.join(root,'setup/index.html');
 let panel=fs.readFileSync(panelPath,'utf8');
 panel=panel.replace(/(<script id="palettes" type="application\/json">)[\s\S]*?(<\/script>)/,(_,a,b)=>a+JSON.stringify(palettes)+b).replace(/(<script id="preset-data" type="application\/json">)[\s\S]*?(<\/script>)/,(_,a,b)=>a+JSON.stringify(profile)+b);
-panel=panel.replace(/Marketplace · [\d.]+/,'Marketplace · 1.9.0').replace('Thirteen distinct palette pairs',entries.length+' distinct palette pairs');
+panel=panel.replace(/Marketplace · [\d.]+/,'Marketplace · 1.9.1').replace('Thirteen distinct palette pairs',entries.length+' distinct palette pairs');
 pending.set('setup/index.html',panel);
 write('docs/popular-theme-adaptations.json',{schemaVersion:1,notes:'Source editor surfaces retained; structural shades, accents and text adapted to host contrast. Missing terminal colors are explicit fallbacks. ANSI black/white preserved. Code colors: originals use pinned JetBrains editor schemes, popular themes their source tokenColors (presets/syntax-sources.json), lifted to 3:1 where needed.',themes:adaptations});
 for(const [file,contents]of pending)fs.writeFileSync(path.join(root,file),contents);
