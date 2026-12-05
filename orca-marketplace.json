@@ -15,19 +15,6 @@
         "appearance",
         "keybindings"
       ]
-    },
-    {
-      "id": "im-adarsh.mrs-panel",
-      "source": {
-        "kind": "git",
-        "url": "https://github.com/im-adarsh/orca.git",
-        "ref": "mrs-panel-v0.1.1"
-      },
-      "description": "MRs right-sidebar prototype: sample data, repository grouping, filter chips and session-only presets. Live provider connections and review sessions are unavailable.",
-      "categories": [
-        "developer-tools",
-        "prototype"
-      ]
     }
   ]
 }
