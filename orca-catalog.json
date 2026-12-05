@@ -9,7 +9,7 @@
       "source": {
         "kind": "git",
         "url": "https://github.com/im-adarsh/orca.git",
-        "ref": "v1.9.0",
+        "ref": "v1.9.1",
         "path": "plugins/goland-style"
       },
       "description": "39 layered im IDE-inspired app and terminal palettes, with clear selection accents and a portable setup guide.",
@@ -18,6 +18,14 @@
         "appearance"
       ],
       "releases": [
+        {
+          "version": "2.5.1",
+          "commit": "48e7f6c4c1fb865ff50a84603626438cb57b6b08",
+          "contentHash": "a69b653261468de750299d2435f6313c2d0600b64ea03c251c7e9dba276831b6",
+          "execution": "sandboxed-ui",
+          "minimumOrca": "1.4.253",
+          "name": "im Theme Collection"
+        },
         {
           "version": "2.5.0",
           "commit": "a31e44343015cfe9d427cf5012db407d37baad7e",
@@ -73,7 +81,7 @@
       "source": {
         "kind": "git",
         "url": "https://github.com/im-adarsh/orca.git",
-        "ref": "v1.9.0",
+        "ref": "v1.9.1",
         "path": "plugins/jetbrains-icons"
       },
       "description": "Pinned Apache-licensed JetBrains New UI and Classic file icons, with light/dark choices and clearly identified original fallbacks.",
@@ -113,7 +121,7 @@
       "source": {
         "kind": "git",
         "url": "https://github.com/im-adarsh/orca.git",
-        "ref": "v1.9.0",
+        "ref": "v1.9.1",
         "path": "plugins/im-material-icons"
       },
       "description": "Material file icons with shared assets and distinct light/dark mappings.",
@@ -137,7 +145,7 @@
       "source": {
         "kind": "git",
         "url": "https://github.com/im-adarsh/orca.git",
-        "ref": "v1.9.0",
+        "ref": "v1.9.1",
         "path": "plugins/mrs-panel-modern"
       },
       "description": "Right-sidebar merge request panel prototype with clearly labelled sample content.",
@@ -146,6 +154,14 @@
         "prototype"
       ],
       "releases": [
+        {
+          "version": "0.2.2",
+          "commit": "48e7f6c4c1fb865ff50a84603626438cb57b6b08",
+          "contentHash": "4816958d833f78260b0a4d54808c0bf4bcf1be4dec45c67bb368877f0e7376ff",
+          "execution": "sandboxed-ui",
+          "minimumOrca": "1.4.245",
+          "name": "MRs Panel Prototype"
+        },
         {
           "version": "0.2.1",
           "commit": "04709c433dc764067c6bed82b4815b3c0954619b",
