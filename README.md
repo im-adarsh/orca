@@ -6,12 +6,12 @@ A marketplace with JetBrains-style file icons, and 39 matched app/terminal palet
 
 ## Install on any laptop
 
-Requires **Orca 1.4.244 or newer**. In **Settings → Plugins → Marketplace sources**, enter:
+Requires **Orca 1.4.244 or newer**; the JetBrains chrome, code colors and bundled fonts in collection **2.5.0** need **Orca 1.4.253 or newer** (older hosts keep 2.4.1). In **Settings → Plugins → Marketplace sources**, enter:
 
 - **Git URL:** `https://github.com/im-adarsh/orca.git`
 - **Git ref:** `main`
 
-Add the source, install **im Theme Collection**, review it, and enable it. The index pins the plugin to immutable release `v1.8.1`. Public downloads use HTTPS, so a GitHub SSH key is unnecessary. This is a personal marketplace published by `im-adarsh`.
+Add the source, install **im Theme Collection**, review it, and enable it. The catalog pins the plugin to immutable release `v1.9.0`. Public downloads use HTTPS, so a GitHub SSH key is unnecessary. This is a personal marketplace published by `im-adarsh`.
 
 Already added the source? Refresh it before updating. The development Git remote remains SSH. Direct installation also works with **Install plugin → Git URL**: `https://github.com/im-adarsh/orca.git#v1.8.1`. For **Local folder**, supply an absolute filesystem path to this checkout, not a Git URL.
 
@@ -51,16 +51,18 @@ Open the plugin's **im Theme Setup** panel for previews and the portable checkli
 1. Select an app theme in Appearance and the **same name** for its terminal theme. Enable separate light/dark terminal themes and use the slot matching the theme's mode.
 2. Set Background Opacity, Active Pane Opacity, and Inactive Pane Opacity to **100%**. Set Window Blur to **Off** and Left Sidebar Appearance to **Default**.
 3. Clear terminal Color Overrides in both modes. Blank fields inherit the palette; an empty picker can display black without overriding the theme.
-4. Install **Inter** and **JetBrains Mono** on each laptop. Select Inter/Inter Variable for the IDE, JetBrains Mono for editor and terminal.
+4. The collection bundles **Inter** and **JetBrains Mono**; nothing to install. Select **Inter (im-adarsh.jetbrains-themes)** for the IDE and **JetBrains Mono (im-adarsh.jetbrains-themes)** for editor and terminal.
 5. Optionally enable Chat → Match terminal interface.
 
 After updating, reselect the app and terminal themes to refresh saved colors. Start a fresh terminal if old TUI scrollback retains explicit background colors. See [the setup guide](docs/goland-setup.md) and [settings reference](presets/goland-style.json). The reference is a checklist; Orca cannot import it as global settings.
 
 ## What matches JetBrains
 
-The palettes adapt official JetBrains editor/console colors from [Islands](https://github.com/JetBrains/intellij-community/tree/master/platform/platform-resources/src/themes/islands), [New UI](https://github.com/JetBrains/intellij-community/tree/master/platform/platform-resources/src/themes/expUI), [Darcula](https://github.com/JetBrains/intellij-community/blob/master/platform/platform-resources/src/themes/darcula.theme.json), and [im-classic-light](https://github.com/JetBrains/intellij-community/blob/master/platform/platform-resources/src/themes/intellijlaf.theme.json). [Source identities and hashes](docs/palette-sources.json) record the inspected definitions. App surfaces use related shades for depth, adapted to the Orca theme contract. Some text and accent colors are adapted to Orca's enforced contrast thresholds. ANSI colors are terminal adaptations, not imported Go syntax highlighting.
+The palettes adapt official JetBrains editor/console colors from [Islands](https://github.com/JetBrains/intellij-community/tree/master/platform/platform-resources/src/themes/islands), [New UI](https://github.com/JetBrains/intellij-community/tree/master/platform/platform-resources/src/themes/expUI), [Darcula](https://github.com/JetBrains/intellij-community/blob/master/platform/platform-resources/src/themes/darcula.theme.json), and [im-classic-light](https://github.com/JetBrains/intellij-community/blob/master/platform/platform-resources/src/themes/intellijlaf.theme.json). [Source identities and hashes](docs/palette-sources.json) record the inspected definitions. App surfaces use related shades for depth, adapted to the Orca theme contract. Some text and accent colors are adapted to Orca's enforced contrast thresholds. Code colors come from the matching JetBrains editor scheme (Islands Dark, New UI Dark/Light, Darcula, IntelliJ Light, High contrast); ANSI colors are terminal adaptations.
 
-**These are palette adaptations.** Orca's public theme API cannot install Islands rounded pane geometry, Classic toolbars, global toolbar icon replacement, global fonts, or GoLand `.icls` editor schemes. Its security dialogs deliberately use built-in colors. Fonts and host preferences must be selected separately. The [UI compatibility notes](docs/ui-compatibility.md) explain the scope of each family.
+**What 2.5.0 adds (Orca 1.4.253+):** active tabs join the editor with an accent underline, the current workspace row uses the IDE selection fill, editor selection, links, diff tints and file-status colors follow JetBrains, and code uses JetBrains syntax colors. With **Match terminal** or **Tinted** left sidebar, Orca ignores the theme's current-row color.
+
+**These are still palette adaptations.** Orca's public theme API cannot install Islands rounded pane geometry, Classic toolbars, global toolbar icon replacement, or GoLand `.icls` editor schemes, and only colors code through Monaco's tokenizer. Its security dialogs deliberately use built-in colors. Bundled fonts and host preferences must be selected once in Settings. The [UI compatibility notes](docs/ui-compatibility.md) explain the scope of each family.
 
 ## Navigation
 
@@ -100,8 +102,10 @@ For local installation, choose **Settings → Plugins → Install plugin → Loc
 
 The collection now contains **39 matched app/terminal pairs**. The 26 additions cover Dracula, One, Catppuccin, Tokyo Night, Nord, GitHub, Gruvbox, Solarized, Rosé Pine, Night Owl, Ayu, Monokai, Kanagawa, Material Palenight, SynthWave ’84 and Default Plus. All names retain the `im-` prefix. See the [complete family list, installation notes and evidence](docs/popular-themes.md).
 
-REA inspected the pinned shipped theme modules; Superdesign proposed the palette directions. All palettes now have stronger structural shades and hue-tinted selection fills that do not rely on a preview-only stripe. The preview supports grouped search. Source editor backgrounds and mode identities remain intact; text and information-bearing terminal colors are adapted for readability. No syntax highlighting or native pane geometry is installed through these palette contributions.
+REA inspected the pinned shipped theme modules; Superdesign proposed the palette directions. All palettes now have stronger structural shades and hue-tinted selection fills that do not rely on a preview-only stripe. The preview supports grouped search. Source editor backgrounds and mode identities remain intact; text and information-bearing terminal colors are adapted for readability. Since 2.5.0 they also carry each source theme's own code colors; native pane geometry is not installed.
 
-Use `npm run generate:themes` followed by `npm run package:marketplace` to rebuild offline. The generated modern collection is version **2.4.1**; the legacy manifest is **1.7.0**. Package and original-author notices are included in [THIRD_PARTY_THEMES.md](THIRD_PARTY_THEMES.md) and `licenses/`. The marketplace index pins release `v1.8.1`.
+Use `npm run generate:themes` followed by `npm run package:marketplace` to rebuild offline. The generated modern collection is version **2.5.0**; the legacy manifest is **1.9.0**, and the legacy `orca-marketplace.json` listing stays on `v1.8.1` for Orca 1.4.244. Package and original-author notices are included in [THIRD_PARTY_THEMES.md](THIRD_PARTY_THEMES.md) and `licenses/`. The catalog pins release `v1.9.0`.
 
 The 1.8.1 / modern 2.4.1 correction restores subdued surfaces and stronger theme-colored selection fills. [Selected-item previews](previews/selected-items.png) show the paired native host patch: active tabs, tools and worktrees follow each theme’s accent. Those native styles and the zero-tint sidebar fix require an updated Orca host; a theme ZIP cannot install them. See [the review and exact REA capture](docs/popular-themes.md#selected-items-correction-181--241).
+
+The 1.9.0 / modern 2.5.0 update adopts Orca's newer theme tokens and font contributions: JetBrains tab underline and editor-joined active tab, workspace current-row fill, translucent editor selection, links, VCS file-status and diff colors, `tokenColors` from the pinned JetBrains schemes (popular themes keep their own source colors), and bundled Inter and JetBrains Mono. Sources and hashes: [syntax sources](presets/syntax-sources.json), [font sources](docs/font-sources.json).

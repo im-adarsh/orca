@@ -14,9 +14,20 @@ export const textPairs = [
   ['sidebar', 'sidebar-foreground'], ['sidebar-primary', 'sidebar-primary-foreground'],
   ['sidebar-accent', 'sidebar-accent-foreground'],
   ['worktree-sidebar', 'worktree-sidebar-foreground'],
-  ['worktree-sidebar-accent', 'worktree-sidebar-accent-foreground']
+  ['worktree-sidebar-accent', 'worktree-sidebar-accent-foreground'],
+  ['worktree-sidebar-active', 'worktree-sidebar-foreground'],
+  ['tab-active', 'tab-active-foreground'], ['tab-inactive', 'tab-inactive-foreground'],
+  ['tab-inactive', 'tab-active-foreground'], ['editor-surface', 'text-link']
 ];
-const rings = [['ring', 'background'], ['sidebar-ring', 'sidebar'], ['worktree-sidebar-ring', 'worktree-sidebar']];
+const rings = [['ring', 'background'], ['sidebar-ring', 'sidebar'], ['worktree-sidebar-ring', 'worktree-sidebar'],
+  ['tab-active-indicator', 'tab-active'], ['tab-active-indicator', 'sidebar']];
+// Tokens added for the JetBrains look (Orca plugin-theme-contrast-rules.ts); diff backgrounds only where a JetBrains scheme defines them.
+const gitStatuses = ['added', 'modified', 'deleted', 'renamed', 'untracked', 'copied', 'ignored'];
+export const jetbrainsTokens = ['worktree-sidebar-active', 'worktree-sidebar-active-border', 'tab-bar', 'tab-active',
+  'tab-active-foreground', 'tab-active-indicator', 'tab-inactive', 'tab-inactive-foreground', 'split-divider',
+  'split-divider-hover', 'text-link', 'editor-selection', ...gitStatuses.map(s => `git-decoration-${s}`),
+  'diff-added', 'diff-removed'].map(k => `--${k}`);
+const optionalTokens = ['--diff-added-background', '--diff-removed-background'];
 export const tokens = ['background', 'editor-surface', 'foreground', 'card', 'card-foreground',
   'popover', 'popover-foreground', 'primary', 'primary-foreground', 'secondary',
   'secondary-foreground', 'muted', 'muted-foreground', 'accent', 'accent-foreground',
@@ -74,8 +85,25 @@ for (const entry of apps) {
   if (!partner) continue;
   const terminal = load(partner.path);
   check(app.base === terminal.mode && entry.label === partner.label, `${entry.label}: matching labels and modes`);
-  check(Object.keys(t).length === tokens.length && tokens.every(k => k in t), `${entry.label}: all 37 public tokens`);
-  for (const [k, v] of Object.entries(t)) check(/^#[0-9a-f]{6}$/i.test(v), `${entry.label}: ${k} must be opaque hex`);
+  const expected = [...tokens, ...jetbrainsTokens];
+  check(expected.every(k => k in t) && Object.keys(t).every(k => expected.includes(k) || optionalTokens.includes(k)),
+    `${entry.label}: the 37 base tokens plus the JetBrains chrome tokens`);
+  for (const [k, v] of Object.entries(t)) check(k === '--editor-selection' ? /^#[0-9a-f]{8}$/i.test(v) : /^#[0-9a-f]{6}$/i.test(v),
+    `${entry.label}: ${k} must be ${k === '--editor-selection' ? 'translucent' : 'opaque'} hex`);
+  const sel = t['--editor-selection'], alpha = parseInt(sel.slice(7), 16) / 255;
+  check(alpha < 1, `${entry.label}: editor selection must stay translucent for find matches`);
+  for (const f of [1, 0.5]) {
+    const painted = '#' + rgb(t['--editor-surface']).map((v, i) => Math.round(v + (rgb(sel)[i] - v) * alpha * f).toString(16).padStart(2, '0')).join('');
+    check(contrast(painted, t['--foreground']) >= 4.5, `${entry.label}: selected text readable at ${f * 100}% selection opacity`);
+  }
+  for (const s of gitStatuses) check(contrast(t[`--git-decoration-${s}`], t['--sidebar']) >= 3, `${entry.label}: ${s} file status visible on the explorer`);
+  for (const k of optionalTokens) if (k in t) check(contrast(t[k], t['--foreground']) >= 4.5, `${entry.label}: text readable on ${k}`);
+  check(Array.isArray(app.tokenColors) && app.tokenColors.length > 0, `${entry.label}: JetBrains-style code colors`);
+  for (const rule of app.tokenColors ?? []) {
+    check(typeof rule.scope === 'string' && Object.keys(rule.settings).every(k => ['foreground', 'fontStyle'].includes(k)), `${entry.label}: tokenColors shape`);
+    check(contrast(rule.settings.foreground, t['--editor-surface']) >= 3, `${entry.label}: ${rule.scope} kept by Orca (3:1 on the editor)`);
+  }
+  check(fs.statSync(path.join(root, entry.path)).size <= 16 * 1024, `${entry.label}: theme file within Orca's 16 KiB limit`);
   for (const [bg, fg] of textPairs) {
     const ratio = contrast(t[`--${bg}`], t[`--${fg}`]);
     check(ratio >= 4.5, `${entry.label}: ${bg}/${fg} ${ratio.toFixed(2)} < 4.5 (Orca would drop tokens)`);

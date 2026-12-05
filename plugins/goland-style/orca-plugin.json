@@ -3,11 +3,11 @@
   "id": "jetbrains-themes",
   "publisher": "im-adarsh",
   "name": "im Theme Collection",
-  "version": "2.4.1",
+  "version": "2.5.0",
   "description": "39 layered im IDE-inspired app and terminal palettes, with clear selection accents and a portable setup guide.",
   "repository": "https://github.com/im-adarsh/orca",
   "engines": {
-    "orca": ">=1.4.245"
+    "orca": ">=1.4.253"
   },
   "pluginApi": 1,
   "contributes": {
@@ -445,6 +445,36 @@
         "command": "find-in-project",
         "key": "Mod+Alt+Shift+F",
         "when": "global"
+      }
+    ],
+    "fonts": [
+      {
+        "family": "JetBrains Mono",
+        "faces": [
+          {
+            "path": "fonts/JetBrainsMono-Variable.woff2",
+            "weight": "100 800"
+          },
+          {
+            "path": "fonts/JetBrainsMono-Italic-Variable.woff2",
+            "weight": "100 800",
+            "style": "italic"
+          }
+        ]
+      },
+      {
+        "family": "Inter",
+        "faces": [
+          {
+            "path": "fonts/InterVariable.woff2",
+            "weight": "100 900"
+          },
+          {
+            "path": "fonts/InterVariable-Italic.woff2",
+            "weight": "100 900",
+            "style": "italic"
+          }
+        ]
       }
     ]
   },

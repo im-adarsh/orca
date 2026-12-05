@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "license": "SIL Open Font License 1.1",
+  "fonts": [
+    {
+      "family": "JetBrains Mono",
+      "repository": "https://github.com/JetBrains/JetBrainsMono",
+      "ref": "02bb50b082dad9ef8a0f33ac393839202b760223",
+      "files": [
+        {
+          "upstreamPath": "fonts/webfonts/JetBrainsMono[wght].woff2",
+          "path": "fonts/JetBrainsMono-Variable.woff2",
+          "sha256": "31ec365b93e4bad6f202ce23352a56d01ca4462b2afc782ed2cf6fa42ca9ac0e"
+        },
+        {
+          "upstreamPath": "fonts/webfonts/JetBrainsMono-Italic[wght].woff2",
+          "path": "fonts/JetBrainsMono-Italic-Variable.woff2",
+          "sha256": "76a805b6ea613ce2e3973f1bac6fa29db23116b2881390b59247d22890844ecc"
+        }
+      ],
+      "licensePath": "licenses/JetBrainsMono-OFL.txt",
+      "licenseSha256": "30f0c136e3c88e422d0791acd97238870f9054a9729bc34cf2ff0d4ed8cac4ad"
+    },
+    {
+      "family": "Inter",
+      "repository": "https://github.com/rsms/inter",
+      "ref": "v4.1 (e3a3d4c57d5ecc01453a575621882a384c1995a3)",
+      "files": [
+        {
+          "upstreamPath": "docs/font-files/InterVariable.woff2",
+          "path": "fonts/InterVariable.woff2",
+          "sha256": "693b77d4f32ee9b8bfc995589b5fad5e99adf2832738661f5402f9978429a8e3"
+        },
+        {
+          "upstreamPath": "docs/font-files/InterVariable-Italic.woff2",
+          "path": "fonts/InterVariable-Italic.woff2",
+          "sha256": "e564f652916db6c139570fefb9524a77c4d48f30c92928de9db19b6b5c7a262a"
+        }
+      ],
+      "licensePath": "licenses/Inter-OFL.txt",
+      "licenseSha256": "262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a"
+    }
+  ]
+}

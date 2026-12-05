@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "notes": "Source editor surfaces retained; structural shades, accents and text adapted to host contrast. Missing terminal colors are explicit fallbacks. ANSI black/white preserved. No syntax-highlighting contribution implied.",
+  "notes": "Source editor surfaces retained; structural shades, accents and text adapted to host contrast. Missing terminal colors are explicit fallbacks. ANSI black/white preserved. Code colors: originals use pinned JetBrains editor schemes, popular themes their source tokenColors (presets/syntax-sources.json), lifted to 3:1 where needed.",
   "themes": [
     {
       "id": "islands-dark",
