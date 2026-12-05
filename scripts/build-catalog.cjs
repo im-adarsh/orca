@@ -11,8 +11,7 @@ const previous = fs.existsSync(catalogPath) ? JSON.parse(fs.readFileSync(catalog
 const packages = [
   ['plugins/goland-style', ['themes', 'appearance']],
   ['plugins/jetbrains-icons', ['icons', 'appearance']],
-  ['plugins/im-material-icons', ['icons', 'appearance']],
-  ['plugins/mrs-panel-modern', ['developer-tools', 'prototype']]
+  ['plugins/im-material-icons', ['icons', 'appearance']]
 ];
 const entries = packages.map(([relative, categories]) => {
   if (execFileSync('git', ['status', '--porcelain', '--', relative], {cwd: root, encoding: 'utf8'}).trim() ||

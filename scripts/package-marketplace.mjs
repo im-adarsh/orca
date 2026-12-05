@@ -30,12 +30,3 @@ fs.copyFileSync(path.join(root,'docs/popular-theme-sources.json'),path.join(out,
 fs.copyFileSync(path.join(root,'docs/font-sources.json'),path.join(out,'provenance/fonts.json'));
 console.log('Packaged modern catalog collection under plugins/goland-style; legacy-orca-plugin.json stays the format-1 source.');
 
-// Publish the same sample panel through both manifest generations.
-const mrsRoot=path.join(root,'plugins/mrs-panel'),mrsOut=path.join(root,'plugins/mrs-panel-modern');
-const mrs=JSON.parse(fs.readFileSync(path.join(mrsRoot,'orca-plugin.json'),'utf8'));
-mrs.manifestVersion=2;mrs.execution='sandboxed-ui';mrs.engines.orca='>=1.4.245';mrs.version='0.2.2';mrs.license='MIT';
-fs.rmSync(mrsOut,{recursive:true,force:true});fs.mkdirSync(path.join(mrsOut,'panel'),{recursive:true});
-fs.writeFileSync(path.join(mrsOut,'orca-plugin.json'),JSON.stringify(mrs,null,2)+'\n');
-fs.copyFileSync(path.join(mrsRoot,'panel/index.html'),path.join(mrsOut,'panel/index.html'));
-fs.writeFileSync(path.join(mrsOut,'README.md'),'# MRs Panel Prototype\n\nGenerated from ../mrs-panel for Orca 1.4.245+. Sample data and session-only filters; live providers, persistent filters and native review sessions are unavailable. Edit the source panel and run npm run package:marketplace.\n');
-console.log('Packaged modern MRs prototype; HTML matches the stock-compatible source.');
