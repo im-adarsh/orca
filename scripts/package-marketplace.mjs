@@ -23,7 +23,8 @@ for(const family of ['themes','terminalThemes'])for(const t of manifest.contribu
 fs.writeFileSync(path.join(out,'orca-plugin.json'),JSON.stringify(manifest,null,2)+'\n');
 for(const entry of [...manifest.contributes.themes,...manifest.contributes.terminalThemes,...manifest.contributes.panels]){const relative=entry.path||entry.entry;const dst=path.join(out,relative);fs.mkdirSync(path.dirname(dst),{recursive:true});fs.copyFileSync(path.join(root,relative),dst);if(relative==='setup/index.html')fs.writeFileSync(dst,fs.readFileSync(dst,'utf8').replace('Marketplace · '+JSON.parse(fs.readFileSync(path.join(root,'legacy-orca-plugin.json'),'utf8')).version,'Marketplace · '+manifest.version))}
 fs.cpSync(path.join(root,'fonts'),path.join(out,'fonts'),{recursive:true});
-fs.cpSync(path.join(root,'licenses'),path.join(out,'licenses'),{recursive:true});
+// herdr's licence belongs to plugins/herdr-style only.
+fs.cpSync(path.join(root,'licenses'),path.join(out,'licenses'),{recursive:true,filter:src=>!src.endsWith('herdr-Apache-2.0.txt')});
 fs.copyFileSync(path.join(root,'THIRD_PARTY_THEMES.md'),path.join(out,'THIRD_PARTY_THEMES.md'));
 fs.mkdirSync(path.join(out,'provenance'),{recursive:true});
 fs.copyFileSync(path.join(root,'docs/popular-theme-sources.json'),path.join(out,'provenance/themes.json'));

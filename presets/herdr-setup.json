@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "name": "herdr look for Orca",
+  "format": "Reference checklist; this is not an Orca settings import file.",
+  "checklist": [
+    { "setting": "App theme and terminal theme", "value": "the same im-herdr-… name (for example im-herdr-catppuccin)" },
+    { "setting": "IDE font", "value": "JetBrains Mono (im-adarsh.herdr-style)", "why": "herdr is all monospace" },
+    { "setting": "Editor and terminal font", "value": "JetBrains Mono (im-adarsh.herdr-style), 13 px, line height 1.2" },
+    { "setting": "Inactive Pane Opacity", "value": "80%", "why": "Orca has no focused-pane outline; dimming the others marks the focused pane" },
+    { "setting": "Active Pane Opacity and Background Opacity", "value": "100%" },
+    { "setting": "Window Blur", "value": "Off" },
+    { "setting": "Left Sidebar Appearance", "value": "Default", "why": "Match terminal and Tinted ignore the theme's current-row color" },
+    { "setting": "Terminal Color Overrides", "value": "Cleared in both light and dark modes" },
+    { "setting": "Cursor", "value": "Block, blink on" },
+    { "setting": "Editor minimap", "value": "Off" }
+  ]
+}

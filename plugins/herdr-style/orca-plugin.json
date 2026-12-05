@@ -1,0 +1,206 @@
+{
+  "manifestVersion": 2,
+  "id": "herdr-style",
+  "name": "im Herdr-style Themes",
+  "version": "1.0.0",
+  "execution": "data",
+  "description": "17 flat, single-surface app and terminal themes from herdr's built-in palettes, with an accent tab underline and bundled JetBrains Mono. Not affiliated with herdr.",
+  "license": "MIT AND Apache-2.0",
+  "repository": "https://github.com/im-adarsh/orca",
+  "engines": {
+    "orca": ">=1.4.253"
+  },
+  "contributes": {
+    "themes": [
+      {
+        "id": "herdr-catppuccin",
+        "path": "themes/herdr-catppuccin.json",
+        "title": "im-herdr-catppuccin"
+      },
+      {
+        "id": "herdr-catppuccin-latte",
+        "path": "themes/herdr-catppuccin-latte.json",
+        "title": "im-herdr-catppuccin-latte"
+      },
+      {
+        "id": "herdr-tokyo-night",
+        "path": "themes/herdr-tokyo-night.json",
+        "title": "im-herdr-tokyo-night"
+      },
+      {
+        "id": "herdr-tokyo-night-day",
+        "path": "themes/herdr-tokyo-night-day.json",
+        "title": "im-herdr-tokyo-night-day"
+      },
+      {
+        "id": "herdr-dracula",
+        "path": "themes/herdr-dracula.json",
+        "title": "im-herdr-dracula"
+      },
+      {
+        "id": "herdr-nord",
+        "path": "themes/herdr-nord.json",
+        "title": "im-herdr-nord"
+      },
+      {
+        "id": "herdr-gruvbox",
+        "path": "themes/herdr-gruvbox.json",
+        "title": "im-herdr-gruvbox"
+      },
+      {
+        "id": "herdr-gruvbox-light",
+        "path": "themes/herdr-gruvbox-light.json",
+        "title": "im-herdr-gruvbox-light"
+      },
+      {
+        "id": "herdr-one-dark",
+        "path": "themes/herdr-one-dark.json",
+        "title": "im-herdr-one-dark"
+      },
+      {
+        "id": "herdr-one-light",
+        "path": "themes/herdr-one-light.json",
+        "title": "im-herdr-one-light"
+      },
+      {
+        "id": "herdr-solarized",
+        "path": "themes/herdr-solarized.json",
+        "title": "im-herdr-solarized"
+      },
+      {
+        "id": "herdr-solarized-light",
+        "path": "themes/herdr-solarized-light.json",
+        "title": "im-herdr-solarized-light"
+      },
+      {
+        "id": "herdr-kanagawa",
+        "path": "themes/herdr-kanagawa.json",
+        "title": "im-herdr-kanagawa"
+      },
+      {
+        "id": "herdr-kanagawa-lotus",
+        "path": "themes/herdr-kanagawa-lotus.json",
+        "title": "im-herdr-kanagawa-lotus"
+      },
+      {
+        "id": "herdr-rose-pine",
+        "path": "themes/herdr-rose-pine.json",
+        "title": "im-herdr-rose-pine"
+      },
+      {
+        "id": "herdr-rose-pine-dawn",
+        "path": "themes/herdr-rose-pine-dawn.json",
+        "title": "im-herdr-rose-pine-dawn"
+      },
+      {
+        "id": "herdr-vesper",
+        "path": "themes/herdr-vesper.json",
+        "title": "im-herdr-vesper"
+      }
+    ],
+    "terminalThemes": [
+      {
+        "id": "herdr-catppuccin-terminal",
+        "path": "themes/herdr-catppuccin-terminal.json",
+        "title": "im-herdr-catppuccin"
+      },
+      {
+        "id": "herdr-catppuccin-latte-terminal",
+        "path": "themes/herdr-catppuccin-latte-terminal.json",
+        "title": "im-herdr-catppuccin-latte"
+      },
+      {
+        "id": "herdr-tokyo-night-terminal",
+        "path": "themes/herdr-tokyo-night-terminal.json",
+        "title": "im-herdr-tokyo-night"
+      },
+      {
+        "id": "herdr-tokyo-night-day-terminal",
+        "path": "themes/herdr-tokyo-night-day-terminal.json",
+        "title": "im-herdr-tokyo-night-day"
+      },
+      {
+        "id": "herdr-dracula-terminal",
+        "path": "themes/herdr-dracula-terminal.json",
+        "title": "im-herdr-dracula"
+      },
+      {
+        "id": "herdr-nord-terminal",
+        "path": "themes/herdr-nord-terminal.json",
+        "title": "im-herdr-nord"
+      },
+      {
+        "id": "herdr-gruvbox-terminal",
+        "path": "themes/herdr-gruvbox-terminal.json",
+        "title": "im-herdr-gruvbox"
+      },
+      {
+        "id": "herdr-gruvbox-light-terminal",
+        "path": "themes/herdr-gruvbox-light-terminal.json",
+        "title": "im-herdr-gruvbox-light"
+      },
+      {
+        "id": "herdr-one-dark-terminal",
+        "path": "themes/herdr-one-dark-terminal.json",
+        "title": "im-herdr-one-dark"
+      },
+      {
+        "id": "herdr-one-light-terminal",
+        "path": "themes/herdr-one-light-terminal.json",
+        "title": "im-herdr-one-light"
+      },
+      {
+        "id": "herdr-solarized-terminal",
+        "path": "themes/herdr-solarized-terminal.json",
+        "title": "im-herdr-solarized"
+      },
+      {
+        "id": "herdr-solarized-light-terminal",
+        "path": "themes/herdr-solarized-light-terminal.json",
+        "title": "im-herdr-solarized-light"
+      },
+      {
+        "id": "herdr-kanagawa-terminal",
+        "path": "themes/herdr-kanagawa-terminal.json",
+        "title": "im-herdr-kanagawa"
+      },
+      {
+        "id": "herdr-kanagawa-lotus-terminal",
+        "path": "themes/herdr-kanagawa-lotus-terminal.json",
+        "title": "im-herdr-kanagawa-lotus"
+      },
+      {
+        "id": "herdr-rose-pine-terminal",
+        "path": "themes/herdr-rose-pine-terminal.json",
+        "title": "im-herdr-rose-pine"
+      },
+      {
+        "id": "herdr-rose-pine-dawn-terminal",
+        "path": "themes/herdr-rose-pine-dawn-terminal.json",
+        "title": "im-herdr-rose-pine-dawn"
+      },
+      {
+        "id": "herdr-vesper-terminal",
+        "path": "themes/herdr-vesper-terminal.json",
+        "title": "im-herdr-vesper"
+      }
+    ],
+    "fonts": [
+      {
+        "family": "JetBrains Mono",
+        "faces": [
+          {
+            "path": "fonts/JetBrainsMono-Variable.woff2",
+            "weight": "100 800"
+          },
+          {
+            "path": "fonts/JetBrainsMono-Italic-Variable.woff2",
+            "weight": "100 800",
+            "style": "italic"
+          }
+        ]
+      }
+    ]
+  },
+  "capabilities": []
+}

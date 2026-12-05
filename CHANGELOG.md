@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.10.0 — 2026-12-05
+
+- Add **im Herdr-style Themes** 1.0.0: 17 flat, single-surface app/terminal themes from herdr's built-in palettes (pinned at herdr `e8d7d97`), JetBrains-style accent tab underline, bundled JetBrains Mono, and a herdr setup checklist (`presets/herdr-setup.json`).
+
 ## 1.9.3 — 2026-12-05
 
 - Rename the marketplace from "Adarsh Orca Marketplace" to "IM Orca Marketplace" (catalog, legacy index, README and the im Theme Setup panel; theme collection 2.5.2).
