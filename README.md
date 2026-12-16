@@ -66,6 +66,22 @@ The palettes adapt official JetBrains editor/console colors from [Islands](https
 
 **These are still palette adaptations.** Orca's public theme API cannot install Islands rounded pane geometry, Classic toolbars, global toolbar icon replacement, or GoLand `.icls` editor schemes, and only colors code through Monaco's tokenizer. Its security dialogs deliberately use built-in colors. Bundled fonts and host preferences must be selected once in Settings. The [UI compatibility notes](docs/ui-compatibility.md) explain the scope of each family.
 
+## Fonts
+
+The collection bundles Inter and JetBrains Mono, so Orca's font pickers list them as **Inter (im-adarsh.jetbrains-themes)** and **JetBrains Mono (im-adarsh.jetbrains-themes)** with nothing to install. **Selecting them is manual.** Orca keeps fonts as user settings and exposes no plugin API that writes them — `contributes.fonts` only offers a family to the pickers, and it applies once picked. Set these once, in Settings:
+
+| Orca setting | Value |
+|---|---|
+| Appearance → IDE Font | Inter (im-adarsh.jetbrains-themes) |
+| Editor → Font Family | JetBrains Mono (im-adarsh.jetbrains-themes) |
+| Editor → Font Size / Weight / Line Height | 13 / 400 / 1.2 |
+| Editor → Font Ligatures | Off |
+| Terminal → Font | JetBrains Mono (im-adarsh.jetbrains-themes) |
+| Terminal → Font Size / Weight / Bold / Line Height | 13 / 400 / 700 / 1.2 |
+| Terminal → Font Ligatures | Off |
+
+The **im Theme Setup** panel lists the same rows with copy buttons and, on Orca 1.4.257 or newer, shows the editor font Orca is actually using beside each one so a mismatch is visible. Orca reports no interface or terminal typography to plugins, so those rows are checked by eye. Values live in [`presets/goland-style.json`](presets/goland-style.json); see [the setup guide](docs/goland-setup.md).
+
 ## Navigation
 
 | Shortcut | Action |
@@ -108,7 +124,7 @@ The collection now contains **39 matched app/terminal pairs**. The 26 additions 
 
 REA inspected the pinned shipped theme modules; Superdesign proposed the palette directions. All palettes now have stronger structural shades and hue-tinted selection fills that do not rely on a preview-only stripe. The preview supports grouped search. Source editor backgrounds and mode identities remain intact; text and information-bearing terminal colors are adapted for readability. Since 2.5.0 they also carry each source theme's own code colors; native pane geometry is not installed.
 
-Use `npm run generate:themes` followed by `npm run package:marketplace` to rebuild offline. The generated modern collection is version **2.5.2**; the legacy manifest is **1.9.3**, and the legacy `orca-marketplace.json` listing stays on `v1.8.1` for Orca 1.4.244. Package and original-author notices are included in [THIRD_PARTY_THEMES.md](THIRD_PARTY_THEMES.md) and `licenses/`. The catalog pins release `v1.10.0`. The collection's source manifest is `legacy-orca-plugin.json`, not a root `orca-plugin.json`, so Orca's community directory lists the packages from `orca-catalog.json`. Code is MIT ([LICENSE](LICENSE)); third-party palettes, icons and fonts keep their own licences.
+Use `npm run generate:themes` followed by `npm run package:marketplace` to rebuild offline. The generated modern collection is version **2.5.3**; the legacy manifest is **1.9.3**, and the legacy `orca-marketplace.json` listing stays on `v1.8.1` for Orca 1.4.244. Package and original-author notices are included in [THIRD_PARTY_THEMES.md](THIRD_PARTY_THEMES.md) and `licenses/`. The catalog pins release `v1.10.0`. The collection's source manifest is `legacy-orca-plugin.json`, not a root `orca-plugin.json`, so Orca's community directory lists the packages from `orca-catalog.json`. Code is MIT ([LICENSE](LICENSE)); third-party palettes, icons and fonts keep their own licences.
 
 The 1.8.1 / modern 2.4.1 correction restores subdued surfaces and stronger theme-colored selection fills. [Selected-item previews](previews/selected-items.png) show the paired native host patch: active tabs, tools and worktrees follow each theme’s accent. Those native styles and the zero-tint sidebar fix require an updated Orca host; a theme ZIP cannot install them. See [the review and exact REA capture](docs/popular-themes.md#selected-items-correction-181--241).
 
