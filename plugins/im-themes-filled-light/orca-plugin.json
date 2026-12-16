@@ -1,0 +1,580 @@
+{
+  "manifestVersion": 2,
+  "id": "im-themes-filled-light",
+  "name": "im Themes · Filled Light",
+  "version": "1.0.0",
+  "execution": "data",
+  "description": "56 light app and terminal themes with an accent-filled active tab, derived from the im Theme Collection and im Herdr-style palettes. GoLand Islands referenced.",
+  "license": "MIT",
+  "repository": "https://github.com/im-adarsh/orca",
+  "engines": {
+    "orca": ">=1.4.253"
+  },
+  "contributes": {
+    "themes": [
+      {
+        "id": "islands-dark-filled-light",
+        "path": "themes/islands-dark-filled-light.json",
+        "title": "im-islands-dark-filled-light"
+      },
+      {
+        "id": "islands-light-filled-light",
+        "path": "themes/islands-light-filled-light.json",
+        "title": "im-islands-light-filled-light"
+      },
+      {
+        "id": "jetbrains-dark-filled-light",
+        "path": "themes/jetbrains-dark-filled-light.json",
+        "title": "im-studio-dark-filled-light"
+      },
+      {
+        "id": "jetbrains-light-filled-light",
+        "path": "themes/jetbrains-light-filled-light.json",
+        "title": "im-studio-light-filled-light"
+      },
+      {
+        "id": "classic-dark-filled-light",
+        "path": "themes/classic-dark-filled-light.json",
+        "title": "im-classic-dark-filled-light"
+      },
+      {
+        "id": "classic-light-filled-light",
+        "path": "themes/classic-light-filled-light.json",
+        "title": "im-classic-light-filled-light"
+      },
+      {
+        "id": "high-contrast-filled-light",
+        "path": "themes/high-contrast-filled-light.json",
+        "title": "im-high-contrast-filled-light"
+      },
+      {
+        "id": "matte-filled-light",
+        "path": "themes/matte-filled-light.json",
+        "title": "im-matte-filled-light"
+      },
+      {
+        "id": "graphite-filled-light",
+        "path": "themes/graphite-filled-light.json",
+        "title": "im-graphite-filled-light"
+      },
+      {
+        "id": "paper-filled-light",
+        "path": "themes/paper-filled-light.json",
+        "title": "im-paper-filled-light"
+      },
+      {
+        "id": "slate-filled-light",
+        "path": "themes/slate-filled-light.json",
+        "title": "im-slate-filled-light"
+      },
+      {
+        "id": "im-ember-filled-light",
+        "path": "themes/im-ember-filled-light.json",
+        "title": "im-ember-filled-light"
+      },
+      {
+        "id": "im-daylight-filled-light",
+        "path": "themes/im-daylight-filled-light.json",
+        "title": "im-daylight-filled-light"
+      },
+      {
+        "id": "im-dracula-filled-light",
+        "path": "themes/im-dracula-filled-light.json",
+        "title": "im-dracula-filled-light"
+      },
+      {
+        "id": "im-one-dark-pro-filled-light",
+        "path": "themes/im-one-dark-pro-filled-light.json",
+        "title": "im-one-dark-pro-filled-light"
+      },
+      {
+        "id": "im-one-light-filled-light",
+        "path": "themes/im-one-light-filled-light.json",
+        "title": "im-one-light-filled-light"
+      },
+      {
+        "id": "im-catppuccin-mocha-filled-light",
+        "path": "themes/im-catppuccin-mocha-filled-light.json",
+        "title": "im-catppuccin-mocha-filled-light"
+      },
+      {
+        "id": "im-catppuccin-latte-filled-light",
+        "path": "themes/im-catppuccin-latte-filled-light.json",
+        "title": "im-catppuccin-latte-filled-light"
+      },
+      {
+        "id": "im-tokyo-night-filled-light",
+        "path": "themes/im-tokyo-night-filled-light.json",
+        "title": "im-tokyo-night-filled-light"
+      },
+      {
+        "id": "im-nord-filled-light",
+        "path": "themes/im-nord-filled-light.json",
+        "title": "im-nord-filled-light"
+      },
+      {
+        "id": "im-github-dark-filled-light",
+        "path": "themes/im-github-dark-filled-light.json",
+        "title": "im-github-dark-filled-light"
+      },
+      {
+        "id": "im-github-light-filled-light",
+        "path": "themes/im-github-light-filled-light.json",
+        "title": "im-github-light-filled-light"
+      },
+      {
+        "id": "im-gruvbox-dark-filled-light",
+        "path": "themes/im-gruvbox-dark-filled-light.json",
+        "title": "im-gruvbox-dark-filled-light"
+      },
+      {
+        "id": "im-gruvbox-light-filled-light",
+        "path": "themes/im-gruvbox-light-filled-light.json",
+        "title": "im-gruvbox-light-filled-light"
+      },
+      {
+        "id": "im-solarized-dark-filled-light",
+        "path": "themes/im-solarized-dark-filled-light.json",
+        "title": "im-solarized-dark-filled-light"
+      },
+      {
+        "id": "im-solarized-light-filled-light",
+        "path": "themes/im-solarized-light-filled-light.json",
+        "title": "im-solarized-light-filled-light"
+      },
+      {
+        "id": "im-rose-pine-filled-light",
+        "path": "themes/im-rose-pine-filled-light.json",
+        "title": "im-rose-pine-filled-light"
+      },
+      {
+        "id": "im-rose-pine-dawn-filled-light",
+        "path": "themes/im-rose-pine-dawn-filled-light.json",
+        "title": "im-rose-pine-dawn-filled-light"
+      },
+      {
+        "id": "im-night-owl-filled-light",
+        "path": "themes/im-night-owl-filled-light.json",
+        "title": "im-night-owl-filled-light"
+      },
+      {
+        "id": "im-night-owl-light-filled-light",
+        "path": "themes/im-night-owl-light-filled-light.json",
+        "title": "im-night-owl-light-filled-light"
+      },
+      {
+        "id": "im-ayu-dark-filled-light",
+        "path": "themes/im-ayu-dark-filled-light.json",
+        "title": "im-ayu-dark-filled-light"
+      },
+      {
+        "id": "im-ayu-light-filled-light",
+        "path": "themes/im-ayu-light-filled-light.json",
+        "title": "im-ayu-light-filled-light"
+      },
+      {
+        "id": "im-monokai-filled-light",
+        "path": "themes/im-monokai-filled-light.json",
+        "title": "im-monokai-filled-light"
+      },
+      {
+        "id": "im-kanagawa-wave-filled-light",
+        "path": "themes/im-kanagawa-wave-filled-light.json",
+        "title": "im-kanagawa-wave-filled-light"
+      },
+      {
+        "id": "im-kanagawa-lotus-filled-light",
+        "path": "themes/im-kanagawa-lotus-filled-light.json",
+        "title": "im-kanagawa-lotus-filled-light"
+      },
+      {
+        "id": "im-material-theme-palenight-filled-light",
+        "path": "themes/im-material-theme-palenight-filled-light.json",
+        "title": "im-material-theme-palenight-filled-light"
+      },
+      {
+        "id": "im-synthwave-84-filled-light",
+        "path": "themes/im-synthwave-84-filled-light.json",
+        "title": "im-synthwave-84-filled-light"
+      },
+      {
+        "id": "im-dark-plus-filled-light",
+        "path": "themes/im-dark-plus-filled-light.json",
+        "title": "im-dark-plus-filled-light"
+      },
+      {
+        "id": "im-light-plus-filled-light",
+        "path": "themes/im-light-plus-filled-light.json",
+        "title": "im-light-plus-filled-light"
+      },
+      {
+        "id": "herdr-catppuccin-filled-light",
+        "path": "themes/herdr-catppuccin-filled-light.json",
+        "title": "im-herdr-catppuccin-filled-light"
+      },
+      {
+        "id": "herdr-catppuccin-latte-filled-light",
+        "path": "themes/herdr-catppuccin-latte-filled-light.json",
+        "title": "im-herdr-catppuccin-latte-filled-light"
+      },
+      {
+        "id": "herdr-tokyo-night-filled-light",
+        "path": "themes/herdr-tokyo-night-filled-light.json",
+        "title": "im-herdr-tokyo-night-filled-light"
+      },
+      {
+        "id": "herdr-tokyo-night-day-filled-light",
+        "path": "themes/herdr-tokyo-night-day-filled-light.json",
+        "title": "im-herdr-tokyo-night-day-filled-light"
+      },
+      {
+        "id": "herdr-dracula-filled-light",
+        "path": "themes/herdr-dracula-filled-light.json",
+        "title": "im-herdr-dracula-filled-light"
+      },
+      {
+        "id": "herdr-nord-filled-light",
+        "path": "themes/herdr-nord-filled-light.json",
+        "title": "im-herdr-nord-filled-light"
+      },
+      {
+        "id": "herdr-gruvbox-filled-light",
+        "path": "themes/herdr-gruvbox-filled-light.json",
+        "title": "im-herdr-gruvbox-filled-light"
+      },
+      {
+        "id": "herdr-gruvbox-light-filled-light",
+        "path": "themes/herdr-gruvbox-light-filled-light.json",
+        "title": "im-herdr-gruvbox-light-filled-light"
+      },
+      {
+        "id": "herdr-one-dark-filled-light",
+        "path": "themes/herdr-one-dark-filled-light.json",
+        "title": "im-herdr-one-dark-filled-light"
+      },
+      {
+        "id": "herdr-one-light-filled-light",
+        "path": "themes/herdr-one-light-filled-light.json",
+        "title": "im-herdr-one-light-filled-light"
+      },
+      {
+        "id": "herdr-solarized-filled-light",
+        "path": "themes/herdr-solarized-filled-light.json",
+        "title": "im-herdr-solarized-filled-light"
+      },
+      {
+        "id": "herdr-solarized-light-filled-light",
+        "path": "themes/herdr-solarized-light-filled-light.json",
+        "title": "im-herdr-solarized-light-filled-light"
+      },
+      {
+        "id": "herdr-kanagawa-filled-light",
+        "path": "themes/herdr-kanagawa-filled-light.json",
+        "title": "im-herdr-kanagawa-filled-light"
+      },
+      {
+        "id": "herdr-kanagawa-lotus-filled-light",
+        "path": "themes/herdr-kanagawa-lotus-filled-light.json",
+        "title": "im-herdr-kanagawa-lotus-filled-light"
+      },
+      {
+        "id": "herdr-rose-pine-filled-light",
+        "path": "themes/herdr-rose-pine-filled-light.json",
+        "title": "im-herdr-rose-pine-filled-light"
+      },
+      {
+        "id": "herdr-rose-pine-dawn-filled-light",
+        "path": "themes/herdr-rose-pine-dawn-filled-light.json",
+        "title": "im-herdr-rose-pine-dawn-filled-light"
+      },
+      {
+        "id": "herdr-vesper-filled-light",
+        "path": "themes/herdr-vesper-filled-light.json",
+        "title": "im-herdr-vesper-filled-light"
+      }
+    ],
+    "terminalThemes": [
+      {
+        "id": "islands-dark-filled-light-terminal",
+        "path": "themes/islands-dark-filled-light-terminal.json",
+        "title": "im-islands-dark-filled-light"
+      },
+      {
+        "id": "islands-light-filled-light-terminal",
+        "path": "themes/islands-light-filled-light-terminal.json",
+        "title": "im-islands-light-filled-light"
+      },
+      {
+        "id": "jetbrains-dark-filled-light-terminal",
+        "path": "themes/jetbrains-dark-filled-light-terminal.json",
+        "title": "im-studio-dark-filled-light"
+      },
+      {
+        "id": "jetbrains-light-filled-light-terminal",
+        "path": "themes/jetbrains-light-filled-light-terminal.json",
+        "title": "im-studio-light-filled-light"
+      },
+      {
+        "id": "classic-dark-filled-light-terminal",
+        "path": "themes/classic-dark-filled-light-terminal.json",
+        "title": "im-classic-dark-filled-light"
+      },
+      {
+        "id": "classic-light-filled-light-terminal",
+        "path": "themes/classic-light-filled-light-terminal.json",
+        "title": "im-classic-light-filled-light"
+      },
+      {
+        "id": "high-contrast-filled-light-terminal",
+        "path": "themes/high-contrast-filled-light-terminal.json",
+        "title": "im-high-contrast-filled-light"
+      },
+      {
+        "id": "matte-filled-light-terminal",
+        "path": "themes/matte-filled-light-terminal.json",
+        "title": "im-matte-filled-light"
+      },
+      {
+        "id": "graphite-filled-light-terminal",
+        "path": "themes/graphite-filled-light-terminal.json",
+        "title": "im-graphite-filled-light"
+      },
+      {
+        "id": "paper-filled-light-terminal",
+        "path": "themes/paper-filled-light-terminal.json",
+        "title": "im-paper-filled-light"
+      },
+      {
+        "id": "slate-filled-light-terminal",
+        "path": "themes/slate-filled-light-terminal.json",
+        "title": "im-slate-filled-light"
+      },
+      {
+        "id": "im-ember-filled-light-terminal",
+        "path": "themes/im-ember-filled-light-terminal.json",
+        "title": "im-ember-filled-light"
+      },
+      {
+        "id": "im-daylight-filled-light-terminal",
+        "path": "themes/im-daylight-filled-light-terminal.json",
+        "title": "im-daylight-filled-light"
+      },
+      {
+        "id": "im-dracula-filled-light-terminal",
+        "path": "themes/im-dracula-filled-light-terminal.json",
+        "title": "im-dracula-filled-light"
+      },
+      {
+        "id": "im-one-dark-pro-filled-light-terminal",
+        "path": "themes/im-one-dark-pro-filled-light-terminal.json",
+        "title": "im-one-dark-pro-filled-light"
+      },
+      {
+        "id": "im-one-light-filled-light-terminal",
+        "path": "themes/im-one-light-filled-light-terminal.json",
+        "title": "im-one-light-filled-light"
+      },
+      {
+        "id": "im-catppuccin-mocha-filled-light-terminal",
+        "path": "themes/im-catppuccin-mocha-filled-light-terminal.json",
+        "title": "im-catppuccin-mocha-filled-light"
+      },
+      {
+        "id": "im-catppuccin-latte-filled-light-terminal",
+        "path": "themes/im-catppuccin-latte-filled-light-terminal.json",
+        "title": "im-catppuccin-latte-filled-light"
+      },
+      {
+        "id": "im-tokyo-night-filled-light-terminal",
+        "path": "themes/im-tokyo-night-filled-light-terminal.json",
+        "title": "im-tokyo-night-filled-light"
+      },
+      {
+        "id": "im-nord-filled-light-terminal",
+        "path": "themes/im-nord-filled-light-terminal.json",
+        "title": "im-nord-filled-light"
+      },
+      {
+        "id": "im-github-dark-filled-light-terminal",
+        "path": "themes/im-github-dark-filled-light-terminal.json",
+        "title": "im-github-dark-filled-light"
+      },
+      {
+        "id": "im-github-light-filled-light-terminal",
+        "path": "themes/im-github-light-filled-light-terminal.json",
+        "title": "im-github-light-filled-light"
+      },
+      {
+        "id": "im-gruvbox-dark-filled-light-terminal",
+        "path": "themes/im-gruvbox-dark-filled-light-terminal.json",
+        "title": "im-gruvbox-dark-filled-light"
+      },
+      {
+        "id": "im-gruvbox-light-filled-light-terminal",
+        "path": "themes/im-gruvbox-light-filled-light-terminal.json",
+        "title": "im-gruvbox-light-filled-light"
+      },
+      {
+        "id": "im-solarized-dark-filled-light-terminal",
+        "path": "themes/im-solarized-dark-filled-light-terminal.json",
+        "title": "im-solarized-dark-filled-light"
+      },
+      {
+        "id": "im-solarized-light-filled-light-terminal",
+        "path": "themes/im-solarized-light-filled-light-terminal.json",
+        "title": "im-solarized-light-filled-light"
+      },
+      {
+        "id": "im-rose-pine-filled-light-terminal",
+        "path": "themes/im-rose-pine-filled-light-terminal.json",
+        "title": "im-rose-pine-filled-light"
+      },
+      {
+        "id": "im-rose-pine-dawn-filled-light-terminal",
+        "path": "themes/im-rose-pine-dawn-filled-light-terminal.json",
+        "title": "im-rose-pine-dawn-filled-light"
+      },
+      {
+        "id": "im-night-owl-filled-light-terminal",
+        "path": "themes/im-night-owl-filled-light-terminal.json",
+        "title": "im-night-owl-filled-light"
+      },
+      {
+        "id": "im-night-owl-light-filled-light-terminal",
+        "path": "themes/im-night-owl-light-filled-light-terminal.json",
+        "title": "im-night-owl-light-filled-light"
+      },
+      {
+        "id": "im-ayu-dark-filled-light-terminal",
+        "path": "themes/im-ayu-dark-filled-light-terminal.json",
+        "title": "im-ayu-dark-filled-light"
+      },
+      {
+        "id": "im-ayu-light-filled-light-terminal",
+        "path": "themes/im-ayu-light-filled-light-terminal.json",
+        "title": "im-ayu-light-filled-light"
+      },
+      {
+        "id": "im-monokai-filled-light-terminal",
+        "path": "themes/im-monokai-filled-light-terminal.json",
+        "title": "im-monokai-filled-light"
+      },
+      {
+        "id": "im-kanagawa-wave-filled-light-terminal",
+        "path": "themes/im-kanagawa-wave-filled-light-terminal.json",
+        "title": "im-kanagawa-wave-filled-light"
+      },
+      {
+        "id": "im-kanagawa-lotus-filled-light-terminal",
+        "path": "themes/im-kanagawa-lotus-filled-light-terminal.json",
+        "title": "im-kanagawa-lotus-filled-light"
+      },
+      {
+        "id": "im-material-theme-palenight-filled-light-terminal",
+        "path": "themes/im-material-theme-palenight-filled-light-terminal.json",
+        "title": "im-material-theme-palenight-filled-light"
+      },
+      {
+        "id": "im-synthwave-84-filled-light-terminal",
+        "path": "themes/im-synthwave-84-filled-light-terminal.json",
+        "title": "im-synthwave-84-filled-light"
+      },
+      {
+        "id": "im-dark-plus-filled-light-terminal",
+        "path": "themes/im-dark-plus-filled-light-terminal.json",
+        "title": "im-dark-plus-filled-light"
+      },
+      {
+        "id": "im-light-plus-filled-light-terminal",
+        "path": "themes/im-light-plus-filled-light-terminal.json",
+        "title": "im-light-plus-filled-light"
+      },
+      {
+        "id": "herdr-catppuccin-filled-light-terminal",
+        "path": "themes/herdr-catppuccin-filled-light-terminal.json",
+        "title": "im-herdr-catppuccin-filled-light"
+      },
+      {
+        "id": "herdr-catppuccin-latte-filled-light-terminal",
+        "path": "themes/herdr-catppuccin-latte-filled-light-terminal.json",
+        "title": "im-herdr-catppuccin-latte-filled-light"
+      },
+      {
+        "id": "herdr-tokyo-night-filled-light-terminal",
+        "path": "themes/herdr-tokyo-night-filled-light-terminal.json",
+        "title": "im-herdr-tokyo-night-filled-light"
+      },
+      {
+        "id": "herdr-tokyo-night-day-filled-light-terminal",
+        "path": "themes/herdr-tokyo-night-day-filled-light-terminal.json",
+        "title": "im-herdr-tokyo-night-day-filled-light"
+      },
+      {
+        "id": "herdr-dracula-filled-light-terminal",
+        "path": "themes/herdr-dracula-filled-light-terminal.json",
+        "title": "im-herdr-dracula-filled-light"
+      },
+      {
+        "id": "herdr-nord-filled-light-terminal",
+        "path": "themes/herdr-nord-filled-light-terminal.json",
+        "title": "im-herdr-nord-filled-light"
+      },
+      {
+        "id": "herdr-gruvbox-filled-light-terminal",
+        "path": "themes/herdr-gruvbox-filled-light-terminal.json",
+        "title": "im-herdr-gruvbox-filled-light"
+      },
+      {
+        "id": "herdr-gruvbox-light-filled-light-terminal",
+        "path": "themes/herdr-gruvbox-light-filled-light-terminal.json",
+        "title": "im-herdr-gruvbox-light-filled-light"
+      },
+      {
+        "id": "herdr-one-dark-filled-light-terminal",
+        "path": "themes/herdr-one-dark-filled-light-terminal.json",
+        "title": "im-herdr-one-dark-filled-light"
+      },
+      {
+        "id": "herdr-one-light-filled-light-terminal",
+        "path": "themes/herdr-one-light-filled-light-terminal.json",
+        "title": "im-herdr-one-light-filled-light"
+      },
+      {
+        "id": "herdr-solarized-filled-light-terminal",
+        "path": "themes/herdr-solarized-filled-light-terminal.json",
+        "title": "im-herdr-solarized-filled-light"
+      },
+      {
+        "id": "herdr-solarized-light-filled-light-terminal",
+        "path": "themes/herdr-solarized-light-filled-light-terminal.json",
+        "title": "im-herdr-solarized-light-filled-light"
+      },
+      {
+        "id": "herdr-kanagawa-filled-light-terminal",
+        "path": "themes/herdr-kanagawa-filled-light-terminal.json",
+        "title": "im-herdr-kanagawa-filled-light"
+      },
+      {
+        "id": "herdr-kanagawa-lotus-filled-light-terminal",
+        "path": "themes/herdr-kanagawa-lotus-filled-light-terminal.json",
+        "title": "im-herdr-kanagawa-lotus-filled-light"
+      },
+      {
+        "id": "herdr-rose-pine-filled-light-terminal",
+        "path": "themes/herdr-rose-pine-filled-light-terminal.json",
+        "title": "im-herdr-rose-pine-filled-light"
+      },
+      {
+        "id": "herdr-rose-pine-dawn-filled-light-terminal",
+        "path": "themes/herdr-rose-pine-dawn-filled-light-terminal.json",
+        "title": "im-herdr-rose-pine-dawn-filled-light"
+      },
+      {
+        "id": "herdr-vesper-filled-light-terminal",
+        "path": "themes/herdr-vesper-filled-light-terminal.json",
+        "title": "im-herdr-vesper-filled-light"
+      }
+    ]
+  },
+  "capabilities": []
+}

@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "target": {
+    "application": "Orca",
+    "version": "1.4.312",
+    "path": "/Applications/Orca.app/Contents/Resources/app.asar.unpacked/out",
+    "sha256": "9901c86984a5ce084313c9a11d4f5509d966099541365416a0285c36fd9e1a66"
+  },
+  "evidence": [
+    {
+      "id": "ev_83a5fe1cb7a472beca3d3486c9dfc55035bf074455b6bb6f12185b6163959c74",
+      "operation": "analyze_javascript_application",
+      "sources": [
+        "renderer/assets/use-reduce-visual-effects-DSFnzv0d.js",
+        "shared/plugins/artifacts/plugin-theme-artifact.js"
+      ]
+    },
+    {
+      "id": "ev_cc2d570d61ea5d4d699adfb96e668b2dd37a865f5708dfcd0511089955ecca01",
+      "operation": "inspect_analysis_view",
+      "note": "summary projection of the analysis above"
+    }
+  ],
+  "findings": {
+    "tokens": {
+      "count": 79,
+      "addedSince_1_4_290": [],
+      "note": "PLUGIN_APP_THEME_TOKENS in shared/plugins/artifacts/plugin-theme-artifact.js is unchanged at 79 tokens, and the same list is inlined in the renderer bundle."
+    },
+    "tabStrip": {
+      "--tab-bar": "the whole strip; Orca derives it from --card when a theme omits it",
+      "--tab-active": "the active tab fill; derived as 4% (light) / 6% (dark) --foreground into --tab-bar",
+      "--tab-active-foreground": "active tab label; derived from --foreground",
+      "--tab-active-indicator": "the accent line under the active tab; no derivation and no contrast rule in 1.4.312, so Orca never drops it",
+      "--tab-inactive": "inactive tab fill; derived from --tab-bar",
+      "--tab-inactive-foreground": "inactive tab label; derived from --muted-foreground"
+    },
+    "selectedRows": {
+      "--accent / --accent-foreground": "generic selected row",
+      "--sidebar-accent / --sidebar-accent-foreground": "explorer selection",
+      "--worktree-sidebar-accent, --worktree-sidebar-active, --worktree-sidebar-active-border": "project rail selection and current row"
+    },
+    "contrastRules": {
+      "textMinimum": 4.5,
+      "gitStatusMinimum": 3,
+      "ringMinimum": 2,
+      "rings": [
+        "--ring/--background",
+        "--sidebar-ring/--sidebar",
+        "--worktree-sidebar-ring/--worktree-sidebar"
+      ],
+      "borderMinimumAlpha": 0.05,
+      "tabRules": [
+        "--tab-active/--tab-active-foreground over --tab-bar",
+        "--tab-inactive/--tab-inactive-foreground over --tab-bar",
+        "--tab-inactive/--tab-active-foreground over --tab-bar"
+      ],
+      "note": "--tab-active-indicator is no longer in RINGS; the chat and diff rules are new relative to the 1.4.290 notes. A theme's --diff-<side> is dropped when the row tint, emphasis tint or chat diff text Orca derives from it falls under 4.5:1, which is why generators now run repairDiff()."
+    }
+  },
+  "verifiedBy": "scripts/verify-tab-variants.mjs, which re-extracts the rules, rings, borders and derived-token table from the installed renderer and fails closed if their shape changes."
+}

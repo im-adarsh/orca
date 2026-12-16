@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "notes": "Tab styles and modes derived from the shipped im palettes. Underline + the family's native mode is what plugins/goland-style and plugins/herdr-style already ship, so those cells are absent here and no shipped id changed. Derived modes rebuild surfaces from the family accent and its surface tint; hues, code colors and ANSI colors are re-lifted to Orca's floors for the new editor surface.",
+  "islands": {
+    "reference": "docs/palette-sources.json islands/ManyIslandsDark.theme.json, islands/ManyIslandsLight.theme.json",
+    "activeTabFill": {
+      "dark": 0.31,
+      "light": 0.14,
+      "paper": 0.14
+    },
+    "activeTabUnderline": {
+      "dark": 0.6,
+      "light": 0.42,
+      "paper": 0.42
+    },
+    "tabStripTint": {
+      "dark": 0.12,
+      "light": 0.08,
+      "paper": 0.08
+    },
+    "mapping": {
+      "EditorTabs.background": "--tab-bar",
+      "EditorTabs.underlinedTabBackground": "--tab-active (filled style)",
+      "EditorTabs.underlinedBorderColor": "--tab-active-indicator (filled style)",
+      "EditorTabs.inactiveUnderlinedTabBackground": "not themeable in Orca; inactive tabs follow --tab-inactive",
+      "MainToolbar.background / ToolWindow.Stripe.background": "--tab-bar (tinted style) and --worktree-sidebar",
+      "*.selectionBackground": "--accent, --sidebar-accent, --worktree-sidebar-accent",
+      "*.selectionInactiveBackground": "--secondary"
+    }
+  },
+  "packages": [
+    {
+      "id": "im-themes-underline-dark",
+      "name": "im Themes · Underline Dark",
+      "path": "plugins/im-themes-underline-dark",
+      "style": "underline",
+      "mode": "dark",
+      "themes": 23,
+      "derived": 23
+    },
+    {
+      "id": "im-themes-underline-light",
+      "name": "im Themes · Underline Light",
+      "path": "plugins/im-themes-underline-light",
+      "style": "underline",
+      "mode": "light",
+      "themes": 33,
+      "derived": 33
+    },
+    {
+      "id": "im-themes-underline-paper",
+      "name": "im Themes · Underline Paper",
+      "path": "plugins/im-themes-underline-paper",
+      "style": "underline",
+      "mode": "paper",
+      "themes": 56,
+      "derived": 56
+    },
+    {
+      "id": "im-themes-filled-dark",
+      "name": "im Themes · Filled Dark",
+      "path": "plugins/im-themes-filled-dark",
+      "style": "filled",
+      "mode": "dark",
+      "themes": 56,
+      "derived": 23
+    },
+    {
+      "id": "im-themes-filled-light",
+      "name": "im Themes · Filled Light",
+      "path": "plugins/im-themes-filled-light",
+      "style": "filled",
+      "mode": "light",
+      "themes": 56,
+      "derived": 33
+    },
+    {
+      "id": "im-themes-filled-paper",
+      "name": "im Themes · Filled Paper",
+      "path": "plugins/im-themes-filled-paper",
+      "style": "filled",
+      "mode": "paper",
+      "themes": 56,
+      "derived": 56
+    },
+    {
+      "id": "im-themes-tinted-dark",
+      "name": "im Themes · Tinted Dark",
+      "path": "plugins/im-themes-tinted-dark",
+      "style": "tinted",
+      "mode": "dark",
+      "themes": 56,
+      "derived": 23
+    },
+    {
+      "id": "im-themes-tinted-light",
+      "name": "im Themes · Tinted Light",
+      "path": "plugins/im-themes-tinted-light",
+      "style": "tinted",
+      "mode": "light",
+      "themes": 56,
+      "derived": 33
+    },
+    {
+      "id": "im-themes-tinted-paper",
+      "name": "im Themes · Tinted Paper",
+      "path": "plugins/im-themes-tinted-paper",
+      "style": "tinted",
+      "mode": "paper",
+      "themes": 56,
+      "derived": 56
+    }
+  ]
+}

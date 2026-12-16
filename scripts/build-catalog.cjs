@@ -13,7 +13,9 @@ const packages = [
   ['plugins/jetbrains-icons', ['icons', 'appearance']],
   ['plugins/im-material-icons', ['icons', 'appearance']],
   ['plugins/herdr-style', ['themes', 'appearance']],
-  ['plugins/im-mono-icons', ['icons', 'appearance']]
+  ['plugins/im-mono-icons', ['icons', 'appearance']],
+  ...['underline', 'filled', 'tinted'].flatMap(style => ['dark', 'light', 'paper']
+    .map(mode => [`plugins/im-themes-${style}-${mode}`, ['themes', 'appearance']]))
 ];
 const entries = packages.map(([relative, categories]) => {
   if (execFileSync('git', ['status', '--porcelain', '--', relative], {cwd: root, encoding: 'utf8'}).trim() ||

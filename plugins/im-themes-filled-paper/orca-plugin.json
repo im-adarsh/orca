@@ -1,0 +1,580 @@
+{
+  "manifestVersion": 2,
+  "id": "im-themes-filled-paper",
+  "name": "im Themes · Filled Paper",
+  "version": "1.0.0",
+  "execution": "data",
+  "description": "56 paper app and terminal themes with an accent-filled active tab, derived from the im Theme Collection and im Herdr-style palettes. GoLand Islands referenced.",
+  "license": "MIT",
+  "repository": "https://github.com/im-adarsh/orca",
+  "engines": {
+    "orca": ">=1.4.253"
+  },
+  "contributes": {
+    "themes": [
+      {
+        "id": "islands-dark-filled-paper",
+        "path": "themes/islands-dark-filled-paper.json",
+        "title": "im-islands-dark-filled-paper"
+      },
+      {
+        "id": "islands-light-filled-paper",
+        "path": "themes/islands-light-filled-paper.json",
+        "title": "im-islands-light-filled-paper"
+      },
+      {
+        "id": "jetbrains-dark-filled-paper",
+        "path": "themes/jetbrains-dark-filled-paper.json",
+        "title": "im-studio-dark-filled-paper"
+      },
+      {
+        "id": "jetbrains-light-filled-paper",
+        "path": "themes/jetbrains-light-filled-paper.json",
+        "title": "im-studio-light-filled-paper"
+      },
+      {
+        "id": "classic-dark-filled-paper",
+        "path": "themes/classic-dark-filled-paper.json",
+        "title": "im-classic-dark-filled-paper"
+      },
+      {
+        "id": "classic-light-filled-paper",
+        "path": "themes/classic-light-filled-paper.json",
+        "title": "im-classic-light-filled-paper"
+      },
+      {
+        "id": "high-contrast-filled-paper",
+        "path": "themes/high-contrast-filled-paper.json",
+        "title": "im-high-contrast-filled-paper"
+      },
+      {
+        "id": "matte-filled-paper",
+        "path": "themes/matte-filled-paper.json",
+        "title": "im-matte-filled-paper"
+      },
+      {
+        "id": "graphite-filled-paper",
+        "path": "themes/graphite-filled-paper.json",
+        "title": "im-graphite-filled-paper"
+      },
+      {
+        "id": "paper-filled-paper",
+        "path": "themes/paper-filled-paper.json",
+        "title": "im-paper-filled-paper"
+      },
+      {
+        "id": "slate-filled-paper",
+        "path": "themes/slate-filled-paper.json",
+        "title": "im-slate-filled-paper"
+      },
+      {
+        "id": "im-ember-filled-paper",
+        "path": "themes/im-ember-filled-paper.json",
+        "title": "im-ember-filled-paper"
+      },
+      {
+        "id": "im-daylight-filled-paper",
+        "path": "themes/im-daylight-filled-paper.json",
+        "title": "im-daylight-filled-paper"
+      },
+      {
+        "id": "im-dracula-filled-paper",
+        "path": "themes/im-dracula-filled-paper.json",
+        "title": "im-dracula-filled-paper"
+      },
+      {
+        "id": "im-one-dark-pro-filled-paper",
+        "path": "themes/im-one-dark-pro-filled-paper.json",
+        "title": "im-one-dark-pro-filled-paper"
+      },
+      {
+        "id": "im-one-light-filled-paper",
+        "path": "themes/im-one-light-filled-paper.json",
+        "title": "im-one-light-filled-paper"
+      },
+      {
+        "id": "im-catppuccin-mocha-filled-paper",
+        "path": "themes/im-catppuccin-mocha-filled-paper.json",
+        "title": "im-catppuccin-mocha-filled-paper"
+      },
+      {
+        "id": "im-catppuccin-latte-filled-paper",
+        "path": "themes/im-catppuccin-latte-filled-paper.json",
+        "title": "im-catppuccin-latte-filled-paper"
+      },
+      {
+        "id": "im-tokyo-night-filled-paper",
+        "path": "themes/im-tokyo-night-filled-paper.json",
+        "title": "im-tokyo-night-filled-paper"
+      },
+      {
+        "id": "im-nord-filled-paper",
+        "path": "themes/im-nord-filled-paper.json",
+        "title": "im-nord-filled-paper"
+      },
+      {
+        "id": "im-github-dark-filled-paper",
+        "path": "themes/im-github-dark-filled-paper.json",
+        "title": "im-github-dark-filled-paper"
+      },
+      {
+        "id": "im-github-light-filled-paper",
+        "path": "themes/im-github-light-filled-paper.json",
+        "title": "im-github-light-filled-paper"
+      },
+      {
+        "id": "im-gruvbox-dark-filled-paper",
+        "path": "themes/im-gruvbox-dark-filled-paper.json",
+        "title": "im-gruvbox-dark-filled-paper"
+      },
+      {
+        "id": "im-gruvbox-light-filled-paper",
+        "path": "themes/im-gruvbox-light-filled-paper.json",
+        "title": "im-gruvbox-light-filled-paper"
+      },
+      {
+        "id": "im-solarized-dark-filled-paper",
+        "path": "themes/im-solarized-dark-filled-paper.json",
+        "title": "im-solarized-dark-filled-paper"
+      },
+      {
+        "id": "im-solarized-light-filled-paper",
+        "path": "themes/im-solarized-light-filled-paper.json",
+        "title": "im-solarized-light-filled-paper"
+      },
+      {
+        "id": "im-rose-pine-filled-paper",
+        "path": "themes/im-rose-pine-filled-paper.json",
+        "title": "im-rose-pine-filled-paper"
+      },
+      {
+        "id": "im-rose-pine-dawn-filled-paper",
+        "path": "themes/im-rose-pine-dawn-filled-paper.json",
+        "title": "im-rose-pine-dawn-filled-paper"
+      },
+      {
+        "id": "im-night-owl-filled-paper",
+        "path": "themes/im-night-owl-filled-paper.json",
+        "title": "im-night-owl-filled-paper"
+      },
+      {
+        "id": "im-night-owl-light-filled-paper",
+        "path": "themes/im-night-owl-light-filled-paper.json",
+        "title": "im-night-owl-light-filled-paper"
+      },
+      {
+        "id": "im-ayu-dark-filled-paper",
+        "path": "themes/im-ayu-dark-filled-paper.json",
+        "title": "im-ayu-dark-filled-paper"
+      },
+      {
+        "id": "im-ayu-light-filled-paper",
+        "path": "themes/im-ayu-light-filled-paper.json",
+        "title": "im-ayu-light-filled-paper"
+      },
+      {
+        "id": "im-monokai-filled-paper",
+        "path": "themes/im-monokai-filled-paper.json",
+        "title": "im-monokai-filled-paper"
+      },
+      {
+        "id": "im-kanagawa-wave-filled-paper",
+        "path": "themes/im-kanagawa-wave-filled-paper.json",
+        "title": "im-kanagawa-wave-filled-paper"
+      },
+      {
+        "id": "im-kanagawa-lotus-filled-paper",
+        "path": "themes/im-kanagawa-lotus-filled-paper.json",
+        "title": "im-kanagawa-lotus-filled-paper"
+      },
+      {
+        "id": "im-material-theme-palenight-filled-paper",
+        "path": "themes/im-material-theme-palenight-filled-paper.json",
+        "title": "im-material-theme-palenight-filled-paper"
+      },
+      {
+        "id": "im-synthwave-84-filled-paper",
+        "path": "themes/im-synthwave-84-filled-paper.json",
+        "title": "im-synthwave-84-filled-paper"
+      },
+      {
+        "id": "im-dark-plus-filled-paper",
+        "path": "themes/im-dark-plus-filled-paper.json",
+        "title": "im-dark-plus-filled-paper"
+      },
+      {
+        "id": "im-light-plus-filled-paper",
+        "path": "themes/im-light-plus-filled-paper.json",
+        "title": "im-light-plus-filled-paper"
+      },
+      {
+        "id": "herdr-catppuccin-filled-paper",
+        "path": "themes/herdr-catppuccin-filled-paper.json",
+        "title": "im-herdr-catppuccin-filled-paper"
+      },
+      {
+        "id": "herdr-catppuccin-latte-filled-paper",
+        "path": "themes/herdr-catppuccin-latte-filled-paper.json",
+        "title": "im-herdr-catppuccin-latte-filled-paper"
+      },
+      {
+        "id": "herdr-tokyo-night-filled-paper",
+        "path": "themes/herdr-tokyo-night-filled-paper.json",
+        "title": "im-herdr-tokyo-night-filled-paper"
+      },
+      {
+        "id": "herdr-tokyo-night-day-filled-paper",
+        "path": "themes/herdr-tokyo-night-day-filled-paper.json",
+        "title": "im-herdr-tokyo-night-day-filled-paper"
+      },
+      {
+        "id": "herdr-dracula-filled-paper",
+        "path": "themes/herdr-dracula-filled-paper.json",
+        "title": "im-herdr-dracula-filled-paper"
+      },
+      {
+        "id": "herdr-nord-filled-paper",
+        "path": "themes/herdr-nord-filled-paper.json",
+        "title": "im-herdr-nord-filled-paper"
+      },
+      {
+        "id": "herdr-gruvbox-filled-paper",
+        "path": "themes/herdr-gruvbox-filled-paper.json",
+        "title": "im-herdr-gruvbox-filled-paper"
+      },
+      {
+        "id": "herdr-gruvbox-light-filled-paper",
+        "path": "themes/herdr-gruvbox-light-filled-paper.json",
+        "title": "im-herdr-gruvbox-light-filled-paper"
+      },
+      {
+        "id": "herdr-one-dark-filled-paper",
+        "path": "themes/herdr-one-dark-filled-paper.json",
+        "title": "im-herdr-one-dark-filled-paper"
+      },
+      {
+        "id": "herdr-one-light-filled-paper",
+        "path": "themes/herdr-one-light-filled-paper.json",
+        "title": "im-herdr-one-light-filled-paper"
+      },
+      {
+        "id": "herdr-solarized-filled-paper",
+        "path": "themes/herdr-solarized-filled-paper.json",
+        "title": "im-herdr-solarized-filled-paper"
+      },
+      {
+        "id": "herdr-solarized-light-filled-paper",
+        "path": "themes/herdr-solarized-light-filled-paper.json",
+        "title": "im-herdr-solarized-light-filled-paper"
+      },
+      {
+        "id": "herdr-kanagawa-filled-paper",
+        "path": "themes/herdr-kanagawa-filled-paper.json",
+        "title": "im-herdr-kanagawa-filled-paper"
+      },
+      {
+        "id": "herdr-kanagawa-lotus-filled-paper",
+        "path": "themes/herdr-kanagawa-lotus-filled-paper.json",
+        "title": "im-herdr-kanagawa-lotus-filled-paper"
+      },
+      {
+        "id": "herdr-rose-pine-filled-paper",
+        "path": "themes/herdr-rose-pine-filled-paper.json",
+        "title": "im-herdr-rose-pine-filled-paper"
+      },
+      {
+        "id": "herdr-rose-pine-dawn-filled-paper",
+        "path": "themes/herdr-rose-pine-dawn-filled-paper.json",
+        "title": "im-herdr-rose-pine-dawn-filled-paper"
+      },
+      {
+        "id": "herdr-vesper-filled-paper",
+        "path": "themes/herdr-vesper-filled-paper.json",
+        "title": "im-herdr-vesper-filled-paper"
+      }
+    ],
+    "terminalThemes": [
+      {
+        "id": "islands-dark-filled-paper-terminal",
+        "path": "themes/islands-dark-filled-paper-terminal.json",
+        "title": "im-islands-dark-filled-paper"
+      },
+      {
+        "id": "islands-light-filled-paper-terminal",
+        "path": "themes/islands-light-filled-paper-terminal.json",
+        "title": "im-islands-light-filled-paper"
+      },
+      {
+        "id": "jetbrains-dark-filled-paper-terminal",
+        "path": "themes/jetbrains-dark-filled-paper-terminal.json",
+        "title": "im-studio-dark-filled-paper"
+      },
+      {
+        "id": "jetbrains-light-filled-paper-terminal",
+        "path": "themes/jetbrains-light-filled-paper-terminal.json",
+        "title": "im-studio-light-filled-paper"
+      },
+      {
+        "id": "classic-dark-filled-paper-terminal",
+        "path": "themes/classic-dark-filled-paper-terminal.json",
+        "title": "im-classic-dark-filled-paper"
+      },
+      {
+        "id": "classic-light-filled-paper-terminal",
+        "path": "themes/classic-light-filled-paper-terminal.json",
+        "title": "im-classic-light-filled-paper"
+      },
+      {
+        "id": "high-contrast-filled-paper-terminal",
+        "path": "themes/high-contrast-filled-paper-terminal.json",
+        "title": "im-high-contrast-filled-paper"
+      },
+      {
+        "id": "matte-filled-paper-terminal",
+        "path": "themes/matte-filled-paper-terminal.json",
+        "title": "im-matte-filled-paper"
+      },
+      {
+        "id": "graphite-filled-paper-terminal",
+        "path": "themes/graphite-filled-paper-terminal.json",
+        "title": "im-graphite-filled-paper"
+      },
+      {
+        "id": "paper-filled-paper-terminal",
+        "path": "themes/paper-filled-paper-terminal.json",
+        "title": "im-paper-filled-paper"
+      },
+      {
+        "id": "slate-filled-paper-terminal",
+        "path": "themes/slate-filled-paper-terminal.json",
+        "title": "im-slate-filled-paper"
+      },
+      {
+        "id": "im-ember-filled-paper-terminal",
+        "path": "themes/im-ember-filled-paper-terminal.json",
+        "title": "im-ember-filled-paper"
+      },
+      {
+        "id": "im-daylight-filled-paper-terminal",
+        "path": "themes/im-daylight-filled-paper-terminal.json",
+        "title": "im-daylight-filled-paper"
+      },
+      {
+        "id": "im-dracula-filled-paper-terminal",
+        "path": "themes/im-dracula-filled-paper-terminal.json",
+        "title": "im-dracula-filled-paper"
+      },
+      {
+        "id": "im-one-dark-pro-filled-paper-terminal",
+        "path": "themes/im-one-dark-pro-filled-paper-terminal.json",
+        "title": "im-one-dark-pro-filled-paper"
+      },
+      {
+        "id": "im-one-light-filled-paper-terminal",
+        "path": "themes/im-one-light-filled-paper-terminal.json",
+        "title": "im-one-light-filled-paper"
+      },
+      {
+        "id": "im-catppuccin-mocha-filled-paper-terminal",
+        "path": "themes/im-catppuccin-mocha-filled-paper-terminal.json",
+        "title": "im-catppuccin-mocha-filled-paper"
+      },
+      {
+        "id": "im-catppuccin-latte-filled-paper-terminal",
+        "path": "themes/im-catppuccin-latte-filled-paper-terminal.json",
+        "title": "im-catppuccin-latte-filled-paper"
+      },
+      {
+        "id": "im-tokyo-night-filled-paper-terminal",
+        "path": "themes/im-tokyo-night-filled-paper-terminal.json",
+        "title": "im-tokyo-night-filled-paper"
+      },
+      {
+        "id": "im-nord-filled-paper-terminal",
+        "path": "themes/im-nord-filled-paper-terminal.json",
+        "title": "im-nord-filled-paper"
+      },
+      {
+        "id": "im-github-dark-filled-paper-terminal",
+        "path": "themes/im-github-dark-filled-paper-terminal.json",
+        "title": "im-github-dark-filled-paper"
+      },
+      {
+        "id": "im-github-light-filled-paper-terminal",
+        "path": "themes/im-github-light-filled-paper-terminal.json",
+        "title": "im-github-light-filled-paper"
+      },
+      {
+        "id": "im-gruvbox-dark-filled-paper-terminal",
+        "path": "themes/im-gruvbox-dark-filled-paper-terminal.json",
+        "title": "im-gruvbox-dark-filled-paper"
+      },
+      {
+        "id": "im-gruvbox-light-filled-paper-terminal",
+        "path": "themes/im-gruvbox-light-filled-paper-terminal.json",
+        "title": "im-gruvbox-light-filled-paper"
+      },
+      {
+        "id": "im-solarized-dark-filled-paper-terminal",
+        "path": "themes/im-solarized-dark-filled-paper-terminal.json",
+        "title": "im-solarized-dark-filled-paper"
+      },
+      {
+        "id": "im-solarized-light-filled-paper-terminal",
+        "path": "themes/im-solarized-light-filled-paper-terminal.json",
+        "title": "im-solarized-light-filled-paper"
+      },
+      {
+        "id": "im-rose-pine-filled-paper-terminal",
+        "path": "themes/im-rose-pine-filled-paper-terminal.json",
+        "title": "im-rose-pine-filled-paper"
+      },
+      {
+        "id": "im-rose-pine-dawn-filled-paper-terminal",
+        "path": "themes/im-rose-pine-dawn-filled-paper-terminal.json",
+        "title": "im-rose-pine-dawn-filled-paper"
+      },
+      {
+        "id": "im-night-owl-filled-paper-terminal",
+        "path": "themes/im-night-owl-filled-paper-terminal.json",
+        "title": "im-night-owl-filled-paper"
+      },
+      {
+        "id": "im-night-owl-light-filled-paper-terminal",
+        "path": "themes/im-night-owl-light-filled-paper-terminal.json",
+        "title": "im-night-owl-light-filled-paper"
+      },
+      {
+        "id": "im-ayu-dark-filled-paper-terminal",
+        "path": "themes/im-ayu-dark-filled-paper-terminal.json",
+        "title": "im-ayu-dark-filled-paper"
+      },
+      {
+        "id": "im-ayu-light-filled-paper-terminal",
+        "path": "themes/im-ayu-light-filled-paper-terminal.json",
+        "title": "im-ayu-light-filled-paper"
+      },
+      {
+        "id": "im-monokai-filled-paper-terminal",
+        "path": "themes/im-monokai-filled-paper-terminal.json",
+        "title": "im-monokai-filled-paper"
+      },
+      {
+        "id": "im-kanagawa-wave-filled-paper-terminal",
+        "path": "themes/im-kanagawa-wave-filled-paper-terminal.json",
+        "title": "im-kanagawa-wave-filled-paper"
+      },
+      {
+        "id": "im-kanagawa-lotus-filled-paper-terminal",
+        "path": "themes/im-kanagawa-lotus-filled-paper-terminal.json",
+        "title": "im-kanagawa-lotus-filled-paper"
+      },
+      {
+        "id": "im-material-theme-palenight-filled-paper-terminal",
+        "path": "themes/im-material-theme-palenight-filled-paper-terminal.json",
+        "title": "im-material-theme-palenight-filled-paper"
+      },
+      {
+        "id": "im-synthwave-84-filled-paper-terminal",
+        "path": "themes/im-synthwave-84-filled-paper-terminal.json",
+        "title": "im-synthwave-84-filled-paper"
+      },
+      {
+        "id": "im-dark-plus-filled-paper-terminal",
+        "path": "themes/im-dark-plus-filled-paper-terminal.json",
+        "title": "im-dark-plus-filled-paper"
+      },
+      {
+        "id": "im-light-plus-filled-paper-terminal",
+        "path": "themes/im-light-plus-filled-paper-terminal.json",
+        "title": "im-light-plus-filled-paper"
+      },
+      {
+        "id": "herdr-catppuccin-filled-paper-terminal",
+        "path": "themes/herdr-catppuccin-filled-paper-terminal.json",
+        "title": "im-herdr-catppuccin-filled-paper"
+      },
+      {
+        "id": "herdr-catppuccin-latte-filled-paper-terminal",
+        "path": "themes/herdr-catppuccin-latte-filled-paper-terminal.json",
+        "title": "im-herdr-catppuccin-latte-filled-paper"
+      },
+      {
+        "id": "herdr-tokyo-night-filled-paper-terminal",
+        "path": "themes/herdr-tokyo-night-filled-paper-terminal.json",
+        "title": "im-herdr-tokyo-night-filled-paper"
+      },
+      {
+        "id": "herdr-tokyo-night-day-filled-paper-terminal",
+        "path": "themes/herdr-tokyo-night-day-filled-paper-terminal.json",
+        "title": "im-herdr-tokyo-night-day-filled-paper"
+      },
+      {
+        "id": "herdr-dracula-filled-paper-terminal",
+        "path": "themes/herdr-dracula-filled-paper-terminal.json",
+        "title": "im-herdr-dracula-filled-paper"
+      },
+      {
+        "id": "herdr-nord-filled-paper-terminal",
+        "path": "themes/herdr-nord-filled-paper-terminal.json",
+        "title": "im-herdr-nord-filled-paper"
+      },
+      {
+        "id": "herdr-gruvbox-filled-paper-terminal",
+        "path": "themes/herdr-gruvbox-filled-paper-terminal.json",
+        "title": "im-herdr-gruvbox-filled-paper"
+      },
+      {
+        "id": "herdr-gruvbox-light-filled-paper-terminal",
+        "path": "themes/herdr-gruvbox-light-filled-paper-terminal.json",
+        "title": "im-herdr-gruvbox-light-filled-paper"
+      },
+      {
+        "id": "herdr-one-dark-filled-paper-terminal",
+        "path": "themes/herdr-one-dark-filled-paper-terminal.json",
+        "title": "im-herdr-one-dark-filled-paper"
+      },
+      {
+        "id": "herdr-one-light-filled-paper-terminal",
+        "path": "themes/herdr-one-light-filled-paper-terminal.json",
+        "title": "im-herdr-one-light-filled-paper"
+      },
+      {
+        "id": "herdr-solarized-filled-paper-terminal",
+        "path": "themes/herdr-solarized-filled-paper-terminal.json",
+        "title": "im-herdr-solarized-filled-paper"
+      },
+      {
+        "id": "herdr-solarized-light-filled-paper-terminal",
+        "path": "themes/herdr-solarized-light-filled-paper-terminal.json",
+        "title": "im-herdr-solarized-light-filled-paper"
+      },
+      {
+        "id": "herdr-kanagawa-filled-paper-terminal",
+        "path": "themes/herdr-kanagawa-filled-paper-terminal.json",
+        "title": "im-herdr-kanagawa-filled-paper"
+      },
+      {
+        "id": "herdr-kanagawa-lotus-filled-paper-terminal",
+        "path": "themes/herdr-kanagawa-lotus-filled-paper-terminal.json",
+        "title": "im-herdr-kanagawa-lotus-filled-paper"
+      },
+      {
+        "id": "herdr-rose-pine-filled-paper-terminal",
+        "path": "themes/herdr-rose-pine-filled-paper-terminal.json",
+        "title": "im-herdr-rose-pine-filled-paper"
+      },
+      {
+        "id": "herdr-rose-pine-dawn-filled-paper-terminal",
+        "path": "themes/herdr-rose-pine-dawn-filled-paper-terminal.json",
+        "title": "im-herdr-rose-pine-dawn-filled-paper"
+      },
+      {
+        "id": "herdr-vesper-filled-paper-terminal",
+        "path": "themes/herdr-vesper-filled-paper-terminal.json",
+        "title": "im-herdr-vesper-filled-paper"
+      }
+    ]
+  },
+  "capabilities": []
+}

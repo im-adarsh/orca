@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
+import {repairDiff} from './theme-color.mjs';
 const root=path.resolve(import.meta.dirname,'..');
 const pending=new Map();
 const read=p=>JSON.parse(pending.get(p)??fs.readFileSync(path.join(root,p),'utf8'));
@@ -114,7 +115,9 @@ for(const source of [
  const status=own?.fileStatus||{added:terminal.green,modified:terminal.blue,deleted:terminal.brightBlack,renamed:terminal.cyan,untracked:terminal.red,copied:terminal.green,ignored:terminal.yellow};
  for(const [k,v]of Object.entries(status))t['--git-decoration-'+k]=readable(opaque(v,editor),[sidebar],dark,3);
  t['--diff-added']=opaque(own?.diff.added||terminal.green,editor);t['--diff-removed']=opaque(own?.diff.removed||terminal.red,editor);
- for(const side of ['added','removed']){const bg=own?.diff[side+'Background'];if(bg&&contrast(fg,bg)>=4.6)t['--diff-'+side+'-background']=bg;}
+ // Orca 1.4.312 derives the diff row and chat-diff colors from these hues and drops a hue whose
+ // derived tints fail; the JetBrains row backgrounds it derives beat any we could pin.
+ repairDiff(t,dark);
  // Orca drops any code color under 3:1 on the editor, so lift those instead of losing them.
  const tokenColors=Object.entries((own||syntaxSources.popular.themes[source.id]).syntax).map(([scope,s])=>({scope,settings:{foreground:readable(opaque(s?.foreground||fg,editor),[editor],dark,3),...(s?.fontStyle?{fontStyle:s.fontStyle}:{})}}));
  const entry={id:source.id,label:source.label||source.id,path:'themes/'+source.id+'.json'};

@@ -57,7 +57,7 @@
     "--git-decoration-untracked": "#CC241D",
     "--git-decoration-copied": "#727113",
     "--git-decoration-ignored": "#8F6616",
-    "--diff-added": "#727113",
+    "--diff-added": "#717013",
     "--diff-removed": "#CC241D"
   },
   "tokenColors": [

@@ -1,0 +1,250 @@
+{
+  "manifestVersion": 2,
+  "id": "im-themes-underline-dark",
+  "name": "im Themes · Underline Dark",
+  "version": "1.0.0",
+  "execution": "data",
+  "description": "23 dark app and terminal themes with an accent underline under the active tab, derived from the im Theme Collection and im Herdr-style palettes. GoLand Islands referenced.",
+  "license": "MIT",
+  "repository": "https://github.com/im-adarsh/orca",
+  "engines": {
+    "orca": ">=1.4.253"
+  },
+  "contributes": {
+    "themes": [
+      {
+        "id": "islands-light-underline-dark",
+        "path": "themes/islands-light-underline-dark.json",
+        "title": "im-islands-light-underline-dark"
+      },
+      {
+        "id": "jetbrains-light-underline-dark",
+        "path": "themes/jetbrains-light-underline-dark.json",
+        "title": "im-studio-light-underline-dark"
+      },
+      {
+        "id": "classic-light-underline-dark",
+        "path": "themes/classic-light-underline-dark.json",
+        "title": "im-classic-light-underline-dark"
+      },
+      {
+        "id": "matte-underline-dark",
+        "path": "themes/matte-underline-dark.json",
+        "title": "im-matte-underline-dark"
+      },
+      {
+        "id": "paper-underline-dark",
+        "path": "themes/paper-underline-dark.json",
+        "title": "im-paper-underline-dark"
+      },
+      {
+        "id": "im-daylight-underline-dark",
+        "path": "themes/im-daylight-underline-dark.json",
+        "title": "im-daylight-underline-dark"
+      },
+      {
+        "id": "im-one-light-underline-dark",
+        "path": "themes/im-one-light-underline-dark.json",
+        "title": "im-one-light-underline-dark"
+      },
+      {
+        "id": "im-catppuccin-latte-underline-dark",
+        "path": "themes/im-catppuccin-latte-underline-dark.json",
+        "title": "im-catppuccin-latte-underline-dark"
+      },
+      {
+        "id": "im-github-light-underline-dark",
+        "path": "themes/im-github-light-underline-dark.json",
+        "title": "im-github-light-underline-dark"
+      },
+      {
+        "id": "im-gruvbox-light-underline-dark",
+        "path": "themes/im-gruvbox-light-underline-dark.json",
+        "title": "im-gruvbox-light-underline-dark"
+      },
+      {
+        "id": "im-solarized-light-underline-dark",
+        "path": "themes/im-solarized-light-underline-dark.json",
+        "title": "im-solarized-light-underline-dark"
+      },
+      {
+        "id": "im-rose-pine-dawn-underline-dark",
+        "path": "themes/im-rose-pine-dawn-underline-dark.json",
+        "title": "im-rose-pine-dawn-underline-dark"
+      },
+      {
+        "id": "im-night-owl-light-underline-dark",
+        "path": "themes/im-night-owl-light-underline-dark.json",
+        "title": "im-night-owl-light-underline-dark"
+      },
+      {
+        "id": "im-ayu-light-underline-dark",
+        "path": "themes/im-ayu-light-underline-dark.json",
+        "title": "im-ayu-light-underline-dark"
+      },
+      {
+        "id": "im-kanagawa-lotus-underline-dark",
+        "path": "themes/im-kanagawa-lotus-underline-dark.json",
+        "title": "im-kanagawa-lotus-underline-dark"
+      },
+      {
+        "id": "im-light-plus-underline-dark",
+        "path": "themes/im-light-plus-underline-dark.json",
+        "title": "im-light-plus-underline-dark"
+      },
+      {
+        "id": "herdr-catppuccin-latte-underline-dark",
+        "path": "themes/herdr-catppuccin-latte-underline-dark.json",
+        "title": "im-herdr-catppuccin-latte-underline-dark"
+      },
+      {
+        "id": "herdr-tokyo-night-day-underline-dark",
+        "path": "themes/herdr-tokyo-night-day-underline-dark.json",
+        "title": "im-herdr-tokyo-night-day-underline-dark"
+      },
+      {
+        "id": "herdr-gruvbox-light-underline-dark",
+        "path": "themes/herdr-gruvbox-light-underline-dark.json",
+        "title": "im-herdr-gruvbox-light-underline-dark"
+      },
+      {
+        "id": "herdr-one-light-underline-dark",
+        "path": "themes/herdr-one-light-underline-dark.json",
+        "title": "im-herdr-one-light-underline-dark"
+      },
+      {
+        "id": "herdr-solarized-light-underline-dark",
+        "path": "themes/herdr-solarized-light-underline-dark.json",
+        "title": "im-herdr-solarized-light-underline-dark"
+      },
+      {
+        "id": "herdr-kanagawa-lotus-underline-dark",
+        "path": "themes/herdr-kanagawa-lotus-underline-dark.json",
+        "title": "im-herdr-kanagawa-lotus-underline-dark"
+      },
+      {
+        "id": "herdr-rose-pine-dawn-underline-dark",
+        "path": "themes/herdr-rose-pine-dawn-underline-dark.json",
+        "title": "im-herdr-rose-pine-dawn-underline-dark"
+      }
+    ],
+    "terminalThemes": [
+      {
+        "id": "islands-light-underline-dark-terminal",
+        "path": "themes/islands-light-underline-dark-terminal.json",
+        "title": "im-islands-light-underline-dark"
+      },
+      {
+        "id": "jetbrains-light-underline-dark-terminal",
+        "path": "themes/jetbrains-light-underline-dark-terminal.json",
+        "title": "im-studio-light-underline-dark"
+      },
+      {
+        "id": "classic-light-underline-dark-terminal",
+        "path": "themes/classic-light-underline-dark-terminal.json",
+        "title": "im-classic-light-underline-dark"
+      },
+      {
+        "id": "matte-underline-dark-terminal",
+        "path": "themes/matte-underline-dark-terminal.json",
+        "title": "im-matte-underline-dark"
+      },
+      {
+        "id": "paper-underline-dark-terminal",
+        "path": "themes/paper-underline-dark-terminal.json",
+        "title": "im-paper-underline-dark"
+      },
+      {
+        "id": "im-daylight-underline-dark-terminal",
+        "path": "themes/im-daylight-underline-dark-terminal.json",
+        "title": "im-daylight-underline-dark"
+      },
+      {
+        "id": "im-one-light-underline-dark-terminal",
+        "path": "themes/im-one-light-underline-dark-terminal.json",
+        "title": "im-one-light-underline-dark"
+      },
+      {
+        "id": "im-catppuccin-latte-underline-dark-terminal",
+        "path": "themes/im-catppuccin-latte-underline-dark-terminal.json",
+        "title": "im-catppuccin-latte-underline-dark"
+      },
+      {
+        "id": "im-github-light-underline-dark-terminal",
+        "path": "themes/im-github-light-underline-dark-terminal.json",
+        "title": "im-github-light-underline-dark"
+      },
+      {
+        "id": "im-gruvbox-light-underline-dark-terminal",
+        "path": "themes/im-gruvbox-light-underline-dark-terminal.json",
+        "title": "im-gruvbox-light-underline-dark"
+      },
+      {
+        "id": "im-solarized-light-underline-dark-terminal",
+        "path": "themes/im-solarized-light-underline-dark-terminal.json",
+        "title": "im-solarized-light-underline-dark"
+      },
+      {
+        "id": "im-rose-pine-dawn-underline-dark-terminal",
+        "path": "themes/im-rose-pine-dawn-underline-dark-terminal.json",
+        "title": "im-rose-pine-dawn-underline-dark"
+      },
+      {
+        "id": "im-night-owl-light-underline-dark-terminal",
+        "path": "themes/im-night-owl-light-underline-dark-terminal.json",
+        "title": "im-night-owl-light-underline-dark"
+      },
+      {
+        "id": "im-ayu-light-underline-dark-terminal",
+        "path": "themes/im-ayu-light-underline-dark-terminal.json",
+        "title": "im-ayu-light-underline-dark"
+      },
+      {
+        "id": "im-kanagawa-lotus-underline-dark-terminal",
+        "path": "themes/im-kanagawa-lotus-underline-dark-terminal.json",
+        "title": "im-kanagawa-lotus-underline-dark"
+      },
+      {
+        "id": "im-light-plus-underline-dark-terminal",
+        "path": "themes/im-light-plus-underline-dark-terminal.json",
+        "title": "im-light-plus-underline-dark"
+      },
+      {
+        "id": "herdr-catppuccin-latte-underline-dark-terminal",
+        "path": "themes/herdr-catppuccin-latte-underline-dark-terminal.json",
+        "title": "im-herdr-catppuccin-latte-underline-dark"
+      },
+      {
+        "id": "herdr-tokyo-night-day-underline-dark-terminal",
+        "path": "themes/herdr-tokyo-night-day-underline-dark-terminal.json",
+        "title": "im-herdr-tokyo-night-day-underline-dark"
+      },
+      {
+        "id": "herdr-gruvbox-light-underline-dark-terminal",
+        "path": "themes/herdr-gruvbox-light-underline-dark-terminal.json",
+        "title": "im-herdr-gruvbox-light-underline-dark"
+      },
+      {
+        "id": "herdr-one-light-underline-dark-terminal",
+        "path": "themes/herdr-one-light-underline-dark-terminal.json",
+        "title": "im-herdr-one-light-underline-dark"
+      },
+      {
+        "id": "herdr-solarized-light-underline-dark-terminal",
+        "path": "themes/herdr-solarized-light-underline-dark-terminal.json",
+        "title": "im-herdr-solarized-light-underline-dark"
+      },
+      {
+        "id": "herdr-kanagawa-lotus-underline-dark-terminal",
+        "path": "themes/herdr-kanagawa-lotus-underline-dark-terminal.json",
+        "title": "im-herdr-kanagawa-lotus-underline-dark"
+      },
+      {
+        "id": "herdr-rose-pine-dawn-underline-dark-terminal",
+        "path": "themes/herdr-rose-pine-dawn-underline-dark-terminal.json",
+        "title": "im-herdr-rose-pine-dawn-underline-dark"
+      }
+    ]
+  },
+  "capabilities": []
+}

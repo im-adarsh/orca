@@ -2,6 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
+import {repairDiff} from './theme-color.mjs';
 const root=path.resolve(import.meta.dirname,'..'),out=path.join(root,'plugins/herdr-style');
 const read=p=>JSON.parse(fs.readFileSync(path.join(root,p),'utf8'));
 const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
@@ -45,6 +46,8 @@ for(const {id,title,colors:c} of palettes){
   '--split-divider':line,'--split-divider-hover':accent,'--text-link':readable(c.blue,[T],dark),
   '--diff-added':c.green,'--diff-removed':c.red};
  const sel=translucent(c.selection_bg,T,fg);if(sel)t['--editor-selection']=sel;
+ // Orca 1.4.312 drops --diff-<side> when the row tint it derives from it fails its contrast rules.
+ repairDiff(t,dark);
  const status={added:c.green,modified:c.yellow,deleted:c.red,renamed:c.blue,untracked:c.teal,copied:c.green,ignored:c.overlay0};
  for(const [k,v] of Object.entries(status))t['--git-decoration-'+k]=readable(v,[T],dark,3);
  // herdr has no syntax colors; this maps its named hues the way its source themes color code.
@@ -67,7 +70,7 @@ for(const {id,title,colors:c} of palettes){
  void title;
 }
 assert.equal(themes.length,17);
-const manifest={manifestVersion:2,id:'herdr-style',name:'im Herdr-style Themes',version:'1.0.0',execution:'data',
+const manifest={manifestVersion:2,id:'herdr-style',name:'im Herdr-style Themes',version:'1.0.1',execution:'data',
  description:'17 flat, single-surface app and terminal themes from herdr\'s built-in palettes, with an accent tab underline and bundled JetBrains Mono. Not affiliated with herdr.',
  license:'MIT AND Apache-2.0',repository:'https://github.com/im-adarsh/orca',engines:{orca:'>=1.4.253'},
  contributes:{themes,terminalThemes:terminals,

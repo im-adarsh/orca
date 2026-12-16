@@ -25,9 +25,10 @@ const rings = [['ring', 'background'], ['sidebar-ring', 'sidebar'], ['worktree-s
 const gitStatuses = ['added', 'modified', 'deleted', 'renamed', 'untracked', 'copied', 'ignored'];
 export const jetbrainsTokens = ['worktree-sidebar-active', 'worktree-sidebar-active-border', 'tab-bar', 'tab-active',
   'tab-active-foreground', 'tab-active-indicator', 'tab-inactive', 'tab-inactive-foreground', 'split-divider',
-  'split-divider-hover', 'text-link', 'editor-selection', ...gitStatuses.map(s => `git-decoration-${s}`),
-  'diff-added', 'diff-removed'].map(k => `--${k}`);
-const optionalTokens = ['--diff-added-background', '--diff-removed-background'];
+  'split-divider-hover', 'text-link', 'editor-selection', ...gitStatuses.map(s => `git-decoration-${s}`)].map(k => `--${k}`);
+// Orca derives diff colors from the git decorations when a theme omits the hue, which is what
+// happens where no hue survives the row and chat tints Orca derives from it (see repairDiff).
+const optionalTokens = ['--diff-added', '--diff-removed', '--diff-added-background', '--diff-removed-background'];
 export const tokens = ['background', 'editor-surface', 'foreground', 'card', 'card-foreground',
   'popover', 'popover-foreground', 'primary', 'primary-foreground', 'secondary',
   'secondary-foreground', 'muted', 'muted-foreground', 'accent', 'accent-foreground',
@@ -97,7 +98,7 @@ for (const entry of apps) {
     check(contrast(painted, t['--foreground']) >= 4.5, `${entry.label}: selected text readable at ${f * 100}% selection opacity`);
   }
   for (const s of gitStatuses) check(contrast(t[`--git-decoration-${s}`], t['--sidebar']) >= 3, `${entry.label}: ${s} file status visible on the explorer`);
-  for (const k of optionalTokens) if (k in t) check(contrast(t[k], t['--foreground']) >= 4.5, `${entry.label}: text readable on ${k}`);
+  for (const k of ['--diff-added-background', '--diff-removed-background']) if (k in t) check(contrast(t[k], t['--foreground']) >= 4.5, `${entry.label}: text readable on ${k}`);
   check(Array.isArray(app.tokenColors) && app.tokenColors.length > 0, `${entry.label}: JetBrains-style code colors`);
   for (const rule of app.tokenColors ?? []) {
     check(typeof rule.scope === 'string' && Object.keys(rule.settings).every(k => ['foreground', 'fontStyle'].includes(k)), `${entry.label}: tokenColors shape`);

@@ -1,0 +1,580 @@
+{
+  "manifestVersion": 2,
+  "id": "im-themes-underline-paper",
+  "name": "im Themes · Underline Paper",
+  "version": "1.0.0",
+  "execution": "data",
+  "description": "56 paper app and terminal themes with an accent underline under the active tab, derived from the im Theme Collection and im Herdr-style palettes. GoLand Islands referenced.",
+  "license": "MIT",
+  "repository": "https://github.com/im-adarsh/orca",
+  "engines": {
+    "orca": ">=1.4.253"
+  },
+  "contributes": {
+    "themes": [
+      {
+        "id": "islands-dark-underline-paper",
+        "path": "themes/islands-dark-underline-paper.json",
+        "title": "im-islands-dark-underline-paper"
+      },
+      {
+        "id": "islands-light-underline-paper",
+        "path": "themes/islands-light-underline-paper.json",
+        "title": "im-islands-light-underline-paper"
+      },
+      {
+        "id": "jetbrains-dark-underline-paper",
+        "path": "themes/jetbrains-dark-underline-paper.json",
+        "title": "im-studio-dark-underline-paper"
+      },
+      {
+        "id": "jetbrains-light-underline-paper",
+        "path": "themes/jetbrains-light-underline-paper.json",
+        "title": "im-studio-light-underline-paper"
+      },
+      {
+        "id": "classic-dark-underline-paper",
+        "path": "themes/classic-dark-underline-paper.json",
+        "title": "im-classic-dark-underline-paper"
+      },
+      {
+        "id": "classic-light-underline-paper",
+        "path": "themes/classic-light-underline-paper.json",
+        "title": "im-classic-light-underline-paper"
+      },
+      {
+        "id": "high-contrast-underline-paper",
+        "path": "themes/high-contrast-underline-paper.json",
+        "title": "im-high-contrast-underline-paper"
+      },
+      {
+        "id": "matte-underline-paper",
+        "path": "themes/matte-underline-paper.json",
+        "title": "im-matte-underline-paper"
+      },
+      {
+        "id": "graphite-underline-paper",
+        "path": "themes/graphite-underline-paper.json",
+        "title": "im-graphite-underline-paper"
+      },
+      {
+        "id": "paper-underline-paper",
+        "path": "themes/paper-underline-paper.json",
+        "title": "im-paper-underline-paper"
+      },
+      {
+        "id": "slate-underline-paper",
+        "path": "themes/slate-underline-paper.json",
+        "title": "im-slate-underline-paper"
+      },
+      {
+        "id": "im-ember-underline-paper",
+        "path": "themes/im-ember-underline-paper.json",
+        "title": "im-ember-underline-paper"
+      },
+      {
+        "id": "im-daylight-underline-paper",
+        "path": "themes/im-daylight-underline-paper.json",
+        "title": "im-daylight-underline-paper"
+      },
+      {
+        "id": "im-dracula-underline-paper",
+        "path": "themes/im-dracula-underline-paper.json",
+        "title": "im-dracula-underline-paper"
+      },
+      {
+        "id": "im-one-dark-pro-underline-paper",
+        "path": "themes/im-one-dark-pro-underline-paper.json",
+        "title": "im-one-dark-pro-underline-paper"
+      },
+      {
+        "id": "im-one-light-underline-paper",
+        "path": "themes/im-one-light-underline-paper.json",
+        "title": "im-one-light-underline-paper"
+      },
+      {
+        "id": "im-catppuccin-mocha-underline-paper",
+        "path": "themes/im-catppuccin-mocha-underline-paper.json",
+        "title": "im-catppuccin-mocha-underline-paper"
+      },
+      {
+        "id": "im-catppuccin-latte-underline-paper",
+        "path": "themes/im-catppuccin-latte-underline-paper.json",
+        "title": "im-catppuccin-latte-underline-paper"
+      },
+      {
+        "id": "im-tokyo-night-underline-paper",
+        "path": "themes/im-tokyo-night-underline-paper.json",
+        "title": "im-tokyo-night-underline-paper"
+      },
+      {
+        "id": "im-nord-underline-paper",
+        "path": "themes/im-nord-underline-paper.json",
+        "title": "im-nord-underline-paper"
+      },
+      {
+        "id": "im-github-dark-underline-paper",
+        "path": "themes/im-github-dark-underline-paper.json",
+        "title": "im-github-dark-underline-paper"
+      },
+      {
+        "id": "im-github-light-underline-paper",
+        "path": "themes/im-github-light-underline-paper.json",
+        "title": "im-github-light-underline-paper"
+      },
+      {
+        "id": "im-gruvbox-dark-underline-paper",
+        "path": "themes/im-gruvbox-dark-underline-paper.json",
+        "title": "im-gruvbox-dark-underline-paper"
+      },
+      {
+        "id": "im-gruvbox-light-underline-paper",
+        "path": "themes/im-gruvbox-light-underline-paper.json",
+        "title": "im-gruvbox-light-underline-paper"
+      },
+      {
+        "id": "im-solarized-dark-underline-paper",
+        "path": "themes/im-solarized-dark-underline-paper.json",
+        "title": "im-solarized-dark-underline-paper"
+      },
+      {
+        "id": "im-solarized-light-underline-paper",
+        "path": "themes/im-solarized-light-underline-paper.json",
+        "title": "im-solarized-light-underline-paper"
+      },
+      {
+        "id": "im-rose-pine-underline-paper",
+        "path": "themes/im-rose-pine-underline-paper.json",
+        "title": "im-rose-pine-underline-paper"
+      },
+      {
+        "id": "im-rose-pine-dawn-underline-paper",
+        "path": "themes/im-rose-pine-dawn-underline-paper.json",
+        "title": "im-rose-pine-dawn-underline-paper"
+      },
+      {
+        "id": "im-night-owl-underline-paper",
+        "path": "themes/im-night-owl-underline-paper.json",
+        "title": "im-night-owl-underline-paper"
+      },
+      {
+        "id": "im-night-owl-light-underline-paper",
+        "path": "themes/im-night-owl-light-underline-paper.json",
+        "title": "im-night-owl-light-underline-paper"
+      },
+      {
+        "id": "im-ayu-dark-underline-paper",
+        "path": "themes/im-ayu-dark-underline-paper.json",
+        "title": "im-ayu-dark-underline-paper"
+      },
+      {
+        "id": "im-ayu-light-underline-paper",
+        "path": "themes/im-ayu-light-underline-paper.json",
+        "title": "im-ayu-light-underline-paper"
+      },
+      {
+        "id": "im-monokai-underline-paper",
+        "path": "themes/im-monokai-underline-paper.json",
+        "title": "im-monokai-underline-paper"
+      },
+      {
+        "id": "im-kanagawa-wave-underline-paper",
+        "path": "themes/im-kanagawa-wave-underline-paper.json",
+        "title": "im-kanagawa-wave-underline-paper"
+      },
+      {
+        "id": "im-kanagawa-lotus-underline-paper",
+        "path": "themes/im-kanagawa-lotus-underline-paper.json",
+        "title": "im-kanagawa-lotus-underline-paper"
+      },
+      {
+        "id": "im-material-theme-palenight-underline-paper",
+        "path": "themes/im-material-theme-palenight-underline-paper.json",
+        "title": "im-material-theme-palenight-underline-paper"
+      },
+      {
+        "id": "im-synthwave-84-underline-paper",
+        "path": "themes/im-synthwave-84-underline-paper.json",
+        "title": "im-synthwave-84-underline-paper"
+      },
+      {
+        "id": "im-dark-plus-underline-paper",
+        "path": "themes/im-dark-plus-underline-paper.json",
+        "title": "im-dark-plus-underline-paper"
+      },
+      {
+        "id": "im-light-plus-underline-paper",
+        "path": "themes/im-light-plus-underline-paper.json",
+        "title": "im-light-plus-underline-paper"
+      },
+      {
+        "id": "herdr-catppuccin-underline-paper",
+        "path": "themes/herdr-catppuccin-underline-paper.json",
+        "title": "im-herdr-catppuccin-underline-paper"
+      },
+      {
+        "id": "herdr-catppuccin-latte-underline-paper",
+        "path": "themes/herdr-catppuccin-latte-underline-paper.json",
+        "title": "im-herdr-catppuccin-latte-underline-paper"
+      },
+      {
+        "id": "herdr-tokyo-night-underline-paper",
+        "path": "themes/herdr-tokyo-night-underline-paper.json",
+        "title": "im-herdr-tokyo-night-underline-paper"
+      },
+      {
+        "id": "herdr-tokyo-night-day-underline-paper",
+        "path": "themes/herdr-tokyo-night-day-underline-paper.json",
+        "title": "im-herdr-tokyo-night-day-underline-paper"
+      },
+      {
+        "id": "herdr-dracula-underline-paper",
+        "path": "themes/herdr-dracula-underline-paper.json",
+        "title": "im-herdr-dracula-underline-paper"
+      },
+      {
+        "id": "herdr-nord-underline-paper",
+        "path": "themes/herdr-nord-underline-paper.json",
+        "title": "im-herdr-nord-underline-paper"
+      },
+      {
+        "id": "herdr-gruvbox-underline-paper",
+        "path": "themes/herdr-gruvbox-underline-paper.json",
+        "title": "im-herdr-gruvbox-underline-paper"
+      },
+      {
+        "id": "herdr-gruvbox-light-underline-paper",
+        "path": "themes/herdr-gruvbox-light-underline-paper.json",
+        "title": "im-herdr-gruvbox-light-underline-paper"
+      },
+      {
+        "id": "herdr-one-dark-underline-paper",
+        "path": "themes/herdr-one-dark-underline-paper.json",
+        "title": "im-herdr-one-dark-underline-paper"
+      },
+      {
+        "id": "herdr-one-light-underline-paper",
+        "path": "themes/herdr-one-light-underline-paper.json",
+        "title": "im-herdr-one-light-underline-paper"
+      },
+      {
+        "id": "herdr-solarized-underline-paper",
+        "path": "themes/herdr-solarized-underline-paper.json",
+        "title": "im-herdr-solarized-underline-paper"
+      },
+      {
+        "id": "herdr-solarized-light-underline-paper",
+        "path": "themes/herdr-solarized-light-underline-paper.json",
+        "title": "im-herdr-solarized-light-underline-paper"
+      },
+      {
+        "id": "herdr-kanagawa-underline-paper",
+        "path": "themes/herdr-kanagawa-underline-paper.json",
+        "title": "im-herdr-kanagawa-underline-paper"
+      },
+      {
+        "id": "herdr-kanagawa-lotus-underline-paper",
+        "path": "themes/herdr-kanagawa-lotus-underline-paper.json",
+        "title": "im-herdr-kanagawa-lotus-underline-paper"
+      },
+      {
+        "id": "herdr-rose-pine-underline-paper",
+        "path": "themes/herdr-rose-pine-underline-paper.json",
+        "title": "im-herdr-rose-pine-underline-paper"
+      },
+      {
+        "id": "herdr-rose-pine-dawn-underline-paper",
+        "path": "themes/herdr-rose-pine-dawn-underline-paper.json",
+        "title": "im-herdr-rose-pine-dawn-underline-paper"
+      },
+      {
+        "id": "herdr-vesper-underline-paper",
+        "path": "themes/herdr-vesper-underline-paper.json",
+        "title": "im-herdr-vesper-underline-paper"
+      }
+    ],
+    "terminalThemes": [
+      {
+        "id": "islands-dark-underline-paper-terminal",
+        "path": "themes/islands-dark-underline-paper-terminal.json",
+        "title": "im-islands-dark-underline-paper"
+      },
+      {
+        "id": "islands-light-underline-paper-terminal",
+        "path": "themes/islands-light-underline-paper-terminal.json",
+        "title": "im-islands-light-underline-paper"
+      },
+      {
+        "id": "jetbrains-dark-underline-paper-terminal",
+        "path": "themes/jetbrains-dark-underline-paper-terminal.json",
+        "title": "im-studio-dark-underline-paper"
+      },
+      {
+        "id": "jetbrains-light-underline-paper-terminal",
+        "path": "themes/jetbrains-light-underline-paper-terminal.json",
+        "title": "im-studio-light-underline-paper"
+      },
+      {
+        "id": "classic-dark-underline-paper-terminal",
+        "path": "themes/classic-dark-underline-paper-terminal.json",
+        "title": "im-classic-dark-underline-paper"
+      },
+      {
+        "id": "classic-light-underline-paper-terminal",
+        "path": "themes/classic-light-underline-paper-terminal.json",
+        "title": "im-classic-light-underline-paper"
+      },
+      {
+        "id": "high-contrast-underline-paper-terminal",
+        "path": "themes/high-contrast-underline-paper-terminal.json",
+        "title": "im-high-contrast-underline-paper"
+      },
+      {
+        "id": "matte-underline-paper-terminal",
+        "path": "themes/matte-underline-paper-terminal.json",
+        "title": "im-matte-underline-paper"
+      },
+      {
+        "id": "graphite-underline-paper-terminal",
+        "path": "themes/graphite-underline-paper-terminal.json",
+        "title": "im-graphite-underline-paper"
+      },
+      {
+        "id": "paper-underline-paper-terminal",
+        "path": "themes/paper-underline-paper-terminal.json",
+        "title": "im-paper-underline-paper"
+      },
+      {
+        "id": "slate-underline-paper-terminal",
+        "path": "themes/slate-underline-paper-terminal.json",
+        "title": "im-slate-underline-paper"
+      },
+      {
+        "id": "im-ember-underline-paper-terminal",
+        "path": "themes/im-ember-underline-paper-terminal.json",
+        "title": "im-ember-underline-paper"
+      },
+      {
+        "id": "im-daylight-underline-paper-terminal",
+        "path": "themes/im-daylight-underline-paper-terminal.json",
+        "title": "im-daylight-underline-paper"
+      },
+      {
+        "id": "im-dracula-underline-paper-terminal",
+        "path": "themes/im-dracula-underline-paper-terminal.json",
+        "title": "im-dracula-underline-paper"
+      },
+      {
+        "id": "im-one-dark-pro-underline-paper-terminal",
+        "path": "themes/im-one-dark-pro-underline-paper-terminal.json",
+        "title": "im-one-dark-pro-underline-paper"
+      },
+      {
+        "id": "im-one-light-underline-paper-terminal",
+        "path": "themes/im-one-light-underline-paper-terminal.json",
+        "title": "im-one-light-underline-paper"
+      },
+      {
+        "id": "im-catppuccin-mocha-underline-paper-terminal",
+        "path": "themes/im-catppuccin-mocha-underline-paper-terminal.json",
+        "title": "im-catppuccin-mocha-underline-paper"
+      },
+      {
+        "id": "im-catppuccin-latte-underline-paper-terminal",
+        "path": "themes/im-catppuccin-latte-underline-paper-terminal.json",
+        "title": "im-catppuccin-latte-underline-paper"
+      },
+      {
+        "id": "im-tokyo-night-underline-paper-terminal",
+        "path": "themes/im-tokyo-night-underline-paper-terminal.json",
+        "title": "im-tokyo-night-underline-paper"
+      },
+      {
+        "id": "im-nord-underline-paper-terminal",
+        "path": "themes/im-nord-underline-paper-terminal.json",
+        "title": "im-nord-underline-paper"
+      },
+      {
+        "id": "im-github-dark-underline-paper-terminal",
+        "path": "themes/im-github-dark-underline-paper-terminal.json",
+        "title": "im-github-dark-underline-paper"
+      },
+      {
+        "id": "im-github-light-underline-paper-terminal",
+        "path": "themes/im-github-light-underline-paper-terminal.json",
+        "title": "im-github-light-underline-paper"
+      },
+      {
+        "id": "im-gruvbox-dark-underline-paper-terminal",
+        "path": "themes/im-gruvbox-dark-underline-paper-terminal.json",
+        "title": "im-gruvbox-dark-underline-paper"
+      },
+      {
+        "id": "im-gruvbox-light-underline-paper-terminal",
+        "path": "themes/im-gruvbox-light-underline-paper-terminal.json",
+        "title": "im-gruvbox-light-underline-paper"
+      },
+      {
+        "id": "im-solarized-dark-underline-paper-terminal",
+        "path": "themes/im-solarized-dark-underline-paper-terminal.json",
+        "title": "im-solarized-dark-underline-paper"
+      },
+      {
+        "id": "im-solarized-light-underline-paper-terminal",
+        "path": "themes/im-solarized-light-underline-paper-terminal.json",
+        "title": "im-solarized-light-underline-paper"
+      },
+      {
+        "id": "im-rose-pine-underline-paper-terminal",
+        "path": "themes/im-rose-pine-underline-paper-terminal.json",
+        "title": "im-rose-pine-underline-paper"
+      },
+      {
+        "id": "im-rose-pine-dawn-underline-paper-terminal",
+        "path": "themes/im-rose-pine-dawn-underline-paper-terminal.json",
+        "title": "im-rose-pine-dawn-underline-paper"
+      },
+      {
+        "id": "im-night-owl-underline-paper-terminal",
+        "path": "themes/im-night-owl-underline-paper-terminal.json",
+        "title": "im-night-owl-underline-paper"
+      },
+      {
+        "id": "im-night-owl-light-underline-paper-terminal",
+        "path": "themes/im-night-owl-light-underline-paper-terminal.json",
+        "title": "im-night-owl-light-underline-paper"
+      },
+      {
+        "id": "im-ayu-dark-underline-paper-terminal",
+        "path": "themes/im-ayu-dark-underline-paper-terminal.json",
+        "title": "im-ayu-dark-underline-paper"
+      },
+      {
+        "id": "im-ayu-light-underline-paper-terminal",
+        "path": "themes/im-ayu-light-underline-paper-terminal.json",
+        "title": "im-ayu-light-underline-paper"
+      },
+      {
+        "id": "im-monokai-underline-paper-terminal",
+        "path": "themes/im-monokai-underline-paper-terminal.json",
+        "title": "im-monokai-underline-paper"
+      },
+      {
+        "id": "im-kanagawa-wave-underline-paper-terminal",
+        "path": "themes/im-kanagawa-wave-underline-paper-terminal.json",
+        "title": "im-kanagawa-wave-underline-paper"
+      },
+      {
+        "id": "im-kanagawa-lotus-underline-paper-terminal",
+        "path": "themes/im-kanagawa-lotus-underline-paper-terminal.json",
+        "title": "im-kanagawa-lotus-underline-paper"
+      },
+      {
+        "id": "im-material-theme-palenight-underline-paper-terminal",
+        "path": "themes/im-material-theme-palenight-underline-paper-terminal.json",
+        "title": "im-material-theme-palenight-underline-paper"
+      },
+      {
+        "id": "im-synthwave-84-underline-paper-terminal",
+        "path": "themes/im-synthwave-84-underline-paper-terminal.json",
+        "title": "im-synthwave-84-underline-paper"
+      },
+      {
+        "id": "im-dark-plus-underline-paper-terminal",
+        "path": "themes/im-dark-plus-underline-paper-terminal.json",
+        "title": "im-dark-plus-underline-paper"
+      },
+      {
+        "id": "im-light-plus-underline-paper-terminal",
+        "path": "themes/im-light-plus-underline-paper-terminal.json",
+        "title": "im-light-plus-underline-paper"
+      },
+      {
+        "id": "herdr-catppuccin-underline-paper-terminal",
+        "path": "themes/herdr-catppuccin-underline-paper-terminal.json",
+        "title": "im-herdr-catppuccin-underline-paper"
+      },
+      {
+        "id": "herdr-catppuccin-latte-underline-paper-terminal",
+        "path": "themes/herdr-catppuccin-latte-underline-paper-terminal.json",
+        "title": "im-herdr-catppuccin-latte-underline-paper"
+      },
+      {
+        "id": "herdr-tokyo-night-underline-paper-terminal",
+        "path": "themes/herdr-tokyo-night-underline-paper-terminal.json",
+        "title": "im-herdr-tokyo-night-underline-paper"
+      },
+      {
+        "id": "herdr-tokyo-night-day-underline-paper-terminal",
+        "path": "themes/herdr-tokyo-night-day-underline-paper-terminal.json",
+        "title": "im-herdr-tokyo-night-day-underline-paper"
+      },
+      {
+        "id": "herdr-dracula-underline-paper-terminal",
+        "path": "themes/herdr-dracula-underline-paper-terminal.json",
+        "title": "im-herdr-dracula-underline-paper"
+      },
+      {
+        "id": "herdr-nord-underline-paper-terminal",
+        "path": "themes/herdr-nord-underline-paper-terminal.json",
+        "title": "im-herdr-nord-underline-paper"
+      },
+      {
+        "id": "herdr-gruvbox-underline-paper-terminal",
+        "path": "themes/herdr-gruvbox-underline-paper-terminal.json",
+        "title": "im-herdr-gruvbox-underline-paper"
+      },
+      {
+        "id": "herdr-gruvbox-light-underline-paper-terminal",
+        "path": "themes/herdr-gruvbox-light-underline-paper-terminal.json",
+        "title": "im-herdr-gruvbox-light-underline-paper"
+      },
+      {
+        "id": "herdr-one-dark-underline-paper-terminal",
+        "path": "themes/herdr-one-dark-underline-paper-terminal.json",
+        "title": "im-herdr-one-dark-underline-paper"
+      },
+      {
+        "id": "herdr-one-light-underline-paper-terminal",
+        "path": "themes/herdr-one-light-underline-paper-terminal.json",
+        "title": "im-herdr-one-light-underline-paper"
+      },
+      {
+        "id": "herdr-solarized-underline-paper-terminal",
+        "path": "themes/herdr-solarized-underline-paper-terminal.json",
+        "title": "im-herdr-solarized-underline-paper"
+      },
+      {
+        "id": "herdr-solarized-light-underline-paper-terminal",
+        "path": "themes/herdr-solarized-light-underline-paper-terminal.json",
+        "title": "im-herdr-solarized-light-underline-paper"
+      },
+      {
+        "id": "herdr-kanagawa-underline-paper-terminal",
+        "path": "themes/herdr-kanagawa-underline-paper-terminal.json",
+        "title": "im-herdr-kanagawa-underline-paper"
+      },
+      {
+        "id": "herdr-kanagawa-lotus-underline-paper-terminal",
+        "path": "themes/herdr-kanagawa-lotus-underline-paper-terminal.json",
+        "title": "im-herdr-kanagawa-lotus-underline-paper"
+      },
+      {
+        "id": "herdr-rose-pine-underline-paper-terminal",
+        "path": "themes/herdr-rose-pine-underline-paper-terminal.json",
+        "title": "im-herdr-rose-pine-underline-paper"
+      },
+      {
+        "id": "herdr-rose-pine-dawn-underline-paper-terminal",
+        "path": "themes/herdr-rose-pine-dawn-underline-paper-terminal.json",
+        "title": "im-herdr-rose-pine-dawn-underline-paper"
+      },
+      {
+        "id": "herdr-vesper-underline-paper-terminal",
+        "path": "themes/herdr-vesper-underline-paper-terminal.json",
+        "title": "im-herdr-vesper-underline-paper"
+      }
+    ]
+  },
+  "capabilities": []
+}

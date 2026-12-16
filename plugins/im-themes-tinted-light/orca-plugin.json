@@ -1,0 +1,580 @@
+{
+  "manifestVersion": 2,
+  "id": "im-themes-tinted-light",
+  "name": "im Themes · Tinted Light",
+  "version": "1.0.0",
+  "execution": "data",
+  "description": "56 light app and terminal themes with an accent-tinted tab strip, derived from the im Theme Collection and im Herdr-style palettes. GoLand Islands referenced.",
+  "license": "MIT",
+  "repository": "https://github.com/im-adarsh/orca",
+  "engines": {
+    "orca": ">=1.4.253"
+  },
+  "contributes": {
+    "themes": [
+      {
+        "id": "islands-dark-tinted-light",
+        "path": "themes/islands-dark-tinted-light.json",
+        "title": "im-islands-dark-tinted-light"
+      },
+      {
+        "id": "islands-light-tinted-light",
+        "path": "themes/islands-light-tinted-light.json",
+        "title": "im-islands-light-tinted-light"
+      },
+      {
+        "id": "jetbrains-dark-tinted-light",
+        "path": "themes/jetbrains-dark-tinted-light.json",
+        "title": "im-studio-dark-tinted-light"
+      },
+      {
+        "id": "jetbrains-light-tinted-light",
+        "path": "themes/jetbrains-light-tinted-light.json",
+        "title": "im-studio-light-tinted-light"
+      },
+      {
+        "id": "classic-dark-tinted-light",
+        "path": "themes/classic-dark-tinted-light.json",
+        "title": "im-classic-dark-tinted-light"
+      },
+      {
+        "id": "classic-light-tinted-light",
+        "path": "themes/classic-light-tinted-light.json",
+        "title": "im-classic-light-tinted-light"
+      },
+      {
+        "id": "high-contrast-tinted-light",
+        "path": "themes/high-contrast-tinted-light.json",
+        "title": "im-high-contrast-tinted-light"
+      },
+      {
+        "id": "matte-tinted-light",
+        "path": "themes/matte-tinted-light.json",
+        "title": "im-matte-tinted-light"
+      },
+      {
+        "id": "graphite-tinted-light",
+        "path": "themes/graphite-tinted-light.json",
+        "title": "im-graphite-tinted-light"
+      },
+      {
+        "id": "paper-tinted-light",
+        "path": "themes/paper-tinted-light.json",
+        "title": "im-paper-tinted-light"
+      },
+      {
+        "id": "slate-tinted-light",
+        "path": "themes/slate-tinted-light.json",
+        "title": "im-slate-tinted-light"
+      },
+      {
+        "id": "im-ember-tinted-light",
+        "path": "themes/im-ember-tinted-light.json",
+        "title": "im-ember-tinted-light"
+      },
+      {
+        "id": "im-daylight-tinted-light",
+        "path": "themes/im-daylight-tinted-light.json",
+        "title": "im-daylight-tinted-light"
+      },
+      {
+        "id": "im-dracula-tinted-light",
+        "path": "themes/im-dracula-tinted-light.json",
+        "title": "im-dracula-tinted-light"
+      },
+      {
+        "id": "im-one-dark-pro-tinted-light",
+        "path": "themes/im-one-dark-pro-tinted-light.json",
+        "title": "im-one-dark-pro-tinted-light"
+      },
+      {
+        "id": "im-one-light-tinted-light",
+        "path": "themes/im-one-light-tinted-light.json",
+        "title": "im-one-light-tinted-light"
+      },
+      {
+        "id": "im-catppuccin-mocha-tinted-light",
+        "path": "themes/im-catppuccin-mocha-tinted-light.json",
+        "title": "im-catppuccin-mocha-tinted-light"
+      },
+      {
+        "id": "im-catppuccin-latte-tinted-light",
+        "path": "themes/im-catppuccin-latte-tinted-light.json",
+        "title": "im-catppuccin-latte-tinted-light"
+      },
+      {
+        "id": "im-tokyo-night-tinted-light",
+        "path": "themes/im-tokyo-night-tinted-light.json",
+        "title": "im-tokyo-night-tinted-light"
+      },
+      {
+        "id": "im-nord-tinted-light",
+        "path": "themes/im-nord-tinted-light.json",
+        "title": "im-nord-tinted-light"
+      },
+      {
+        "id": "im-github-dark-tinted-light",
+        "path": "themes/im-github-dark-tinted-light.json",
+        "title": "im-github-dark-tinted-light"
+      },
+      {
+        "id": "im-github-light-tinted-light",
+        "path": "themes/im-github-light-tinted-light.json",
+        "title": "im-github-light-tinted-light"
+      },
+      {
+        "id": "im-gruvbox-dark-tinted-light",
+        "path": "themes/im-gruvbox-dark-tinted-light.json",
+        "title": "im-gruvbox-dark-tinted-light"
+      },
+      {
+        "id": "im-gruvbox-light-tinted-light",
+        "path": "themes/im-gruvbox-light-tinted-light.json",
+        "title": "im-gruvbox-light-tinted-light"
+      },
+      {
+        "id": "im-solarized-dark-tinted-light",
+        "path": "themes/im-solarized-dark-tinted-light.json",
+        "title": "im-solarized-dark-tinted-light"
+      },
+      {
+        "id": "im-solarized-light-tinted-light",
+        "path": "themes/im-solarized-light-tinted-light.json",
+        "title": "im-solarized-light-tinted-light"
+      },
+      {
+        "id": "im-rose-pine-tinted-light",
+        "path": "themes/im-rose-pine-tinted-light.json",
+        "title": "im-rose-pine-tinted-light"
+      },
+      {
+        "id": "im-rose-pine-dawn-tinted-light",
+        "path": "themes/im-rose-pine-dawn-tinted-light.json",
+        "title": "im-rose-pine-dawn-tinted-light"
+      },
+      {
+        "id": "im-night-owl-tinted-light",
+        "path": "themes/im-night-owl-tinted-light.json",
+        "title": "im-night-owl-tinted-light"
+      },
+      {
+        "id": "im-night-owl-light-tinted-light",
+        "path": "themes/im-night-owl-light-tinted-light.json",
+        "title": "im-night-owl-light-tinted-light"
+      },
+      {
+        "id": "im-ayu-dark-tinted-light",
+        "path": "themes/im-ayu-dark-tinted-light.json",
+        "title": "im-ayu-dark-tinted-light"
+      },
+      {
+        "id": "im-ayu-light-tinted-light",
+        "path": "themes/im-ayu-light-tinted-light.json",
+        "title": "im-ayu-light-tinted-light"
+      },
+      {
+        "id": "im-monokai-tinted-light",
+        "path": "themes/im-monokai-tinted-light.json",
+        "title": "im-monokai-tinted-light"
+      },
+      {
+        "id": "im-kanagawa-wave-tinted-light",
+        "path": "themes/im-kanagawa-wave-tinted-light.json",
+        "title": "im-kanagawa-wave-tinted-light"
+      },
+      {
+        "id": "im-kanagawa-lotus-tinted-light",
+        "path": "themes/im-kanagawa-lotus-tinted-light.json",
+        "title": "im-kanagawa-lotus-tinted-light"
+      },
+      {
+        "id": "im-material-theme-palenight-tinted-light",
+        "path": "themes/im-material-theme-palenight-tinted-light.json",
+        "title": "im-material-theme-palenight-tinted-light"
+      },
+      {
+        "id": "im-synthwave-84-tinted-light",
+        "path": "themes/im-synthwave-84-tinted-light.json",
+        "title": "im-synthwave-84-tinted-light"
+      },
+      {
+        "id": "im-dark-plus-tinted-light",
+        "path": "themes/im-dark-plus-tinted-light.json",
+        "title": "im-dark-plus-tinted-light"
+      },
+      {
+        "id": "im-light-plus-tinted-light",
+        "path": "themes/im-light-plus-tinted-light.json",
+        "title": "im-light-plus-tinted-light"
+      },
+      {
+        "id": "herdr-catppuccin-tinted-light",
+        "path": "themes/herdr-catppuccin-tinted-light.json",
+        "title": "im-herdr-catppuccin-tinted-light"
+      },
+      {
+        "id": "herdr-catppuccin-latte-tinted-light",
+        "path": "themes/herdr-catppuccin-latte-tinted-light.json",
+        "title": "im-herdr-catppuccin-latte-tinted-light"
+      },
+      {
+        "id": "herdr-tokyo-night-tinted-light",
+        "path": "themes/herdr-tokyo-night-tinted-light.json",
+        "title": "im-herdr-tokyo-night-tinted-light"
+      },
+      {
+        "id": "herdr-tokyo-night-day-tinted-light",
+        "path": "themes/herdr-tokyo-night-day-tinted-light.json",
+        "title": "im-herdr-tokyo-night-day-tinted-light"
+      },
+      {
+        "id": "herdr-dracula-tinted-light",
+        "path": "themes/herdr-dracula-tinted-light.json",
+        "title": "im-herdr-dracula-tinted-light"
+      },
+      {
+        "id": "herdr-nord-tinted-light",
+        "path": "themes/herdr-nord-tinted-light.json",
+        "title": "im-herdr-nord-tinted-light"
+      },
+      {
+        "id": "herdr-gruvbox-tinted-light",
+        "path": "themes/herdr-gruvbox-tinted-light.json",
+        "title": "im-herdr-gruvbox-tinted-light"
+      },
+      {
+        "id": "herdr-gruvbox-light-tinted-light",
+        "path": "themes/herdr-gruvbox-light-tinted-light.json",
+        "title": "im-herdr-gruvbox-light-tinted-light"
+      },
+      {
+        "id": "herdr-one-dark-tinted-light",
+        "path": "themes/herdr-one-dark-tinted-light.json",
+        "title": "im-herdr-one-dark-tinted-light"
+      },
+      {
+        "id": "herdr-one-light-tinted-light",
+        "path": "themes/herdr-one-light-tinted-light.json",
+        "title": "im-herdr-one-light-tinted-light"
+      },
+      {
+        "id": "herdr-solarized-tinted-light",
+        "path": "themes/herdr-solarized-tinted-light.json",
+        "title": "im-herdr-solarized-tinted-light"
+      },
+      {
+        "id": "herdr-solarized-light-tinted-light",
+        "path": "themes/herdr-solarized-light-tinted-light.json",
+        "title": "im-herdr-solarized-light-tinted-light"
+      },
+      {
+        "id": "herdr-kanagawa-tinted-light",
+        "path": "themes/herdr-kanagawa-tinted-light.json",
+        "title": "im-herdr-kanagawa-tinted-light"
+      },
+      {
+        "id": "herdr-kanagawa-lotus-tinted-light",
+        "path": "themes/herdr-kanagawa-lotus-tinted-light.json",
+        "title": "im-herdr-kanagawa-lotus-tinted-light"
+      },
+      {
+        "id": "herdr-rose-pine-tinted-light",
+        "path": "themes/herdr-rose-pine-tinted-light.json",
+        "title": "im-herdr-rose-pine-tinted-light"
+      },
+      {
+        "id": "herdr-rose-pine-dawn-tinted-light",
+        "path": "themes/herdr-rose-pine-dawn-tinted-light.json",
+        "title": "im-herdr-rose-pine-dawn-tinted-light"
+      },
+      {
+        "id": "herdr-vesper-tinted-light",
+        "path": "themes/herdr-vesper-tinted-light.json",
+        "title": "im-herdr-vesper-tinted-light"
+      }
+    ],
+    "terminalThemes": [
+      {
+        "id": "islands-dark-tinted-light-terminal",
+        "path": "themes/islands-dark-tinted-light-terminal.json",
+        "title": "im-islands-dark-tinted-light"
+      },
+      {
+        "id": "islands-light-tinted-light-terminal",
+        "path": "themes/islands-light-tinted-light-terminal.json",
+        "title": "im-islands-light-tinted-light"
+      },
+      {
+        "id": "jetbrains-dark-tinted-light-terminal",
+        "path": "themes/jetbrains-dark-tinted-light-terminal.json",
+        "title": "im-studio-dark-tinted-light"
+      },
+      {
+        "id": "jetbrains-light-tinted-light-terminal",
+        "path": "themes/jetbrains-light-tinted-light-terminal.json",
+        "title": "im-studio-light-tinted-light"
+      },
+      {
+        "id": "classic-dark-tinted-light-terminal",
+        "path": "themes/classic-dark-tinted-light-terminal.json",
+        "title": "im-classic-dark-tinted-light"
+      },
+      {
+        "id": "classic-light-tinted-light-terminal",
+        "path": "themes/classic-light-tinted-light-terminal.json",
+        "title": "im-classic-light-tinted-light"
+      },
+      {
+        "id": "high-contrast-tinted-light-terminal",
+        "path": "themes/high-contrast-tinted-light-terminal.json",
+        "title": "im-high-contrast-tinted-light"
+      },
+      {
+        "id": "matte-tinted-light-terminal",
+        "path": "themes/matte-tinted-light-terminal.json",
+        "title": "im-matte-tinted-light"
+      },
+      {
+        "id": "graphite-tinted-light-terminal",
+        "path": "themes/graphite-tinted-light-terminal.json",
+        "title": "im-graphite-tinted-light"
+      },
+      {
+        "id": "paper-tinted-light-terminal",
+        "path": "themes/paper-tinted-light-terminal.json",
+        "title": "im-paper-tinted-light"
+      },
+      {
+        "id": "slate-tinted-light-terminal",
+        "path": "themes/slate-tinted-light-terminal.json",
+        "title": "im-slate-tinted-light"
+      },
+      {
+        "id": "im-ember-tinted-light-terminal",
+        "path": "themes/im-ember-tinted-light-terminal.json",
+        "title": "im-ember-tinted-light"
+      },
+      {
+        "id": "im-daylight-tinted-light-terminal",
+        "path": "themes/im-daylight-tinted-light-terminal.json",
+        "title": "im-daylight-tinted-light"
+      },
+      {
+        "id": "im-dracula-tinted-light-terminal",
+        "path": "themes/im-dracula-tinted-light-terminal.json",
+        "title": "im-dracula-tinted-light"
+      },
+      {
+        "id": "im-one-dark-pro-tinted-light-terminal",
+        "path": "themes/im-one-dark-pro-tinted-light-terminal.json",
+        "title": "im-one-dark-pro-tinted-light"
+      },
+      {
+        "id": "im-one-light-tinted-light-terminal",
+        "path": "themes/im-one-light-tinted-light-terminal.json",
+        "title": "im-one-light-tinted-light"
+      },
+      {
+        "id": "im-catppuccin-mocha-tinted-light-terminal",
+        "path": "themes/im-catppuccin-mocha-tinted-light-terminal.json",
+        "title": "im-catppuccin-mocha-tinted-light"
+      },
+      {
+        "id": "im-catppuccin-latte-tinted-light-terminal",
+        "path": "themes/im-catppuccin-latte-tinted-light-terminal.json",
+        "title": "im-catppuccin-latte-tinted-light"
+      },
+      {
+        "id": "im-tokyo-night-tinted-light-terminal",
+        "path": "themes/im-tokyo-night-tinted-light-terminal.json",
+        "title": "im-tokyo-night-tinted-light"
+      },
+      {
+        "id": "im-nord-tinted-light-terminal",
+        "path": "themes/im-nord-tinted-light-terminal.json",
+        "title": "im-nord-tinted-light"
+      },
+      {
+        "id": "im-github-dark-tinted-light-terminal",
+        "path": "themes/im-github-dark-tinted-light-terminal.json",
+        "title": "im-github-dark-tinted-light"
+      },
+      {
+        "id": "im-github-light-tinted-light-terminal",
+        "path": "themes/im-github-light-tinted-light-terminal.json",
+        "title": "im-github-light-tinted-light"
+      },
+      {
+        "id": "im-gruvbox-dark-tinted-light-terminal",
+        "path": "themes/im-gruvbox-dark-tinted-light-terminal.json",
+        "title": "im-gruvbox-dark-tinted-light"
+      },
+      {
+        "id": "im-gruvbox-light-tinted-light-terminal",
+        "path": "themes/im-gruvbox-light-tinted-light-terminal.json",
+        "title": "im-gruvbox-light-tinted-light"
+      },
+      {
+        "id": "im-solarized-dark-tinted-light-terminal",
+        "path": "themes/im-solarized-dark-tinted-light-terminal.json",
+        "title": "im-solarized-dark-tinted-light"
+      },
+      {
+        "id": "im-solarized-light-tinted-light-terminal",
+        "path": "themes/im-solarized-light-tinted-light-terminal.json",
+        "title": "im-solarized-light-tinted-light"
+      },
+      {
+        "id": "im-rose-pine-tinted-light-terminal",
+        "path": "themes/im-rose-pine-tinted-light-terminal.json",
+        "title": "im-rose-pine-tinted-light"
+      },
+      {
+        "id": "im-rose-pine-dawn-tinted-light-terminal",
+        "path": "themes/im-rose-pine-dawn-tinted-light-terminal.json",
+        "title": "im-rose-pine-dawn-tinted-light"
+      },
+      {
+        "id": "im-night-owl-tinted-light-terminal",
+        "path": "themes/im-night-owl-tinted-light-terminal.json",
+        "title": "im-night-owl-tinted-light"
+      },
+      {
+        "id": "im-night-owl-light-tinted-light-terminal",
+        "path": "themes/im-night-owl-light-tinted-light-terminal.json",
+        "title": "im-night-owl-light-tinted-light"
+      },
+      {
+        "id": "im-ayu-dark-tinted-light-terminal",
+        "path": "themes/im-ayu-dark-tinted-light-terminal.json",
+        "title": "im-ayu-dark-tinted-light"
+      },
+      {
+        "id": "im-ayu-light-tinted-light-terminal",
+        "path": "themes/im-ayu-light-tinted-light-terminal.json",
+        "title": "im-ayu-light-tinted-light"
+      },
+      {
+        "id": "im-monokai-tinted-light-terminal",
+        "path": "themes/im-monokai-tinted-light-terminal.json",
+        "title": "im-monokai-tinted-light"
+      },
+      {
+        "id": "im-kanagawa-wave-tinted-light-terminal",
+        "path": "themes/im-kanagawa-wave-tinted-light-terminal.json",
+        "title": "im-kanagawa-wave-tinted-light"
+      },
+      {
+        "id": "im-kanagawa-lotus-tinted-light-terminal",
+        "path": "themes/im-kanagawa-lotus-tinted-light-terminal.json",
+        "title": "im-kanagawa-lotus-tinted-light"
+      },
+      {
+        "id": "im-material-theme-palenight-tinted-light-terminal",
+        "path": "themes/im-material-theme-palenight-tinted-light-terminal.json",
+        "title": "im-material-theme-palenight-tinted-light"
+      },
+      {
+        "id": "im-synthwave-84-tinted-light-terminal",
+        "path": "themes/im-synthwave-84-tinted-light-terminal.json",
+        "title": "im-synthwave-84-tinted-light"
+      },
+      {
+        "id": "im-dark-plus-tinted-light-terminal",
+        "path": "themes/im-dark-plus-tinted-light-terminal.json",
+        "title": "im-dark-plus-tinted-light"
+      },
+      {
+        "id": "im-light-plus-tinted-light-terminal",
+        "path": "themes/im-light-plus-tinted-light-terminal.json",
+        "title": "im-light-plus-tinted-light"
+      },
+      {
+        "id": "herdr-catppuccin-tinted-light-terminal",
+        "path": "themes/herdr-catppuccin-tinted-light-terminal.json",
+        "title": "im-herdr-catppuccin-tinted-light"
+      },
+      {
+        "id": "herdr-catppuccin-latte-tinted-light-terminal",
+        "path": "themes/herdr-catppuccin-latte-tinted-light-terminal.json",
+        "title": "im-herdr-catppuccin-latte-tinted-light"
+      },
+      {
+        "id": "herdr-tokyo-night-tinted-light-terminal",
+        "path": "themes/herdr-tokyo-night-tinted-light-terminal.json",
+        "title": "im-herdr-tokyo-night-tinted-light"
+      },
+      {
+        "id": "herdr-tokyo-night-day-tinted-light-terminal",
+        "path": "themes/herdr-tokyo-night-day-tinted-light-terminal.json",
+        "title": "im-herdr-tokyo-night-day-tinted-light"
+      },
+      {
+        "id": "herdr-dracula-tinted-light-terminal",
+        "path": "themes/herdr-dracula-tinted-light-terminal.json",
+        "title": "im-herdr-dracula-tinted-light"
+      },
+      {
+        "id": "herdr-nord-tinted-light-terminal",
+        "path": "themes/herdr-nord-tinted-light-terminal.json",
+        "title": "im-herdr-nord-tinted-light"
+      },
+      {
+        "id": "herdr-gruvbox-tinted-light-terminal",
+        "path": "themes/herdr-gruvbox-tinted-light-terminal.json",
+        "title": "im-herdr-gruvbox-tinted-light"
+      },
+      {
+        "id": "herdr-gruvbox-light-tinted-light-terminal",
+        "path": "themes/herdr-gruvbox-light-tinted-light-terminal.json",
+        "title": "im-herdr-gruvbox-light-tinted-light"
+      },
+      {
+        "id": "herdr-one-dark-tinted-light-terminal",
+        "path": "themes/herdr-one-dark-tinted-light-terminal.json",
+        "title": "im-herdr-one-dark-tinted-light"
+      },
+      {
+        "id": "herdr-one-light-tinted-light-terminal",
+        "path": "themes/herdr-one-light-tinted-light-terminal.json",
+        "title": "im-herdr-one-light-tinted-light"
+      },
+      {
+        "id": "herdr-solarized-tinted-light-terminal",
+        "path": "themes/herdr-solarized-tinted-light-terminal.json",
+        "title": "im-herdr-solarized-tinted-light"
+      },
+      {
+        "id": "herdr-solarized-light-tinted-light-terminal",
+        "path": "themes/herdr-solarized-light-tinted-light-terminal.json",
+        "title": "im-herdr-solarized-light-tinted-light"
+      },
+      {
+        "id": "herdr-kanagawa-tinted-light-terminal",
+        "path": "themes/herdr-kanagawa-tinted-light-terminal.json",
+        "title": "im-herdr-kanagawa-tinted-light"
+      },
+      {
+        "id": "herdr-kanagawa-lotus-tinted-light-terminal",
+        "path": "themes/herdr-kanagawa-lotus-tinted-light-terminal.json",
+        "title": "im-herdr-kanagawa-lotus-tinted-light"
+      },
+      {
+        "id": "herdr-rose-pine-tinted-light-terminal",
+        "path": "themes/herdr-rose-pine-tinted-light-terminal.json",
+        "title": "im-herdr-rose-pine-tinted-light"
+      },
+      {
+        "id": "herdr-rose-pine-dawn-tinted-light-terminal",
+        "path": "themes/herdr-rose-pine-dawn-tinted-light-terminal.json",
+        "title": "im-herdr-rose-pine-dawn-tinted-light"
+      },
+      {
+        "id": "herdr-vesper-tinted-light-terminal",
+        "path": "themes/herdr-vesper-tinted-light-terminal.json",
+        "title": "im-herdr-vesper-tinted-light"
+      }
+    ]
+  },
+  "capabilities": []
+}
