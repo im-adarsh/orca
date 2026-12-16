@@ -1,0 +1,350 @@
+{
+  "manifestVersion": 2,
+  "id": "im-themes-underline-light",
+  "name": "im Themes · Underline Light",
+  "version": "1.0.0",
+  "execution": "data",
+  "description": "33 light app and terminal themes with an accent underline under the active tab, derived from the im Theme Collection and im Herdr-style palettes. GoLand Islands referenced.",
+  "license": "MIT AND Apache-2.0",
+  "repository": "https://github.com/im-adarsh/orca",
+  "engines": {
+    "orca": ">=1.4.253"
+  },
+  "contributes": {
+    "themes": [
+      {
+        "id": "islands-dark-underline-light",
+        "path": "themes/islands-dark-underline-light.json",
+        "title": "im-islands-dark-underline-light"
+      },
+      {
+        "id": "jetbrains-dark-underline-light",
+        "path": "themes/jetbrains-dark-underline-light.json",
+        "title": "im-studio-dark-underline-light"
+      },
+      {
+        "id": "classic-dark-underline-light",
+        "path": "themes/classic-dark-underline-light.json",
+        "title": "im-classic-dark-underline-light"
+      },
+      {
+        "id": "high-contrast-underline-light",
+        "path": "themes/high-contrast-underline-light.json",
+        "title": "im-high-contrast-underline-light"
+      },
+      {
+        "id": "graphite-underline-light",
+        "path": "themes/graphite-underline-light.json",
+        "title": "im-graphite-underline-light"
+      },
+      {
+        "id": "slate-underline-light",
+        "path": "themes/slate-underline-light.json",
+        "title": "im-slate-underline-light"
+      },
+      {
+        "id": "im-ember-underline-light",
+        "path": "themes/im-ember-underline-light.json",
+        "title": "im-ember-underline-light"
+      },
+      {
+        "id": "im-dracula-underline-light",
+        "path": "themes/im-dracula-underline-light.json",
+        "title": "im-dracula-underline-light"
+      },
+      {
+        "id": "im-one-dark-pro-underline-light",
+        "path": "themes/im-one-dark-pro-underline-light.json",
+        "title": "im-one-dark-pro-underline-light"
+      },
+      {
+        "id": "im-catppuccin-mocha-underline-light",
+        "path": "themes/im-catppuccin-mocha-underline-light.json",
+        "title": "im-catppuccin-mocha-underline-light"
+      },
+      {
+        "id": "im-tokyo-night-underline-light",
+        "path": "themes/im-tokyo-night-underline-light.json",
+        "title": "im-tokyo-night-underline-light"
+      },
+      {
+        "id": "im-nord-underline-light",
+        "path": "themes/im-nord-underline-light.json",
+        "title": "im-nord-underline-light"
+      },
+      {
+        "id": "im-github-dark-underline-light",
+        "path": "themes/im-github-dark-underline-light.json",
+        "title": "im-github-dark-underline-light"
+      },
+      {
+        "id": "im-gruvbox-dark-underline-light",
+        "path": "themes/im-gruvbox-dark-underline-light.json",
+        "title": "im-gruvbox-dark-underline-light"
+      },
+      {
+        "id": "im-solarized-dark-underline-light",
+        "path": "themes/im-solarized-dark-underline-light.json",
+        "title": "im-solarized-dark-underline-light"
+      },
+      {
+        "id": "im-rose-pine-underline-light",
+        "path": "themes/im-rose-pine-underline-light.json",
+        "title": "im-rose-pine-underline-light"
+      },
+      {
+        "id": "im-night-owl-underline-light",
+        "path": "themes/im-night-owl-underline-light.json",
+        "title": "im-night-owl-underline-light"
+      },
+      {
+        "id": "im-ayu-dark-underline-light",
+        "path": "themes/im-ayu-dark-underline-light.json",
+        "title": "im-ayu-dark-underline-light"
+      },
+      {
+        "id": "im-monokai-underline-light",
+        "path": "themes/im-monokai-underline-light.json",
+        "title": "im-monokai-underline-light"
+      },
+      {
+        "id": "im-kanagawa-wave-underline-light",
+        "path": "themes/im-kanagawa-wave-underline-light.json",
+        "title": "im-kanagawa-wave-underline-light"
+      },
+      {
+        "id": "im-material-theme-palenight-underline-light",
+        "path": "themes/im-material-theme-palenight-underline-light.json",
+        "title": "im-material-theme-palenight-underline-light"
+      },
+      {
+        "id": "im-synthwave-84-underline-light",
+        "path": "themes/im-synthwave-84-underline-light.json",
+        "title": "im-synthwave-84-underline-light"
+      },
+      {
+        "id": "im-dark-plus-underline-light",
+        "path": "themes/im-dark-plus-underline-light.json",
+        "title": "im-dark-plus-underline-light"
+      },
+      {
+        "id": "herdr-catppuccin-underline-light",
+        "path": "themes/herdr-catppuccin-underline-light.json",
+        "title": "im-herdr-catppuccin-underline-light"
+      },
+      {
+        "id": "herdr-tokyo-night-underline-light",
+        "path": "themes/herdr-tokyo-night-underline-light.json",
+        "title": "im-herdr-tokyo-night-underline-light"
+      },
+      {
+        "id": "herdr-dracula-underline-light",
+        "path": "themes/herdr-dracula-underline-light.json",
+        "title": "im-herdr-dracula-underline-light"
+      },
+      {
+        "id": "herdr-nord-underline-light",
+        "path": "themes/herdr-nord-underline-light.json",
+        "title": "im-herdr-nord-underline-light"
+      },
+      {
+        "id": "herdr-gruvbox-underline-light",
+        "path": "themes/herdr-gruvbox-underline-light.json",
+        "title": "im-herdr-gruvbox-underline-light"
+      },
+      {
+        "id": "herdr-one-dark-underline-light",
+        "path": "themes/herdr-one-dark-underline-light.json",
+        "title": "im-herdr-one-dark-underline-light"
+      },
+      {
+        "id": "herdr-solarized-underline-light",
+        "path": "themes/herdr-solarized-underline-light.json",
+        "title": "im-herdr-solarized-underline-light"
+      },
+      {
+        "id": "herdr-kanagawa-underline-light",
+        "path": "themes/herdr-kanagawa-underline-light.json",
+        "title": "im-herdr-kanagawa-underline-light"
+      },
+      {
+        "id": "herdr-rose-pine-underline-light",
+        "path": "themes/herdr-rose-pine-underline-light.json",
+        "title": "im-herdr-rose-pine-underline-light"
+      },
+      {
+        "id": "herdr-vesper-underline-light",
+        "path": "themes/herdr-vesper-underline-light.json",
+        "title": "im-herdr-vesper-underline-light"
+      }
+    ],
+    "terminalThemes": [
+      {
+        "id": "islands-dark-underline-light-terminal",
+        "path": "themes/islands-dark-underline-light-terminal.json",
+        "title": "im-islands-dark-underline-light"
+      },
+      {
+        "id": "jetbrains-dark-underline-light-terminal",
+        "path": "themes/jetbrains-dark-underline-light-terminal.json",
+        "title": "im-studio-dark-underline-light"
+      },
+      {
+        "id": "classic-dark-underline-light-terminal",
+        "path": "themes/classic-dark-underline-light-terminal.json",
+        "title": "im-classic-dark-underline-light"
+      },
+      {
+        "id": "high-contrast-underline-light-terminal",
+        "path": "themes/high-contrast-underline-light-terminal.json",
+        "title": "im-high-contrast-underline-light"
+      },
+      {
+        "id": "graphite-underline-light-terminal",
+        "path": "themes/graphite-underline-light-terminal.json",
+        "title": "im-graphite-underline-light"
+      },
+      {
+        "id": "slate-underline-light-terminal",
+        "path": "themes/slate-underline-light-terminal.json",
+        "title": "im-slate-underline-light"
+      },
+      {
+        "id": "im-ember-underline-light-terminal",
+        "path": "themes/im-ember-underline-light-terminal.json",
+        "title": "im-ember-underline-light"
+      },
+      {
+        "id": "im-dracula-underline-light-terminal",
+        "path": "themes/im-dracula-underline-light-terminal.json",
+        "title": "im-dracula-underline-light"
+      },
+      {
+        "id": "im-one-dark-pro-underline-light-terminal",
+        "path": "themes/im-one-dark-pro-underline-light-terminal.json",
+        "title": "im-one-dark-pro-underline-light"
+      },
+      {
+        "id": "im-catppuccin-mocha-underline-light-terminal",
+        "path": "themes/im-catppuccin-mocha-underline-light-terminal.json",
+        "title": "im-catppuccin-mocha-underline-light"
+      },
+      {
+        "id": "im-tokyo-night-underline-light-terminal",
+        "path": "themes/im-tokyo-night-underline-light-terminal.json",
+        "title": "im-tokyo-night-underline-light"
+      },
+      {
+        "id": "im-nord-underline-light-terminal",
+        "path": "themes/im-nord-underline-light-terminal.json",
+        "title": "im-nord-underline-light"
+      },
+      {
+        "id": "im-github-dark-underline-light-terminal",
+        "path": "themes/im-github-dark-underline-light-terminal.json",
+        "title": "im-github-dark-underline-light"
+      },
+      {
+        "id": "im-gruvbox-dark-underline-light-terminal",
+        "path": "themes/im-gruvbox-dark-underline-light-terminal.json",
+        "title": "im-gruvbox-dark-underline-light"
+      },
+      {
+        "id": "im-solarized-dark-underline-light-terminal",
+        "path": "themes/im-solarized-dark-underline-light-terminal.json",
+        "title": "im-solarized-dark-underline-light"
+      },
+      {
+        "id": "im-rose-pine-underline-light-terminal",
+        "path": "themes/im-rose-pine-underline-light-terminal.json",
+        "title": "im-rose-pine-underline-light"
+      },
+      {
+        "id": "im-night-owl-underline-light-terminal",
+        "path": "themes/im-night-owl-underline-light-terminal.json",
+        "title": "im-night-owl-underline-light"
+      },
+      {
+        "id": "im-ayu-dark-underline-light-terminal",
+        "path": "themes/im-ayu-dark-underline-light-terminal.json",
+        "title": "im-ayu-dark-underline-light"
+      },
+      {
+        "id": "im-monokai-underline-light-terminal",
+        "path": "themes/im-monokai-underline-light-terminal.json",
+        "title": "im-monokai-underline-light"
+      },
+      {
+        "id": "im-kanagawa-wave-underline-light-terminal",
+        "path": "themes/im-kanagawa-wave-underline-light-terminal.json",
+        "title": "im-kanagawa-wave-underline-light"
+      },
+      {
+        "id": "im-material-theme-palenight-underline-light-terminal",
+        "path": "themes/im-material-theme-palenight-underline-light-terminal.json",
+        "title": "im-material-theme-palenight-underline-light"
+      },
+      {
+        "id": "im-synthwave-84-underline-light-terminal",
+        "path": "themes/im-synthwave-84-underline-light-terminal.json",
+        "title": "im-synthwave-84-underline-light"
+      },
+      {
+        "id": "im-dark-plus-underline-light-terminal",
+        "path": "themes/im-dark-plus-underline-light-terminal.json",
+        "title": "im-dark-plus-underline-light"
+      },
+      {
+        "id": "herdr-catppuccin-underline-light-terminal",
+        "path": "themes/herdr-catppuccin-underline-light-terminal.json",
+        "title": "im-herdr-catppuccin-underline-light"
+      },
+      {
+        "id": "herdr-tokyo-night-underline-light-terminal",
+        "path": "themes/herdr-tokyo-night-underline-light-terminal.json",
+        "title": "im-herdr-tokyo-night-underline-light"
+      },
+      {
+        "id": "herdr-dracula-underline-light-terminal",
+        "path": "themes/herdr-dracula-underline-light-terminal.json",
+        "title": "im-herdr-dracula-underline-light"
+      },
+      {
+        "id": "herdr-nord-underline-light-terminal",
+        "path": "themes/herdr-nord-underline-light-terminal.json",
+        "title": "im-herdr-nord-underline-light"
+      },
+      {
+        "id": "herdr-gruvbox-underline-light-terminal",
+        "path": "themes/herdr-gruvbox-underline-light-terminal.json",
+        "title": "im-herdr-gruvbox-underline-light"
+      },
+      {
+        "id": "herdr-one-dark-underline-light-terminal",
+        "path": "themes/herdr-one-dark-underline-light-terminal.json",
+        "title": "im-herdr-one-dark-underline-light"
+      },
+      {
+        "id": "herdr-solarized-underline-light-terminal",
+        "path": "themes/herdr-solarized-underline-light-terminal.json",
+        "title": "im-herdr-solarized-underline-light"
+      },
+      {
+        "id": "herdr-kanagawa-underline-light-terminal",
+        "path": "themes/herdr-kanagawa-underline-light-terminal.json",
+        "title": "im-herdr-kanagawa-underline-light"
+      },
+      {
+        "id": "herdr-rose-pine-underline-light-terminal",
+        "path": "themes/herdr-rose-pine-underline-light-terminal.json",
+        "title": "im-herdr-rose-pine-underline-light"
+      },
+      {
+        "id": "herdr-vesper-underline-light-terminal",
+        "path": "themes/herdr-vesper-underline-light-terminal.json",
+        "title": "im-herdr-vesper-underline-light"
+      }
+    ]
+  },
+  "capabilities": []
+}

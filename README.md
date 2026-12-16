@@ -29,6 +29,32 @@ The newer catalog includes **im Studio File Icons** (JetBrains-style, four varia
 
 Pick the same `im-herdr-…` name for app and terminal, then apply [the herdr setup checklist](presets/herdr-setup.json): JetBrains Mono for the IDE font too, Inactive Pane Opacity 80% (Orca has no focused-pane outline), Window Blur off, Default sidebar. Orca's corner radius and pane borders are fixed by Orca; no theme can change them. Details: [plugins/herdr-style](plugins/herdr-style/README.md).
 
+## Tab style and mode
+
+Every family in **im Theme Collection** and **im Herdr-style Themes** is also available with a different tab treatment and in a different mode, referenced from GoLand's latest Islands UI. Those variants ship as extra plugins because Orca allows at most 64 themes per plugin — the two original packages, their plugin ids and all their theme ids are untouched, so an existing selection keeps working.
+
+**Tab styles**
+
+| Style | Active tab | Tab strip |
+|---|---|---|
+| Underline | the editor surface with an accent line under it | the theme's frame color |
+| Filled | accent-tinted fill, like Islands' selected tab | the theme's frame color |
+| Tinted bar | the editor surface | tinted toward the theme accent |
+
+**Modes:** `dark`, `light` and `paper` — a warm, low-glare light reading surface in the spirit of `im-paper`.
+
+**How to pick one.** Install the plugin for the combination you want, then choose the theme named `<family>-<style>-<mode>`:
+
+| | Dark | Light | Paper |
+|---|---|---|---|
+| **Underline** | im Themes · Underline Dark | im Themes · Underline Light | im Themes · Underline Paper |
+| **Filled** | im Themes · Filled Dark | im Themes · Filled Light | im Themes · Filled Paper |
+| **Tinted bar** | im Themes · Tinted Dark | im Themes · Tinted Light | im Themes · Tinted Paper |
+
+For example `im-tokyo-night-filled-paper` is Tokyo Night's palette on a warm paper surface with an accent-filled active tab, and lives in **im Themes · Filled Paper**. Pick the same name for the app theme and the terminal theme. The underline + the family's own mode is what the two original packages already ship, so those cells are absent from the variant plugins (Underline Dark holds the 23 families that ship light, Underline Light the 33 that ship dark).
+
+Where a family has no theme in the mode you picked, the variant is **derived**: the surfaces are rebuilt from that family's own accent and surface tint, and its hues, code colors and ANSI colors are re-lifted to Orca's contrast floors for the new editor surface. The name still carries the mode; `docs/tab-variant-adaptations.json` records which themes are derived and how the Islands keys map onto Orca tokens.
+
 ## Pick a family
 
 | Family | Dark | Light | Character |

@@ -53,7 +53,7 @@
     "--split-divider-hover": "#88C0D0",
     "--text-link": "#81A1C1",
     "--diff-added": "#A3BE8C",
-    "--diff-removed": "#BF616A",
+    "--diff-removed": "#DDACB1",
     "--editor-selection": "#40505D99",
     "--git-decoration-added": "#A3BE8C",
     "--git-decoration-modified": "#EBCB8B",

@@ -1,0 +1,580 @@
+{
+  "manifestVersion": 2,
+  "id": "im-themes-tinted-paper",
+  "name": "im Themes · Tinted Paper",
+  "version": "1.0.0",
+  "execution": "data",
+  "description": "56 paper app and terminal themes with an accent-tinted tab strip, derived from the im Theme Collection and im Herdr-style palettes. GoLand Islands referenced.",
+  "license": "MIT AND Apache-2.0",
+  "repository": "https://github.com/im-adarsh/orca",
+  "engines": {
+    "orca": ">=1.4.253"
+  },
+  "contributes": {
+    "themes": [
+      {
+        "id": "islands-dark-tinted-paper",
+        "path": "themes/islands-dark-tinted-paper.json",
+        "title": "im-islands-dark-tinted-paper"
+      },
+      {
+        "id": "islands-light-tinted-paper",
+        "path": "themes/islands-light-tinted-paper.json",
+        "title": "im-islands-light-tinted-paper"
+      },
+      {
+        "id": "jetbrains-dark-tinted-paper",
+        "path": "themes/jetbrains-dark-tinted-paper.json",
+        "title": "im-studio-dark-tinted-paper"
+      },
+      {
+        "id": "jetbrains-light-tinted-paper",
+        "path": "themes/jetbrains-light-tinted-paper.json",
+        "title": "im-studio-light-tinted-paper"
+      },
+      {
+        "id": "classic-dark-tinted-paper",
+        "path": "themes/classic-dark-tinted-paper.json",
+        "title": "im-classic-dark-tinted-paper"
+      },
+      {
+        "id": "classic-light-tinted-paper",
+        "path": "themes/classic-light-tinted-paper.json",
+        "title": "im-classic-light-tinted-paper"
+      },
+      {
+        "id": "high-contrast-tinted-paper",
+        "path": "themes/high-contrast-tinted-paper.json",
+        "title": "im-high-contrast-tinted-paper"
+      },
+      {
+        "id": "matte-tinted-paper",
+        "path": "themes/matte-tinted-paper.json",
+        "title": "im-matte-tinted-paper"
+      },
+      {
+        "id": "graphite-tinted-paper",
+        "path": "themes/graphite-tinted-paper.json",
+        "title": "im-graphite-tinted-paper"
+      },
+      {
+        "id": "paper-tinted-paper",
+        "path": "themes/paper-tinted-paper.json",
+        "title": "im-paper-tinted-paper"
+      },
+      {
+        "id": "slate-tinted-paper",
+        "path": "themes/slate-tinted-paper.json",
+        "title": "im-slate-tinted-paper"
+      },
+      {
+        "id": "im-ember-tinted-paper",
+        "path": "themes/im-ember-tinted-paper.json",
+        "title": "im-ember-tinted-paper"
+      },
+      {
+        "id": "im-daylight-tinted-paper",
+        "path": "themes/im-daylight-tinted-paper.json",
+        "title": "im-daylight-tinted-paper"
+      },
+      {
+        "id": "im-dracula-tinted-paper",
+        "path": "themes/im-dracula-tinted-paper.json",
+        "title": "im-dracula-tinted-paper"
+      },
+      {
+        "id": "im-one-dark-pro-tinted-paper",
+        "path": "themes/im-one-dark-pro-tinted-paper.json",
+        "title": "im-one-dark-pro-tinted-paper"
+      },
+      {
+        "id": "im-one-light-tinted-paper",
+        "path": "themes/im-one-light-tinted-paper.json",
+        "title": "im-one-light-tinted-paper"
+      },
+      {
+        "id": "im-catppuccin-mocha-tinted-paper",
+        "path": "themes/im-catppuccin-mocha-tinted-paper.json",
+        "title": "im-catppuccin-mocha-tinted-paper"
+      },
+      {
+        "id": "im-catppuccin-latte-tinted-paper",
+        "path": "themes/im-catppuccin-latte-tinted-paper.json",
+        "title": "im-catppuccin-latte-tinted-paper"
+      },
+      {
+        "id": "im-tokyo-night-tinted-paper",
+        "path": "themes/im-tokyo-night-tinted-paper.json",
+        "title": "im-tokyo-night-tinted-paper"
+      },
+      {
+        "id": "im-nord-tinted-paper",
+        "path": "themes/im-nord-tinted-paper.json",
+        "title": "im-nord-tinted-paper"
+      },
+      {
+        "id": "im-github-dark-tinted-paper",
+        "path": "themes/im-github-dark-tinted-paper.json",
+        "title": "im-github-dark-tinted-paper"
+      },
+      {
+        "id": "im-github-light-tinted-paper",
+        "path": "themes/im-github-light-tinted-paper.json",
+        "title": "im-github-light-tinted-paper"
+      },
+      {
+        "id": "im-gruvbox-dark-tinted-paper",
+        "path": "themes/im-gruvbox-dark-tinted-paper.json",
+        "title": "im-gruvbox-dark-tinted-paper"
+      },
+      {
+        "id": "im-gruvbox-light-tinted-paper",
+        "path": "themes/im-gruvbox-light-tinted-paper.json",
+        "title": "im-gruvbox-light-tinted-paper"
+      },
+      {
+        "id": "im-solarized-dark-tinted-paper",
+        "path": "themes/im-solarized-dark-tinted-paper.json",
+        "title": "im-solarized-dark-tinted-paper"
+      },
+      {
+        "id": "im-solarized-light-tinted-paper",
+        "path": "themes/im-solarized-light-tinted-paper.json",
+        "title": "im-solarized-light-tinted-paper"
+      },
+      {
+        "id": "im-rose-pine-tinted-paper",
+        "path": "themes/im-rose-pine-tinted-paper.json",
+        "title": "im-rose-pine-tinted-paper"
+      },
+      {
+        "id": "im-rose-pine-dawn-tinted-paper",
+        "path": "themes/im-rose-pine-dawn-tinted-paper.json",
+        "title": "im-rose-pine-dawn-tinted-paper"
+      },
+      {
+        "id": "im-night-owl-tinted-paper",
+        "path": "themes/im-night-owl-tinted-paper.json",
+        "title": "im-night-owl-tinted-paper"
+      },
+      {
+        "id": "im-night-owl-light-tinted-paper",
+        "path": "themes/im-night-owl-light-tinted-paper.json",
+        "title": "im-night-owl-light-tinted-paper"
+      },
+      {
+        "id": "im-ayu-dark-tinted-paper",
+        "path": "themes/im-ayu-dark-tinted-paper.json",
+        "title": "im-ayu-dark-tinted-paper"
+      },
+      {
+        "id": "im-ayu-light-tinted-paper",
+        "path": "themes/im-ayu-light-tinted-paper.json",
+        "title": "im-ayu-light-tinted-paper"
+      },
+      {
+        "id": "im-monokai-tinted-paper",
+        "path": "themes/im-monokai-tinted-paper.json",
+        "title": "im-monokai-tinted-paper"
+      },
+      {
+        "id": "im-kanagawa-wave-tinted-paper",
+        "path": "themes/im-kanagawa-wave-tinted-paper.json",
+        "title": "im-kanagawa-wave-tinted-paper"
+      },
+      {
+        "id": "im-kanagawa-lotus-tinted-paper",
+        "path": "themes/im-kanagawa-lotus-tinted-paper.json",
+        "title": "im-kanagawa-lotus-tinted-paper"
+      },
+      {
+        "id": "im-material-theme-palenight-tinted-paper",
+        "path": "themes/im-material-theme-palenight-tinted-paper.json",
+        "title": "im-material-theme-palenight-tinted-paper"
+      },
+      {
+        "id": "im-synthwave-84-tinted-paper",
+        "path": "themes/im-synthwave-84-tinted-paper.json",
+        "title": "im-synthwave-84-tinted-paper"
+      },
+      {
+        "id": "im-dark-plus-tinted-paper",
+        "path": "themes/im-dark-plus-tinted-paper.json",
+        "title": "im-dark-plus-tinted-paper"
+      },
+      {
+        "id": "im-light-plus-tinted-paper",
+        "path": "themes/im-light-plus-tinted-paper.json",
+        "title": "im-light-plus-tinted-paper"
+      },
+      {
+        "id": "herdr-catppuccin-tinted-paper",
+        "path": "themes/herdr-catppuccin-tinted-paper.json",
+        "title": "im-herdr-catppuccin-tinted-paper"
+      },
+      {
+        "id": "herdr-catppuccin-latte-tinted-paper",
+        "path": "themes/herdr-catppuccin-latte-tinted-paper.json",
+        "title": "im-herdr-catppuccin-latte-tinted-paper"
+      },
+      {
+        "id": "herdr-tokyo-night-tinted-paper",
+        "path": "themes/herdr-tokyo-night-tinted-paper.json",
+        "title": "im-herdr-tokyo-night-tinted-paper"
+      },
+      {
+        "id": "herdr-tokyo-night-day-tinted-paper",
+        "path": "themes/herdr-tokyo-night-day-tinted-paper.json",
+        "title": "im-herdr-tokyo-night-day-tinted-paper"
+      },
+      {
+        "id": "herdr-dracula-tinted-paper",
+        "path": "themes/herdr-dracula-tinted-paper.json",
+        "title": "im-herdr-dracula-tinted-paper"
+      },
+      {
+        "id": "herdr-nord-tinted-paper",
+        "path": "themes/herdr-nord-tinted-paper.json",
+        "title": "im-herdr-nord-tinted-paper"
+      },
+      {
+        "id": "herdr-gruvbox-tinted-paper",
+        "path": "themes/herdr-gruvbox-tinted-paper.json",
+        "title": "im-herdr-gruvbox-tinted-paper"
+      },
+      {
+        "id": "herdr-gruvbox-light-tinted-paper",
+        "path": "themes/herdr-gruvbox-light-tinted-paper.json",
+        "title": "im-herdr-gruvbox-light-tinted-paper"
+      },
+      {
+        "id": "herdr-one-dark-tinted-paper",
+        "path": "themes/herdr-one-dark-tinted-paper.json",
+        "title": "im-herdr-one-dark-tinted-paper"
+      },
+      {
+        "id": "herdr-one-light-tinted-paper",
+        "path": "themes/herdr-one-light-tinted-paper.json",
+        "title": "im-herdr-one-light-tinted-paper"
+      },
+      {
+        "id": "herdr-solarized-tinted-paper",
+        "path": "themes/herdr-solarized-tinted-paper.json",
+        "title": "im-herdr-solarized-tinted-paper"
+      },
+      {
+        "id": "herdr-solarized-light-tinted-paper",
+        "path": "themes/herdr-solarized-light-tinted-paper.json",
+        "title": "im-herdr-solarized-light-tinted-paper"
+      },
+      {
+        "id": "herdr-kanagawa-tinted-paper",
+        "path": "themes/herdr-kanagawa-tinted-paper.json",
+        "title": "im-herdr-kanagawa-tinted-paper"
+      },
+      {
+        "id": "herdr-kanagawa-lotus-tinted-paper",
+        "path": "themes/herdr-kanagawa-lotus-tinted-paper.json",
+        "title": "im-herdr-kanagawa-lotus-tinted-paper"
+      },
+      {
+        "id": "herdr-rose-pine-tinted-paper",
+        "path": "themes/herdr-rose-pine-tinted-paper.json",
+        "title": "im-herdr-rose-pine-tinted-paper"
+      },
+      {
+        "id": "herdr-rose-pine-dawn-tinted-paper",
+        "path": "themes/herdr-rose-pine-dawn-tinted-paper.json",
+        "title": "im-herdr-rose-pine-dawn-tinted-paper"
+      },
+      {
+        "id": "herdr-vesper-tinted-paper",
+        "path": "themes/herdr-vesper-tinted-paper.json",
+        "title": "im-herdr-vesper-tinted-paper"
+      }
+    ],
+    "terminalThemes": [
+      {
+        "id": "islands-dark-tinted-paper-terminal",
+        "path": "themes/islands-dark-tinted-paper-terminal.json",
+        "title": "im-islands-dark-tinted-paper"
+      },
+      {
+        "id": "islands-light-tinted-paper-terminal",
+        "path": "themes/islands-light-tinted-paper-terminal.json",
+        "title": "im-islands-light-tinted-paper"
+      },
+      {
+        "id": "jetbrains-dark-tinted-paper-terminal",
+        "path": "themes/jetbrains-dark-tinted-paper-terminal.json",
+        "title": "im-studio-dark-tinted-paper"
+      },
+      {
+        "id": "jetbrains-light-tinted-paper-terminal",
+        "path": "themes/jetbrains-light-tinted-paper-terminal.json",
+        "title": "im-studio-light-tinted-paper"
+      },
+      {
+        "id": "classic-dark-tinted-paper-terminal",
+        "path": "themes/classic-dark-tinted-paper-terminal.json",
+        "title": "im-classic-dark-tinted-paper"
+      },
+      {
+        "id": "classic-light-tinted-paper-terminal",
+        "path": "themes/classic-light-tinted-paper-terminal.json",
+        "title": "im-classic-light-tinted-paper"
+      },
+      {
+        "id": "high-contrast-tinted-paper-terminal",
+        "path": "themes/high-contrast-tinted-paper-terminal.json",
+        "title": "im-high-contrast-tinted-paper"
+      },
+      {
+        "id": "matte-tinted-paper-terminal",
+        "path": "themes/matte-tinted-paper-terminal.json",
+        "title": "im-matte-tinted-paper"
+      },
+      {
+        "id": "graphite-tinted-paper-terminal",
+        "path": "themes/graphite-tinted-paper-terminal.json",
+        "title": "im-graphite-tinted-paper"
+      },
+      {
+        "id": "paper-tinted-paper-terminal",
+        "path": "themes/paper-tinted-paper-terminal.json",
+        "title": "im-paper-tinted-paper"
+      },
+      {
+        "id": "slate-tinted-paper-terminal",
+        "path": "themes/slate-tinted-paper-terminal.json",
+        "title": "im-slate-tinted-paper"
+      },
+      {
+        "id": "im-ember-tinted-paper-terminal",
+        "path": "themes/im-ember-tinted-paper-terminal.json",
+        "title": "im-ember-tinted-paper"
+      },
+      {
+        "id": "im-daylight-tinted-paper-terminal",
+        "path": "themes/im-daylight-tinted-paper-terminal.json",
+        "title": "im-daylight-tinted-paper"
+      },
+      {
+        "id": "im-dracula-tinted-paper-terminal",
+        "path": "themes/im-dracula-tinted-paper-terminal.json",
+        "title": "im-dracula-tinted-paper"
+      },
+      {
+        "id": "im-one-dark-pro-tinted-paper-terminal",
+        "path": "themes/im-one-dark-pro-tinted-paper-terminal.json",
+        "title": "im-one-dark-pro-tinted-paper"
+      },
+      {
+        "id": "im-one-light-tinted-paper-terminal",
+        "path": "themes/im-one-light-tinted-paper-terminal.json",
+        "title": "im-one-light-tinted-paper"
+      },
+      {
+        "id": "im-catppuccin-mocha-tinted-paper-terminal",
+        "path": "themes/im-catppuccin-mocha-tinted-paper-terminal.json",
+        "title": "im-catppuccin-mocha-tinted-paper"
+      },
+      {
+        "id": "im-catppuccin-latte-tinted-paper-terminal",
+        "path": "themes/im-catppuccin-latte-tinted-paper-terminal.json",
+        "title": "im-catppuccin-latte-tinted-paper"
+      },
+      {
+        "id": "im-tokyo-night-tinted-paper-terminal",
+        "path": "themes/im-tokyo-night-tinted-paper-terminal.json",
+        "title": "im-tokyo-night-tinted-paper"
+      },
+      {
+        "id": "im-nord-tinted-paper-terminal",
+        "path": "themes/im-nord-tinted-paper-terminal.json",
+        "title": "im-nord-tinted-paper"
+      },
+      {
+        "id": "im-github-dark-tinted-paper-terminal",
+        "path": "themes/im-github-dark-tinted-paper-terminal.json",
+        "title": "im-github-dark-tinted-paper"
+      },
+      {
+        "id": "im-github-light-tinted-paper-terminal",
+        "path": "themes/im-github-light-tinted-paper-terminal.json",
+        "title": "im-github-light-tinted-paper"
+      },
+      {
+        "id": "im-gruvbox-dark-tinted-paper-terminal",
+        "path": "themes/im-gruvbox-dark-tinted-paper-terminal.json",
+        "title": "im-gruvbox-dark-tinted-paper"
+      },
+      {
+        "id": "im-gruvbox-light-tinted-paper-terminal",
+        "path": "themes/im-gruvbox-light-tinted-paper-terminal.json",
+        "title": "im-gruvbox-light-tinted-paper"
+      },
+      {
+        "id": "im-solarized-dark-tinted-paper-terminal",
+        "path": "themes/im-solarized-dark-tinted-paper-terminal.json",
+        "title": "im-solarized-dark-tinted-paper"
+      },
+      {
+        "id": "im-solarized-light-tinted-paper-terminal",
+        "path": "themes/im-solarized-light-tinted-paper-terminal.json",
+        "title": "im-solarized-light-tinted-paper"
+      },
+      {
+        "id": "im-rose-pine-tinted-paper-terminal",
+        "path": "themes/im-rose-pine-tinted-paper-terminal.json",
+        "title": "im-rose-pine-tinted-paper"
+      },
+      {
+        "id": "im-rose-pine-dawn-tinted-paper-terminal",
+        "path": "themes/im-rose-pine-dawn-tinted-paper-terminal.json",
+        "title": "im-rose-pine-dawn-tinted-paper"
+      },
+      {
+        "id": "im-night-owl-tinted-paper-terminal",
+        "path": "themes/im-night-owl-tinted-paper-terminal.json",
+        "title": "im-night-owl-tinted-paper"
+      },
+      {
+        "id": "im-night-owl-light-tinted-paper-terminal",
+        "path": "themes/im-night-owl-light-tinted-paper-terminal.json",
+        "title": "im-night-owl-light-tinted-paper"
+      },
+      {
+        "id": "im-ayu-dark-tinted-paper-terminal",
+        "path": "themes/im-ayu-dark-tinted-paper-terminal.json",
+        "title": "im-ayu-dark-tinted-paper"
+      },
+      {
+        "id": "im-ayu-light-tinted-paper-terminal",
+        "path": "themes/im-ayu-light-tinted-paper-terminal.json",
+        "title": "im-ayu-light-tinted-paper"
+      },
+      {
+        "id": "im-monokai-tinted-paper-terminal",
+        "path": "themes/im-monokai-tinted-paper-terminal.json",
+        "title": "im-monokai-tinted-paper"
+      },
+      {
+        "id": "im-kanagawa-wave-tinted-paper-terminal",
+        "path": "themes/im-kanagawa-wave-tinted-paper-terminal.json",
+        "title": "im-kanagawa-wave-tinted-paper"
+      },
+      {
+        "id": "im-kanagawa-lotus-tinted-paper-terminal",
+        "path": "themes/im-kanagawa-lotus-tinted-paper-terminal.json",
+        "title": "im-kanagawa-lotus-tinted-paper"
+      },
+      {
+        "id": "im-material-theme-palenight-tinted-paper-terminal",
+        "path": "themes/im-material-theme-palenight-tinted-paper-terminal.json",
+        "title": "im-material-theme-palenight-tinted-paper"
+      },
+      {
+        "id": "im-synthwave-84-tinted-paper-terminal",
+        "path": "themes/im-synthwave-84-tinted-paper-terminal.json",
+        "title": "im-synthwave-84-tinted-paper"
+      },
+      {
+        "id": "im-dark-plus-tinted-paper-terminal",
+        "path": "themes/im-dark-plus-tinted-paper-terminal.json",
+        "title": "im-dark-plus-tinted-paper"
+      },
+      {
+        "id": "im-light-plus-tinted-paper-terminal",
+        "path": "themes/im-light-plus-tinted-paper-terminal.json",
+        "title": "im-light-plus-tinted-paper"
+      },
+      {
+        "id": "herdr-catppuccin-tinted-paper-terminal",
+        "path": "themes/herdr-catppuccin-tinted-paper-terminal.json",
+        "title": "im-herdr-catppuccin-tinted-paper"
+      },
+      {
+        "id": "herdr-catppuccin-latte-tinted-paper-terminal",
+        "path": "themes/herdr-catppuccin-latte-tinted-paper-terminal.json",
+        "title": "im-herdr-catppuccin-latte-tinted-paper"
+      },
+      {
+        "id": "herdr-tokyo-night-tinted-paper-terminal",
+        "path": "themes/herdr-tokyo-night-tinted-paper-terminal.json",
+        "title": "im-herdr-tokyo-night-tinted-paper"
+      },
+      {
+        "id": "herdr-tokyo-night-day-tinted-paper-terminal",
+        "path": "themes/herdr-tokyo-night-day-tinted-paper-terminal.json",
+        "title": "im-herdr-tokyo-night-day-tinted-paper"
+      },
+      {
+        "id": "herdr-dracula-tinted-paper-terminal",
+        "path": "themes/herdr-dracula-tinted-paper-terminal.json",
+        "title": "im-herdr-dracula-tinted-paper"
+      },
+      {
+        "id": "herdr-nord-tinted-paper-terminal",
+        "path": "themes/herdr-nord-tinted-paper-terminal.json",
+        "title": "im-herdr-nord-tinted-paper"
+      },
+      {
+        "id": "herdr-gruvbox-tinted-paper-terminal",
+        "path": "themes/herdr-gruvbox-tinted-paper-terminal.json",
+        "title": "im-herdr-gruvbox-tinted-paper"
+      },
+      {
+        "id": "herdr-gruvbox-light-tinted-paper-terminal",
+        "path": "themes/herdr-gruvbox-light-tinted-paper-terminal.json",
+        "title": "im-herdr-gruvbox-light-tinted-paper"
+      },
+      {
+        "id": "herdr-one-dark-tinted-paper-terminal",
+        "path": "themes/herdr-one-dark-tinted-paper-terminal.json",
+        "title": "im-herdr-one-dark-tinted-paper"
+      },
+      {
+        "id": "herdr-one-light-tinted-paper-terminal",
+        "path": "themes/herdr-one-light-tinted-paper-terminal.json",
+        "title": "im-herdr-one-light-tinted-paper"
+      },
+      {
+        "id": "herdr-solarized-tinted-paper-terminal",
+        "path": "themes/herdr-solarized-tinted-paper-terminal.json",
+        "title": "im-herdr-solarized-tinted-paper"
+      },
+      {
+        "id": "herdr-solarized-light-tinted-paper-terminal",
+        "path": "themes/herdr-solarized-light-tinted-paper-terminal.json",
+        "title": "im-herdr-solarized-light-tinted-paper"
+      },
+      {
+        "id": "herdr-kanagawa-tinted-paper-terminal",
+        "path": "themes/herdr-kanagawa-tinted-paper-terminal.json",
+        "title": "im-herdr-kanagawa-tinted-paper"
+      },
+      {
+        "id": "herdr-kanagawa-lotus-tinted-paper-terminal",
+        "path": "themes/herdr-kanagawa-lotus-tinted-paper-terminal.json",
+        "title": "im-herdr-kanagawa-lotus-tinted-paper"
+      },
+      {
+        "id": "herdr-rose-pine-tinted-paper-terminal",
+        "path": "themes/herdr-rose-pine-tinted-paper-terminal.json",
+        "title": "im-herdr-rose-pine-tinted-paper"
+      },
+      {
+        "id": "herdr-rose-pine-dawn-tinted-paper-terminal",
+        "path": "themes/herdr-rose-pine-dawn-tinted-paper-terminal.json",
+        "title": "im-herdr-rose-pine-dawn-tinted-paper"
+      },
+      {
+        "id": "herdr-vesper-tinted-paper-terminal",
+        "path": "themes/herdr-vesper-tinted-paper-terminal.json",
+        "title": "im-herdr-vesper-tinted-paper"
+      }
+    ]
+  },
+  "capabilities": []
+}
