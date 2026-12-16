@@ -12,15 +12,14 @@ import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import crypto from 'node:crypto';
 import { execFileSync } from 'node:child_process';
-import { STYLES, MODES } from './generate-tab-variants.mjs';
+import { PLUGIN_IDS, NOTICE_FILES, LICENSE } from './variant-packages.mjs';
 
 const require = createRequire(import.meta.url);
 const root = path.resolve(import.meta.dirname, '..');
 const app = process.argv[2] || '/Applications/Orca.app';
 const out = path.join(app, 'Contents/Resources/app.asar.unpacked/out');
 const MAX_THEMES_PER_PLUGIN = 64, MAX_THEME_BYTES = 16 * 1024;
-const PLUGINS = ['plugins/goland-style', 'plugins/herdr-style',
-  ...STYLES.flatMap(style => MODES.map(mode => `plugins/im-themes-${style}-${mode}`))];
+const PLUGINS = ['plugins/goland-style', 'plugins/herdr-style', ...PLUGIN_IDS.map(id => 'plugins/' + id)];
 
 const hosted = fs.existsSync(out);
 if (!hosted) console.error('NOTE: no installed Orca at ' + app + '; limits and shape are checked, host parse and contrast rules are not.');
@@ -142,6 +141,24 @@ for (const relative of PLUGINS) {
   fail(terminals.length <= MAX_THEMES_PER_PLUGIN, `${relative}: ${terminals.length} terminal themes exceeds Orca's ${MAX_THEMES_PER_PLUGIN} per plugin`);
   fail(themes.length === terminals.length, `${relative}: every app theme needs a terminal theme`);
   fail(new Set(themes.map(t => t.id)).size === themes.length, `${relative}: duplicate theme ids`);
+  if (relative.includes('im-themes-')) {
+    // A variant package must be self-contained for licensing, whichever of the nine you install.
+    fail(manifest.license === LICENSE, `${relative}: license must cover the Apache-2.0 sources it derives from`);
+    for (const notice of NOTICE_FILES) {
+      const copy = path.join(dir, notice);
+      if (!fs.existsSync(copy)) { fail(false, `${relative}: missing ${notice}`); continue; }
+      const original = path.join(root, notice === 'THIRD_PARTY_THEMES.md' ? 'THIRD_PARTY_THEMES.md' : notice);
+      // The acknowledgement file is written for the package; the notices themselves must be verbatim.
+      if (notice === 'THIRD_PARTY_THEMES.md') {
+        const text = fs.readFileSync(copy, 'utf8');
+        for (const source of ['herdr', 'intellij-community', '@shikijs/themes']) {
+          fail(text.includes(source), `${relative}: THIRD_PARTY_THEMES.md must name ${source}`);
+        }
+      } else {
+        fail(fs.readFileSync(copy).equals(fs.readFileSync(original)), `${relative}: ${notice} is not a byte-identical copy of the root notice`);
+      }
+    }
+  }
   for (const entry of themes) {
     fail(/^im-/.test(entry.title), `${entry.id}: title must carry the im- prefix`);
     const file = path.join(dir, entry.path);

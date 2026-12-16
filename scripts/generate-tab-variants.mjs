@@ -16,14 +16,13 @@ import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
 import { mix, contrast, readable, foreground, surface, selected, translucent, retarget, tintUpTo, repairDiff } from './theme-color.mjs';
+import { STYLES, MODES, NOTICES, LICENSE } from './variant-packages.mjs';
 
 const root = path.resolve(import.meta.dirname, '..');
 const read = p => JSON.parse(fs.readFileSync(path.join(root, p), 'utf8'));
 const ANSI = ['black', 'red', 'green', 'yellow', 'blue', 'magenta', 'cyan', 'white',
   'brightBlack', 'brightRed', 'brightGreen', 'brightYellow', 'brightBlue', 'brightMagenta', 'brightCyan', 'brightWhite'];
 const GIT = ['added', 'modified', 'deleted', 'renamed', 'untracked', 'copied', 'ignored'];
-export const STYLES = ['underline', 'filled', 'tinted'];
-export const MODES = ['dark', 'light', 'paper'];
 // Paper is a light mode: a warm, low-glare reading surface taken from the shipped im-paper theme.
 const ANCHOR = { dark: { editor: '#1A1B1D', dark: true, keep: 1.4 }, light: { editor: '#FAFAFA', dark: false, keep: 1.4 }, paper: { editor: '#FAF6EE', dark: false, keep: 0.7 } };
 // Islands' selected-tab fill and underline strength, by mode.
@@ -154,6 +153,52 @@ function cell(families, style, mode) {
   });
 }
 
+/** The family-to-notice table of the root THIRD_PARTY_THEMES.md, so the two cannot drift apart. */
+function popularThemeTable() {
+  const rows = fs.readFileSync(path.join(root, 'THIRD_PARTY_THEMES.md'), 'utf8')
+    .split('\n').filter(line => /^\| .* \| https:\/\/github\.com\/.* \| licenses\/popular-themes\/.*\.txt \|$/.test(line));
+  assert(rows.length >= 18, 'Could not read the acknowledgement table out of THIRD_PARTY_THEMES.md');
+  return ['| Family | Source project | Retained notice |', '|---|---|---|', ...rows].join('\n');
+}
+const THIRD_PARTY = (name, count) => `# Third-party palette acknowledgements
+
+**${name}** contains ${count} app and terminal themes derived from the palettes of two other packages in this
+repository, **im Theme Collection** and **im Herdr-style Themes**. Only the tab treatment and the mode
+differ; the colours still come from the sources below. Original themes remain the work of their authors.
+These adaptations are independent and are not endorsed by the original projects. No original application
+branding, proprietary theme, or syntax-highlighting engine is included.
+
+Every notice this package depends on is included here, so the package is self-contained however it is
+installed. The adaptation itself is MIT (\`LICENSE\`); the package as a whole is \`MIT AND Apache-2.0\`.
+
+## Popular themes (MIT)
+
+Workbench and terminal colours adapted from \`@shikijs/themes@4.5.0\`, redistributed under the included MIT
+license in \`licenses/Shiki-Themes-MIT.txt\`. Original project notices are retained under
+\`licenses/popular-themes/\`, including the Apache-2.0 Material Theme license.
+
+${popularThemeTable()}
+
+## JetBrains editor schemes (Apache-2.0)
+
+The thirteen original palettes take their code colours from JetBrains' editor schemes in
+[JetBrains/intellij-community](https://github.com/JetBrains/intellij-community) (Islands Dark, Dark, Light,
+Darcula, Default and High contrast), licensed Apache-2.0. The tab treatment follows the same repository's
+Islands UI themes (\`platform/platform-resources/src/themes/islands\`). The exact sources and their SHA-256
+values are pinned in \`docs/palette-sources.json\`.
+
+## herdr (Apache-2.0)
+
+Seventeen of the families derive from the built-in palettes of [herdr](https://github.com/ogulcancelik/herdr),
+licensed Apache-2.0; the notice is retained in \`licenses/herdr-Apache-2.0.txt\`. These themes are not
+affiliated with herdr and are not endorsed by it.
+
+## No bundled fonts
+
+This package ships colours only. Install **im Theme Collection** or **im Herdr-style Themes** for the bundled
+JetBrains Mono and Inter faces and their SIL Open Font License notices.
+`;
+
 const families = SOURCES.flatMap(familiesFrom);
 assert.equal(families.length, 56, 'Expected 39 collection themes plus 17 herdr themes');
 const version = '1.0.0';
@@ -168,7 +213,7 @@ for (const style of STYLES) for (const mode of MODES) {
   const manifest = {
     manifestVersion: 2, id, name, version, execution: 'data',
     description: `${themes.length} ${mode} app and terminal themes with ${style === 'underline' ? 'an accent underline under the active tab' : style === 'filled' ? 'an accent-filled active tab' : 'an accent-tinted tab strip'}, derived from the im Theme Collection and im Herdr-style palettes. GoLand Islands referenced.`,
-    license: 'MIT', repository: 'https://github.com/im-adarsh/orca', engines: { orca: '>=1.4.253' },
+    license: LICENSE, repository: 'https://github.com/im-adarsh/orca', engines: { orca: '>=1.4.253' },
     contributes: {
       themes: themes.map(t => ({ id: t.id, path: `themes/${t.id}.json`, title: t.title })),
       terminalThemes: themes.map(t => ({ id: `${t.id}-terminal`, path: `themes/${t.id}-terminal.json`, title: t.title }))
@@ -183,6 +228,12 @@ for (const style of STYLES) for (const mode of MODES) {
     fs.writeFileSync(path.join(out, 'themes', theme.id + '-terminal.json'), JSON.stringify(theme.terminal, null, 2) + '\n');
   }
   fs.copyFileSync(path.join(root, 'LICENSE'), path.join(out, 'LICENSE'));
+  for (const notice of NOTICES) {
+    const destination = path.join(out, 'licenses', notice);
+    fs.mkdirSync(path.dirname(destination), { recursive: true });
+    fs.copyFileSync(path.join(root, 'licenses', notice), destination);
+  }
+  fs.writeFileSync(path.join(out, 'THIRD_PARTY_THEMES.md'), THIRD_PARTY(name, themes.length));
   fs.writeFileSync(path.join(out, 'README.md'), `# ${name}
 
 ${themes.length} app themes with matching terminal themes: every family in **im Theme Collection** and **im Herdr-style Themes**, in ${mode} mode with ${style === 'underline' ? 'the default accent underline under the active tab' : style === 'filled' ? 'an accent-tinted fill on the active tab' : 'the tab strip tinted toward the theme accent'}.
@@ -191,7 +242,9 @@ Pick the same **…-${style}-${mode}** name for the app theme and the terminal t
 
 ${derivedCount} of these are **derived**: the source family does not ship ${mode} mode, so the surfaces were rebuilt from the family's own accent and surface tint. Their names carry \`-${mode}\` like the rest; see \`docs/tab-variant-adaptations.json\` for which.
 
-Tab treatment follows GoLand's Islands UI (\`platform/platform-resources/src/themes/islands\`, pinned in \`docs/palette-sources.json\`). Colors below Orca's contrast floors are lightened or darkened until Orca keeps them. MIT.
+Tab treatment follows GoLand's Islands UI (\`platform/platform-resources/src/themes/islands\`, pinned in \`docs/palette-sources.json\`). Colors below Orca's contrast floors are lightened or darkened until Orca keeps them.
+
+The adaptation is MIT; the package is \`MIT AND Apache-2.0\` because the palettes derive from JetBrains' Apache-2.0 editor schemes and herdr's Apache-2.0 palettes. Every notice is included: see [THIRD_PARTY_THEMES.md](THIRD_PARTY_THEMES.md) and \`licenses/\`.
 `);
   packages.push({ id, name, path: 'plugins/' + id, style, mode, themes: themes.length, derived: derivedCount });
 }
