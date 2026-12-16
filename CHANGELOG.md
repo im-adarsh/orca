@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.11.0 — 2026-12-16
+
+- Add **im Mono File Icons** 1.0.0: 38 original single-colour, terminal-style glyphs on a 16×16 grid that take the file tree's text colour (Orca masks `currentColor` SVGs, confirmed with REA on Orca 1.4.312). 225 extensions, 89 file names, folders and open folders.
+- im Theme Collection 2.5.3: the im Theme Setup panel has a **Fonts** section with JetBrains' defaults (Inter interface; JetBrains Mono 13/400, line height 1.2, ligatures off), copy buttons, and your current editor font beside them. REA on Orca 1.4.312 shows plugins cannot change font settings, so fonts stay a one-time manual choice.
+- Add `docs/orca-proposals/theme-geometry-and-options.md`, filed upstream as stablyai/orca#71361 (themeable corner radius, focused-pane outline, theme options).
+
 ## 1.10.0 — 2026-12-05
 
 - Add **im Herdr-style Themes** 1.0.0: 17 flat, single-surface app/terminal themes from herdr's built-in palettes (pinned at herdr `e8d7d97`), JetBrains-style accent tab underline, bundled JetBrains Mono, and a herdr setup checklist (`presets/herdr-setup.json`).

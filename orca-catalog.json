@@ -9,7 +9,7 @@
       "source": {
         "kind": "git",
         "url": "https://github.com/im-adarsh/orca.git",
-        "ref": "v1.10.0",
+        "ref": "v1.11.0",
         "path": "plugins/goland-style"
       },
       "description": "39 layered im IDE-inspired app and terminal palettes, with clear selection accents and a portable setup guide.",
@@ -18,6 +18,14 @@
         "appearance"
       ],
       "releases": [
+        {
+          "version": "2.5.3",
+          "commit": "7f51f90ab30db3a39f45b1a731d1de8bb024bed6",
+          "contentHash": "02f5d12633ab56ae9b10e45674b63738f4e629136cf90ebe5c974ddcdc3957ab",
+          "execution": "sandboxed-ui",
+          "minimumOrca": "1.4.253",
+          "name": "im Theme Collection"
+        },
         {
           "version": "2.5.2",
           "commit": "b8312cba661d19b95b33ef78ec52f8f3c0e92fa6",
@@ -89,7 +97,7 @@
       "source": {
         "kind": "git",
         "url": "https://github.com/im-adarsh/orca.git",
-        "ref": "v1.10.0",
+        "ref": "v1.11.0",
         "path": "plugins/jetbrains-icons"
       },
       "description": "Pinned Apache-licensed JetBrains New UI and Classic file icons, with light/dark choices and clearly identified original fallbacks.",
@@ -129,7 +137,7 @@
       "source": {
         "kind": "git",
         "url": "https://github.com/im-adarsh/orca.git",
-        "ref": "v1.10.0",
+        "ref": "v1.11.0",
         "path": "plugins/im-material-icons"
       },
       "description": "Material file icons with shared assets and distinct light/dark mappings.",
@@ -153,7 +161,7 @@
       "source": {
         "kind": "git",
         "url": "https://github.com/im-adarsh/orca.git",
-        "ref": "v1.10.0",
+        "ref": "v1.11.0",
         "path": "plugins/herdr-style"
       },
       "description": "17 flat, single-surface app and terminal themes from herdr's built-in palettes, with an accent tab underline and bundled JetBrains Mono. Not affiliated with herdr.",
@@ -169,6 +177,30 @@
           "execution": "data",
           "minimumOrca": "1.4.253",
           "name": "im Herdr-style Themes"
+        }
+      ]
+    },
+    {
+      "id": "im-adarsh.im-mono-icons",
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/im-adarsh/orca.git",
+        "ref": "v1.11.0",
+        "path": "plugins/im-mono-icons"
+      },
+      "description": "Single-colour terminal-style file icons that take the file tree's own text colour.",
+      "categories": [
+        "icons",
+        "appearance"
+      ],
+      "releases": [
+        {
+          "version": "1.0.0",
+          "commit": "7f51f90ab30db3a39f45b1a731d1de8bb024bed6",
+          "contentHash": "78b95963cb24d1cad912998b2a700a31dae90a13f53c7318c00ea100acaddf36",
+          "execution": "data",
+          "minimumOrca": "1.4.245",
+          "name": "im Mono File Icons"
         }
       ]
     }
