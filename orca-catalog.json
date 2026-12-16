@@ -9,7 +9,7 @@
       "source": {
         "kind": "git",
         "url": "https://github.com/im-adarsh/orca.git",
-        "ref": "v1.12.0",
+        "ref": "v1.13.0",
         "path": "plugins/goland-style"
       },
       "description": "39 layered im IDE-inspired app and terminal palettes, with clear selection accents and a portable setup guide.",
@@ -18,6 +18,14 @@
         "appearance"
       ],
       "releases": [
+        {
+          "version": "2.7.0",
+          "commit": "2064ce12bb95ebc018a052cb965cbcc48c041107",
+          "contentHash": "4e4817685a1b2b91d9e8137db0be4d4d666d3235c4305383945c78d36b2b5e0e",
+          "execution": "sandboxed-ui",
+          "minimumOrca": "1.4.253",
+          "name": "im Theme Collection"
+        },
         {
           "version": "2.6.0",
           "commit": "6af0ccb9ad1785face55235cc78681d6b05d7114",
@@ -105,7 +113,7 @@
       "source": {
         "kind": "git",
         "url": "https://github.com/im-adarsh/orca.git",
-        "ref": "v1.12.0",
+        "ref": "v1.13.0",
         "path": "plugins/jetbrains-icons"
       },
       "description": "Pinned Apache-licensed JetBrains New UI and Classic file icons, with light/dark choices and clearly identified original fallbacks.",
@@ -145,7 +153,7 @@
       "source": {
         "kind": "git",
         "url": "https://github.com/im-adarsh/orca.git",
-        "ref": "v1.12.0",
+        "ref": "v1.13.0",
         "path": "plugins/im-material-icons"
       },
       "description": "Material file icons with shared assets and distinct light/dark mappings.",
@@ -169,15 +177,23 @@
       "source": {
         "kind": "git",
         "url": "https://github.com/im-adarsh/orca.git",
-        "ref": "v1.12.0",
+        "ref": "v1.13.0",
         "path": "plugins/herdr-style"
       },
-      "description": "17 flat, single-surface app and terminal themes from herdr's built-in palettes, with an accent tab underline and bundled JetBrains Mono. Not affiliated with herdr.",
+      "description": "17 flat, single-surface app and terminal themes from herdr's built-in palettes, with accent-filled active tabs and bundled JetBrains Mono. Not affiliated with herdr.",
       "categories": [
         "themes",
         "appearance"
       ],
       "releases": [
+        {
+          "version": "1.1.0",
+          "commit": "2064ce12bb95ebc018a052cb965cbcc48c041107",
+          "contentHash": "38465629119ffc2af3f295540c9a64b1f4e8abdf26a9fc6731dfb93c6c19eb62",
+          "execution": "data",
+          "minimumOrca": "1.4.253",
+          "name": "im Herdr-style Themes"
+        },
         {
           "version": "1.0.1",
           "commit": "6af0ccb9ad1785face55235cc78681d6b05d7114",
@@ -201,7 +217,7 @@
       "source": {
         "kind": "git",
         "url": "https://github.com/im-adarsh/orca.git",
-        "ref": "v1.12.0",
+        "ref": "v1.13.0",
         "path": "plugins/im-mono-icons"
       },
       "description": "Single-colour terminal-style file icons that take the file tree's own text colour.",
@@ -225,15 +241,23 @@
       "source": {
         "kind": "git",
         "url": "https://github.com/im-adarsh/orca.git",
-        "ref": "v1.12.0",
+        "ref": "v1.13.0",
         "path": "plugins/im-themes-underline-dark"
       },
-      "description": "23 dark app and terminal themes with an accent underline under the active tab, derived from the im Theme Collection and im Herdr-style palettes. GoLand Islands referenced.",
+      "description": "23 dark app and terminal themes with a subtle active tab fill, derived from the im Theme Collection and im Herdr-style palettes. GoLand Islands referenced.",
       "categories": [
         "themes",
         "appearance"
       ],
       "releases": [
+        {
+          "version": "1.1.0",
+          "commit": "2064ce12bb95ebc018a052cb965cbcc48c041107",
+          "contentHash": "ead35fa3f36cd623dcde8e39dc0c17365ca5caee08c27a7382fed87ef31bb41d",
+          "execution": "data",
+          "minimumOrca": "1.4.253",
+          "name": "im Themes · Underline Dark"
+        },
         {
           "version": "1.0.0",
           "commit": "6af0ccb9ad1785face55235cc78681d6b05d7114",
@@ -249,15 +273,23 @@
       "source": {
         "kind": "git",
         "url": "https://github.com/im-adarsh/orca.git",
-        "ref": "v1.12.0",
+        "ref": "v1.13.0",
         "path": "plugins/im-themes-underline-light"
       },
-      "description": "33 light app and terminal themes with an accent underline under the active tab, derived from the im Theme Collection and im Herdr-style palettes. GoLand Islands referenced.",
+      "description": "33 light app and terminal themes with a subtle active tab fill, derived from the im Theme Collection and im Herdr-style palettes. GoLand Islands referenced.",
       "categories": [
         "themes",
         "appearance"
       ],
       "releases": [
+        {
+          "version": "1.1.0",
+          "commit": "2064ce12bb95ebc018a052cb965cbcc48c041107",
+          "contentHash": "1c814180b6ffb3cd2f74bc0ad02d9baa0f7581c4e18d90dfea3cbe5ee69ff60f",
+          "execution": "data",
+          "minimumOrca": "1.4.253",
+          "name": "im Themes · Underline Light"
+        },
         {
           "version": "1.0.0",
           "commit": "6af0ccb9ad1785face55235cc78681d6b05d7114",
@@ -273,15 +305,23 @@
       "source": {
         "kind": "git",
         "url": "https://github.com/im-adarsh/orca.git",
-        "ref": "v1.12.0",
+        "ref": "v1.13.0",
         "path": "plugins/im-themes-underline-paper"
       },
-      "description": "56 paper app and terminal themes with an accent underline under the active tab, derived from the im Theme Collection and im Herdr-style palettes. GoLand Islands referenced.",
+      "description": "56 paper app and terminal themes with a subtle active tab fill, derived from the im Theme Collection and im Herdr-style palettes. GoLand Islands referenced.",
       "categories": [
         "themes",
         "appearance"
       ],
       "releases": [
+        {
+          "version": "1.1.0",
+          "commit": "2064ce12bb95ebc018a052cb965cbcc48c041107",
+          "contentHash": "3644992b0cc9cc6e8ca75e47d94501747c786982493ecdd18dee0b6565250de5",
+          "execution": "data",
+          "minimumOrca": "1.4.253",
+          "name": "im Themes · Underline Paper"
+        },
         {
           "version": "1.0.0",
           "commit": "6af0ccb9ad1785face55235cc78681d6b05d7114",
@@ -297,7 +337,7 @@
       "source": {
         "kind": "git",
         "url": "https://github.com/im-adarsh/orca.git",
-        "ref": "v1.12.0",
+        "ref": "v1.13.0",
         "path": "plugins/im-themes-filled-dark"
       },
       "description": "56 dark app and terminal themes with an accent-filled active tab, derived from the im Theme Collection and im Herdr-style palettes. GoLand Islands referenced.",
@@ -306,6 +346,14 @@
         "appearance"
       ],
       "releases": [
+        {
+          "version": "1.1.0",
+          "commit": "2064ce12bb95ebc018a052cb965cbcc48c041107",
+          "contentHash": "2071bb478d30bb3ae1572afde7979390700a878e94d42c29fe7f56b2e62435c9",
+          "execution": "data",
+          "minimumOrca": "1.4.253",
+          "name": "im Themes · Filled Dark"
+        },
         {
           "version": "1.0.0",
           "commit": "6af0ccb9ad1785face55235cc78681d6b05d7114",
@@ -321,7 +369,7 @@
       "source": {
         "kind": "git",
         "url": "https://github.com/im-adarsh/orca.git",
-        "ref": "v1.12.0",
+        "ref": "v1.13.0",
         "path": "plugins/im-themes-filled-light"
       },
       "description": "56 light app and terminal themes with an accent-filled active tab, derived from the im Theme Collection and im Herdr-style palettes. GoLand Islands referenced.",
@@ -330,6 +378,14 @@
         "appearance"
       ],
       "releases": [
+        {
+          "version": "1.1.0",
+          "commit": "2064ce12bb95ebc018a052cb965cbcc48c041107",
+          "contentHash": "3cb99a91dfdcf4018a840b3ddd86fc8f9d6c445686c260fc6a0cab62aa7c5834",
+          "execution": "data",
+          "minimumOrca": "1.4.253",
+          "name": "im Themes · Filled Light"
+        },
         {
           "version": "1.0.0",
           "commit": "6af0ccb9ad1785face55235cc78681d6b05d7114",
@@ -345,7 +401,7 @@
       "source": {
         "kind": "git",
         "url": "https://github.com/im-adarsh/orca.git",
-        "ref": "v1.12.0",
+        "ref": "v1.13.0",
         "path": "plugins/im-themes-filled-paper"
       },
       "description": "56 paper app and terminal themes with an accent-filled active tab, derived from the im Theme Collection and im Herdr-style palettes. GoLand Islands referenced.",
@@ -354,6 +410,14 @@
         "appearance"
       ],
       "releases": [
+        {
+          "version": "1.1.0",
+          "commit": "2064ce12bb95ebc018a052cb965cbcc48c041107",
+          "contentHash": "783438b6bc0363d701f30c02c03a70ef1c92647621dfb3fd29dd3cf246b06296",
+          "execution": "data",
+          "minimumOrca": "1.4.253",
+          "name": "im Themes · Filled Paper"
+        },
         {
           "version": "1.0.0",
           "commit": "6af0ccb9ad1785face55235cc78681d6b05d7114",
@@ -369,7 +433,7 @@
       "source": {
         "kind": "git",
         "url": "https://github.com/im-adarsh/orca.git",
-        "ref": "v1.12.0",
+        "ref": "v1.13.0",
         "path": "plugins/im-themes-tinted-dark"
       },
       "description": "56 dark app and terminal themes with an accent-tinted tab strip, derived from the im Theme Collection and im Herdr-style palettes. GoLand Islands referenced.",
@@ -378,6 +442,14 @@
         "appearance"
       ],
       "releases": [
+        {
+          "version": "1.1.0",
+          "commit": "2064ce12bb95ebc018a052cb965cbcc48c041107",
+          "contentHash": "7ad7c0944a4359021ac096dbe0c74de585dddddd649c292d08aa73c3b26af31b",
+          "execution": "data",
+          "minimumOrca": "1.4.253",
+          "name": "im Themes · Tinted Dark"
+        },
         {
           "version": "1.0.0",
           "commit": "6af0ccb9ad1785face55235cc78681d6b05d7114",
@@ -393,7 +465,7 @@
       "source": {
         "kind": "git",
         "url": "https://github.com/im-adarsh/orca.git",
-        "ref": "v1.12.0",
+        "ref": "v1.13.0",
         "path": "plugins/im-themes-tinted-light"
       },
       "description": "56 light app and terminal themes with an accent-tinted tab strip, derived from the im Theme Collection and im Herdr-style palettes. GoLand Islands referenced.",
@@ -402,6 +474,14 @@
         "appearance"
       ],
       "releases": [
+        {
+          "version": "1.1.0",
+          "commit": "2064ce12bb95ebc018a052cb965cbcc48c041107",
+          "contentHash": "942a476c6201787a689a9c03e0c47b5bc984ddd9eb79ff62b220e60f3913b2aa",
+          "execution": "data",
+          "minimumOrca": "1.4.253",
+          "name": "im Themes · Tinted Light"
+        },
         {
           "version": "1.0.0",
           "commit": "6af0ccb9ad1785face55235cc78681d6b05d7114",
@@ -417,7 +497,7 @@
       "source": {
         "kind": "git",
         "url": "https://github.com/im-adarsh/orca.git",
-        "ref": "v1.12.0",
+        "ref": "v1.13.0",
         "path": "plugins/im-themes-tinted-paper"
       },
       "description": "56 paper app and terminal themes with an accent-tinted tab strip, derived from the im Theme Collection and im Herdr-style palettes. GoLand Islands referenced.",
@@ -426,6 +506,14 @@
         "appearance"
       ],
       "releases": [
+        {
+          "version": "1.1.0",
+          "commit": "2064ce12bb95ebc018a052cb965cbcc48c041107",
+          "contentHash": "7f95708ce141bcb4f9ecbd8a17511fe690c8fdc00cf0180fbdbbe0f47c1f63df",
+          "execution": "data",
+          "minimumOrca": "1.4.253",
+          "name": "im Themes · Tinted Paper"
+        },
         {
           "version": "1.0.0",
           "commit": "6af0ccb9ad1785face55235cc78681d6b05d7114",
