@@ -2,9 +2,9 @@
   "manifestVersion": 2,
   "id": "im-themes-underline-paper",
   "name": "im Themes · Underline Paper",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "execution": "data",
-  "description": "56 paper app and terminal themes with an accent underline under the active tab, derived from the im Theme Collection and im Herdr-style palettes. GoLand Islands referenced.",
+  "description": "56 paper app and terminal themes with a subtle active tab fill, derived from the im Theme Collection and im Herdr-style palettes. GoLand Islands referenced.",
   "license": "MIT AND Apache-2.0",
   "repository": "https://github.com/im-adarsh/orca",
   "engines": {

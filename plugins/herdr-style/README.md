@@ -1,6 +1,6 @@
 # im Herdr-style Themes
 
-Seventeen flat themes in the style of [herdr](https://github.com/ogulcancelik/herdr): the sidebar, tabs, panes and editor share one surface, thin dividers separate them, and the accent marks the active tab, focus rings and links. Not affiliated with herdr.
+Seventeen flat themes in the style of [herdr](https://github.com/ogulcancelik/herdr): the sidebar, inactive tabs, panes and editor share one surface, thin dividers separate them, and the accent marks the active tab, focus rings and links. Not affiliated with herdr.
 
 Choose the same **im-herdr-…** name for the app theme and the terminal theme. Requires Orca 1.4.253+.
 

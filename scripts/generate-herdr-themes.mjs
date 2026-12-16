@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
-import {repairDiff} from './theme-color.mjs';
+import {applyStates, repairDiff} from './theme-color.mjs';
 const root=path.resolve(import.meta.dirname,'..'),out=path.join(root,'plugins/herdr-style');
 const read=p=>JSON.parse(fs.readFileSync(path.join(root,p),'utf8'));
 const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
@@ -41,12 +41,11 @@ for(const {id,title,colors:c} of palettes){
   '--sidebar-accent-foreground':fg,'--sidebar-border':line,'--sidebar-ring':accent,
   '--worktree-sidebar':T,'--worktree-sidebar-foreground':fg,'--worktree-sidebar-accent':c.selection_bg,'--worktree-sidebar-accent-foreground':fg,
   '--worktree-sidebar-border':line,'--worktree-sidebar-section-divider':line,'--worktree-sidebar-ring':accent,
-  '--worktree-sidebar-active':row,'--worktree-sidebar-active-border':row,
-  '--tab-bar':T,'--tab-active':T,'--tab-active-foreground':fg,'--tab-active-indicator':accent,'--tab-inactive':T,'--tab-inactive-foreground':muted,
-  '--split-divider':line,'--split-divider-hover':accent,'--text-link':readable(c.blue,[T],dark),
+  '--text-link':readable(c.blue,[T],dark),
   '--diff-added':c.green,'--diff-removed':c.red};
  const sel=translucent(c.selection_bg,T,fg);if(sel)t['--editor-selection']=sel;
  // Orca 1.4.312 drops --diff-<side> when the row tint it derives from it fails its contrast rules.
+ applyStates(t,dark);
  repairDiff(t,dark);
  const status={added:c.green,modified:c.yellow,deleted:c.red,renamed:c.blue,untracked:c.teal,copied:c.green,ignored:c.overlay0};
  for(const [k,v] of Object.entries(status))t['--git-decoration-'+k]=readable(v,[T],dark,3);
@@ -70,8 +69,8 @@ for(const {id,title,colors:c} of palettes){
  void title;
 }
 assert.equal(themes.length,17);
-const manifest={manifestVersion:2,id:'herdr-style',name:'im Herdr-style Themes',version:'1.0.1',execution:'data',
- description:'17 flat, single-surface app and terminal themes from herdr\'s built-in palettes, with an accent tab underline and bundled JetBrains Mono. Not affiliated with herdr.',
+const manifest={manifestVersion:2,id:'herdr-style',name:'im Herdr-style Themes',version:'1.1.0',execution:'data',
+ description:'17 flat, single-surface app and terminal themes from herdr\'s built-in palettes, with accent-filled active tabs and bundled JetBrains Mono. Not affiliated with herdr.',
  license:'MIT AND Apache-2.0',repository:'https://github.com/im-adarsh/orca',engines:{orca:'>=1.4.253'},
  contributes:{themes,terminalThemes:terminals,
   fonts:[{family:'JetBrains Mono',faces:[{path:'fonts/JetBrainsMono-Variable.woff2',weight:'100 800'},{path:'fonts/JetBrainsMono-Italic-Variable.woff2',weight:'100 800',style:'italic'}]}]},
@@ -85,7 +84,7 @@ fs.copyFileSync(path.join(root,'LICENSE'),path.join(out,'LICENSE'));
 const setup=read('presets/herdr-setup.json');
 fs.writeFileSync(path.join(out,'README.md'),`# im Herdr-style Themes
 
-Seventeen flat themes in the style of [herdr](${source.repository}): the sidebar, tabs, panes and editor share one surface, thin dividers separate them, and the accent marks the active tab, focus rings and links. Not affiliated with herdr.
+Seventeen flat themes in the style of [herdr](${source.repository}): the sidebar, inactive tabs, panes and editor share one surface, thin dividers separate them, and the accent marks the active tab, focus rings and links. Not affiliated with herdr.
 
 Choose the same **im-herdr-…** name for the app theme and the terminal theme. Requires Orca 1.4.253+.
 

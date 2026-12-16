@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.13.0 — 2026-12-16
+
+- Give all 504 themes a colored active tab, distinct tab labels, a visible current workspace outline, selected row fills, stronger dividers, focus rings and popover borders. Theme IDs and terminal palettes stay unchanged.
+- Update im Theme Collection to 2.7.0, im Herdr-style Themes to 1.1.0 and all nine variant packages to 1.1.0.
+- Show the actual tab and workspace colors in im Theme Setup and use consistent rounded corners inside the panel.
+- Check the selection and focus colors across all 56 families even when Orca is absent.
+
 ## 1.12.0 — 2026-12-16
 
 - Add GoLand Islands–style variants for every theme: all 56 families (39 im themes and 17 herdr-style) in three tab styles (accent underline, accent-filled active tab, tinted tab bar) and three modes (Dark, Light, Paper), as nine content-only plugins **im Themes · <Style> <Mode>** (448 app and 448 terminal themes). Existing plugin and theme ids are unchanged. Derived modes are machine-derived from each family's palette.

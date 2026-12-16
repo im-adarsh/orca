@@ -3,25 +3,16 @@
   "notes": "Tab styles and modes derived from the shipped im palettes. Underline + the family's native mode is what plugins/goland-style and plugins/herdr-style already ship, so those cells are absent here and no shipped id changed. Derived modes rebuild surfaces from the family accent and its surface tint; hues, code colors and ANSI colors are re-lifted to Orca's floors for the new editor surface.",
   "islands": {
     "reference": "docs/palette-sources.json islands/ManyIslandsDark.theme.json, islands/ManyIslandsLight.theme.json",
-    "activeTabFill": {
-      "dark": 0.31,
-      "light": 0.14,
-      "paper": 0.14
-    },
-    "activeTabUnderline": {
-      "dark": 0.6,
-      "light": 0.42,
-      "paper": 0.42
-    },
-    "tabStripTint": {
-      "dark": 0.12,
-      "light": 0.08,
-      "paper": 0.08
+    "minimumContrast": {
+      "activeTab": 1.3,
+      "filledTab": 1.68,
+      "indicator": 3,
+      "tintedStrip": 1.12
     },
     "mapping": {
       "EditorTabs.background": "--tab-bar",
-      "EditorTabs.underlinedTabBackground": "--tab-active (filled style)",
-      "EditorTabs.underlinedBorderColor": "--tab-active-indicator (filled style)",
+      "EditorTabs.underlinedTabBackground": "--tab-active (all styles)",
+      "EditorTabs.underlinedBorderColor": "--tab-active-indicator (legacy only, ignored on 1.4.312)",
       "EditorTabs.inactiveUnderlinedTabBackground": "not themeable in Orca; inactive tabs follow --tab-inactive",
       "MainToolbar.background / ToolWindow.Stripe.background": "--tab-bar (tinted style) and --worktree-sidebar",
       "*.selectionBackground": "--accent, --sidebar-accent, --worktree-sidebar-accent",

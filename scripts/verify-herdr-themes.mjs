@@ -25,7 +25,7 @@ for(const entry of m.contributes.themes){
  const sel=k('editor-selection'),a=parseInt(sel.slice(7),16)/255;
  for(const f of [1,.5]){const p='#'+rgb(k('editor-surface')).map((v,i)=>Math.round(v+(rgb(sel)[i]-v)*a*f).toString(16).padStart(2,'0')).join('');assert(contrast(p,k('foreground'))>=4.5,`${entry.id}: selection at ${f}`);}
  // herdr's look: one surface for frame, sidebars, tabs and editor.
- assert.equal(new Set(['background','editor-surface','sidebar','worktree-sidebar','tab-bar','tab-active'].map(k)).size,1,`${entry.id}: flat surface`);
+ assert.equal(new Set(['background','editor-surface','sidebar','worktree-sidebar','tab-bar','tab-inactive'].map(k)).size,1,`${entry.id}: flat surface`);
  assert(contrast(k('worktree-sidebar-active'),k('worktree-sidebar'))>=1.15,`${entry.id}: current row visible`);
  const term=read(entry.path.replace('.json','-terminal.json')).terminal;
  assert.equal(term.background,k('editor-surface'),`${entry.id}: terminal shares the surface`);

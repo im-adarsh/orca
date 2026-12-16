@@ -23,7 +23,7 @@ const rings = [['ring', 'background'], ['sidebar-ring', 'sidebar'], ['worktree-s
   ['tab-active-indicator', 'tab-active'], ['tab-active-indicator', 'sidebar']];
 // Tokens added for the JetBrains look (Orca plugin-theme-contrast-rules.ts); diff backgrounds only where a JetBrains scheme defines them.
 const gitStatuses = ['added', 'modified', 'deleted', 'renamed', 'untracked', 'copied', 'ignored'];
-export const jetbrainsTokens = ['worktree-sidebar-active', 'worktree-sidebar-active-border', 'tab-bar', 'tab-active',
+export const jetbrainsTokens = ['floating-border', 'menu-separator', 'worktree-sidebar-section-divider', 'worktree-sidebar-active', 'worktree-sidebar-active-border', 'tab-bar', 'tab-active',
   'tab-active-foreground', 'tab-active-indicator', 'tab-inactive', 'tab-inactive-foreground', 'split-divider',
   'split-divider-hover', 'text-link', 'editor-selection', ...gitStatuses.map(s => `git-decoration-${s}`)].map(k => `--${k}`);
 // Orca derives diff colors from the git decorations when a theme omits the hue, which is what
