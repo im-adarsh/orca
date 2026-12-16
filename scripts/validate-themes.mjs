@@ -162,5 +162,54 @@ const profile = load('presets/goland-style.json');
 check(profile.terminal.backgroundOpacity === 1 && profile.terminal.activePaneOpacity === 1 && profile.terminal.inactivePaneOpacity === 1, 'Preset must prevent translucent and dimmed panes');
 check(profile.terminal.separateLightTheme === true && profile.appearance.leftSidebarAppearance === 'Default', 'Preset must prevent mixed terminal modes and sidebar tint');
 
+// Fonts are user settings no plugin API can write, so the panel, README and setup guide must
+// quote exactly what the preset holds; a drifting value is a setup instruction that misleads.
+const FONT_PLUGIN_FAMILY = /^(Inter|JetBrains Mono) \(im-adarsh\.jetbrains-themes\)$/;
+check(FONT_PLUGIN_FAMILY.test(profile.appearance.ideFont), 'IDE font must name a bundled family exactly, with no prose');
+check(FONT_PLUGIN_FAMILY.test(profile.editor.fontFamily) && FONT_PLUGIN_FAMILY.test(profile.terminal.fontFamily), 'Editor and terminal fonts must name a bundled family exactly');
+check(profile.editor.ligatures === false && profile.terminal.ligatures === false, 'JetBrains ships ligatures off');
+const fontValues = [
+  profile.appearance.ideFont,
+  profile.editor.fontFamily,
+  String(profile.editor.fontSize),
+  String(profile.editor.lineHeight),
+  String(profile.terminal.fontSize),
+  String(profile.terminal.lineHeight)
+];
+const readme = fs.readFileSync(path.join(root, 'README.md'), 'utf8');
+const guide = fs.readFileSync(path.join(root, 'docs/goland-setup.md'), 'utf8');
+for (const value of fontValues) {
+  check(readme.includes(value), `README must quote the font value ${value}`);
+  check(guide.includes(value), `Setup guide must quote the font value ${value}`);
+}
+// The panel renders its rows from the embedded preset, so the embedded copy must be the real one.
+const presetScript = panel.match(/<script id="preset-data" type="application\/json">([\s\S]*?)<\/script>/);
+check(!!presetScript, 'Panel needs embedded preset data');
+if (presetScript) {
+  const embeddedProfile = JSON.parse(presetScript[1]);
+  check(JSON.stringify(embeddedProfile.appearance) === JSON.stringify(profile.appearance)
+    && JSON.stringify(embeddedProfile.editor) === JSON.stringify(profile.editor)
+    && JSON.stringify(embeddedProfile.terminal) === JSON.stringify(profile.terminal),
+    'Panel font rows must come from the current preset');
+}
+check(panel.includes("host.has('editor.readTypography')"), 'Panel must guard the typography read for older hosts');
+check(!/host\.call\(['"](?:settings|appearance)\./.test(panel), 'Panel must not pretend to write host settings');
+
+// Exercise the panel's one piece of real logic: Orca reports line height in pixels (0 while it
+// leaves the spacing automatic) and a weight keyword, so the Now column has to convert both.
+const observedSource = panel.match(/function observedFont\(key,typography\)\{[\s\S]*?\n\}/);
+check(!!observedSource, 'Panel must define observedFont');
+if (observedSource) {
+  const observedFont = new Function(`${observedSource[0]}\nreturn observedFont`)();
+  const typography = {fontFamily: 'JetBrains Mono (im-adarsh.jetbrains-themes)', fontSize: 13, fontWeight: 'normal', lineHeight: 15.6, fontLigatures: false};
+  check(observedFont('fontFamily', typography) === typography.fontFamily, 'observedFont reports the family as Orca gives it');
+  check(observedFont('fontWeight', typography) === '400', 'observedFont reads the normal keyword as 400');
+  check(observedFont('fontWeight', {...typography, fontWeight: '500'}) === '500', 'observedFont passes a numeric weight through');
+  check(observedFont('lineHeight', typography) === '1.2', 'observedFont turns a pixel line height into a ratio');
+  check(observedFont('lineHeight', {...typography, lineHeight: 0}) === 'auto', 'observedFont reports automatic line spacing as auto');
+  check(observedFont('fontLigatures', typography) === 'Off', 'observedFont reports ligatures as On or Off');
+  check(observedFont('terminalFontSize', typography) === null, 'observedFont reports a value Orca never gives a plugin as unknown');
+}
+
 if (failures) { console.error(`${failures} validation failures`); process.exitCode = 1; }
 else console.log(`${apps.length} theme pairs passed every renderer contrast and surface consistency check.`);

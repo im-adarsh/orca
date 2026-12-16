@@ -38,20 +38,28 @@ JetBrains documents Inter as its interface font and JetBrains Mono as its editor
 
 Collection 2.5.0 (Orca 1.4.253+) bundles [Inter](https://github.com/rsms/inter) and [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono) as variable WOFF2 fonts, so there is nothing to install. Orca lists them with the plugin id, for example **JetBrains Mono (im-adarsh.jetbrains-themes)**. On older Orca, install both through their official packages instead.
 
-| Orca setting | Suggested starting value |
+These are JetBrains' own defaults, mapped onto Orca's settings. **No plugin API can write them.** A plugin may ship font files and name values; only you can select them, in Settings. The setup panel lists the same rows with copy buttons, and reports the editor font Orca is actually using.
+
+| Orca setting | Value |
 |---|---|
-| IDE Font | Inter (im-adarsh.jetbrains-themes) |
-| Editor Font Family | JetBrains Mono (im-adarsh.jetbrains-themes) |
-| Terminal Font | JetBrains Mono (im-adarsh.jetbrains-themes) |
-| Terminal Font Size | 14 px |
-| Font Weight / Bold Font Weight | 400 / 700 |
-| Line Height | 1.2 |
+| Appearance → IDE Font | Inter (im-adarsh.jetbrains-themes) |
+| Editor → Font Family | JetBrains Mono (im-adarsh.jetbrains-themes) |
+| Editor → Font Size | 13 |
+| Editor → Font Weight | 400 |
+| Editor → Line Height | 1.2 |
+| Editor → Font Ligatures | Off |
+| Terminal → Font | JetBrains Mono (im-adarsh.jetbrains-themes) |
+| Terminal → Font Size | 13 |
+| Terminal → Font Weight / Bold | 400 / 700 |
+| Terminal → Line Height | 1.2 |
+| Terminal → Font Ligatures | Off |
 | Cursor / Cursor Blink | Bar / On |
 | Cursor Opacity | 100% |
-| Font Ligatures | Auto, or your preference |
 | Editor Minimap / Word Wrap | Off / On |
 
-These are suggested Orca values; CSS pixel sizes do not guarantee identical physical sizing to GoLand's desktop settings.
+CSS pixel sizes do not guarantee identical physical sizing to GoLand's desktop settings; raise the size if 13 reads small on your display. `presets/goland-style.json` holds the same values, and the setup panel and this table are checked against it by `npm test`.
+
+Removing the plugin resets any font setting that named its families back to Orca's defaults (`appFontFamily` to Orca's default, `terminalFontFamily` to the platform default, `editorFontFamily` to empty, which follows the terminal font). Nothing else is left behind.
 
 ## Chat and navigation
 
