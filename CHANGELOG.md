@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.12.0 — 2026-12-16
+
+- Add GoLand Islands–style variants for every theme: all 56 families (39 im themes and 17 herdr-style) in three tab styles (accent underline, accent-filled active tab, tinted tab bar) and three modes (Dark, Light, Paper), as nine content-only plugins **im Themes · <Style> <Mode>** (448 app and 448 terminal themes). Existing plugin and theme ids are unchanged. Derived modes are machine-derived from each family's palette.
+- Fix diff colours on Orca 1.4.312: the renderer drops a theme's diff hue when any derived diff tint falls under 4.5:1, which silently cost every theme its diff colours. Both generators now repair them (im Theme Collection 2.6.0, im Herdr-style Themes 1.0.1). Found with REA.
+- Variant packages carry every third-party notice (popular themes MIT, JetBrains and herdr Apache-2.0) under `MIT AND Apache-2.0`.
+
 ## 1.11.0 — 2026-12-16
 
 - Add **im Mono File Icons** 1.0.0: 38 original single-colour, terminal-style glyphs on a 16×16 grid that take the file tree's text colour (Orca masks `currentColor` SVGs, confirmed with REA on Orca 1.4.312). 225 extensions, 89 file names, folders and open folders.
