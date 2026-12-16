@@ -1,8 +1,10 @@
 # IM Orca Marketplace
 
-A marketplace with JetBrains-style file icons, and 39 matched app/terminal palettes for IntelliJ and GoLand users: Islands, New UI, Classic, im-high-contrast, and four matte alternatives. Both light and dark modes are included.
+Choose from 56 theme families in Dark, Light and Paper, each with three tab styles and a matching terminal palette. The marketplace also includes JetBrains-style, Material and monochrome file icons.
 
-![Light and dark palette comparison](previews/themes.png)
+![Islands Dark setup preview](previews/islands-dark.png)
+
+[Islands Light preview](previews/islands-light.png) · [Compare the 39 core palettes](previews/themes.png)
 
 ## Install on any laptop
 
@@ -11,7 +13,7 @@ Requires **Orca 1.4.244 or newer**; the JetBrains chrome, code colors and bundle
 - **Git URL:** `https://github.com/im-adarsh/orca.git`
 - **Git ref:** `main`
 
-Add the source, install **im Theme Collection**, review it, and enable it. The catalog pins the plugin to immutable release `v1.12.0`. The same packages are also listed in Orca's **community** catalog (labelled *Community · unreviewed*): search for them in Orca's plugin browser, or see [orca.dev/plugins/im-adarsh/orca](https://orca.dev/plugins/im-adarsh/orca). Public downloads use HTTPS, so a GitHub SSH key is unnecessary. This is a personal marketplace published by `im-adarsh`.
+Add the source, install **im Theme Collection**, review it, and enable it. The catalog pins the plugin to immutable release `v1.13.0`. The same packages are also listed in Orca's **community** catalog (labelled *Community · unreviewed*): search for them in Orca's plugin browser, or see [orca.dev/plugins/im-adarsh/orca](https://orca.dev/plugins/im-adarsh/orca). Public downloads use HTTPS, so a GitHub SSH key is unnecessary. This is a personal marketplace published by `im-adarsh`.
 
 Already added the source? Refresh it before updating. The development Git remote remains SSH. Direct installation also works with **Install plugin → Git URL**: `https://github.com/im-adarsh/orca.git#v1.8.1`. For **Local folder**, supply an absolute filesystem path to this checkout, not a Git URL.
 
@@ -25,21 +27,27 @@ The newer catalog includes **im Studio File Icons** (JetBrains-style, four varia
 
 ## herdr-style themes
 
-**im Herdr-style Themes** (Orca 1.4.253+) brings [herdr](https://github.com/ogulcancelik/herdr)'s look to Orca. It has 17 themes from herdr's built-in palettes: Catppuccin Mocha/Latte, Tokyo Night/Day, Dracula, Nord, Gruvbox dark/light, One Dark/Light, Solarized dark/light, Kanagawa/Lotus, Rosé Pine/Dawn and Vesper. The sidebar, tabs, panes and editor share one surface, with thin dividers and the accent on the active tab and focus rings. It bundles JetBrains Mono, is content-only (no approval prompt), and is not affiliated with herdr.
+**im Herdr-style Themes** (Orca 1.4.253+) brings [herdr](https://github.com/ogulcancelik/herdr)'s look to Orca. It has 17 themes from herdr's built-in palettes: Catppuccin Mocha/Latte, Tokyo Night/Day, Dracula, Nord, Gruvbox dark/light, One Dark/Light, Solarized dark/light, Kanagawa/Lotus, Rosé Pine/Dawn and Vesper. The sidebar, inactive tabs, panes and editor share one surface, with thin dividers and the accent on the active tab and focus rings. It bundles JetBrains Mono, is content-only (no approval prompt), and is not affiliated with herdr.
 
-Pick the same `im-herdr-…` name for app and terminal, then apply [the herdr setup checklist](presets/herdr-setup.json): JetBrains Mono for the IDE font too, Inactive Pane Opacity 80% (Orca has no focused-pane outline), Window Blur off, Default sidebar. Orca's corner radius and pane borders are fixed by Orca; no theme can change them. Details: [plugins/herdr-style](plugins/herdr-style/README.md).
+Pick the same `im-herdr-…` name for app and terminal, then apply [the herdr setup checklist](presets/herdr-setup.json): JetBrains Mono for the IDE font too, Inactive Pane Opacity 80% (Orca has no focused-pane outline), Window Blur off, Default sidebar. Themes can color dividers. Orca controls the pane shape and corner radius. Details: [plugins/herdr-style](plugins/herdr-style/README.md).
+
+## Selection and focus
+
+All 504 themes use their own accent for the active tab, selected file and current workspace. The workspace gets a separate outline. The active tab has a stronger label and a colored fill. Focus rings and hovered split dividers stand out from the surrounding panes.
+
+The generator adjusts each palette to keep tab labels at 4.5:1 or better against their backgrounds and the current workspace outline at 3:1 or better. The setup panel uses 6 px corners on controls, 8 px on tabs and 10 px on larger containers. Orca controls the corners of native tabs and panes.
 
 ## Tab style and mode
 
 Every family in **im Theme Collection** and **im Herdr-style Themes** is also available with a different tab treatment and in a different mode, referenced from GoLand's latest Islands UI. Those variants ship as extra plugins because Orca allows at most 64 themes per plugin — the two original packages, their plugin ids and all their theme ids are untouched, so an existing selection keeps working.
 
-**Tab styles**
+Orca 1.4.312 ignores the legacy underline token. The **Underline** name remains for compatibility. See the [renderer findings](docs/rea/theme-states.md).
 
 | Style | Active tab | Tab strip |
 |---|---|---|
-| Underline | the editor surface with an accent line under it | the theme's frame color |
+| Underline | subtle accent fill | the theme's frame color |
 | Filled | accent-tinted fill, like Islands' selected tab | the theme's frame color |
-| Tinted bar | the editor surface | tinted toward the theme accent |
+| Tinted bar | accent fill | tinted toward the theme accent |
 
 **Modes:** `dark`, `light` and `paper` — a warm, low-glare light reading surface in the spirit of `im-paper`.
 
@@ -88,7 +96,7 @@ After updating, reselect the app and terminal themes to refresh saved colors. St
 
 The palettes adapt official JetBrains editor/console colors from [Islands](https://github.com/JetBrains/intellij-community/tree/master/platform/platform-resources/src/themes/islands), [New UI](https://github.com/JetBrains/intellij-community/tree/master/platform/platform-resources/src/themes/expUI), [Darcula](https://github.com/JetBrains/intellij-community/blob/master/platform/platform-resources/src/themes/darcula.theme.json), and [im-classic-light](https://github.com/JetBrains/intellij-community/blob/master/platform/platform-resources/src/themes/intellijlaf.theme.json). [Source identities and hashes](docs/palette-sources.json) record the inspected definitions. App surfaces use related shades for depth, adapted to the Orca theme contract. Some text and accent colors are adapted to Orca's enforced contrast thresholds. Code colors come from the matching JetBrains editor scheme (Islands Dark, New UI Dark/Light, Darcula, IntelliJ Light, High contrast); ANSI colors are terminal adaptations.
 
-**What 2.5.0 adds (Orca 1.4.253+):** active tabs join the editor with an accent underline, the current workspace row uses the IDE selection fill, editor selection, links, diff tints and file-status colors follow JetBrains, and code uses JetBrains syntax colors. With **Match terminal** or **Tinted** left sidebar, Orca ignores the theme's current-row color.
+**What 2.5.0 adds (Orca 1.4.253+):** active tabs have their own fill, the current workspace row uses the IDE selection fill, editor selection, links, diff tints and file-status colors follow JetBrains, and code uses JetBrains syntax colors. With **Match terminal** or **Tinted** left sidebar, Orca ignores the theme's current-row color.
 
 **These are still palette adaptations.** Orca's public theme API cannot install Islands rounded pane geometry, Classic toolbars, global toolbar icon replacement, or GoLand `.icls` editor schemes, and only colors code through Monaco's tokenizer. Its security dialogs deliberately use built-in colors. Bundled fonts and host preferences must be selected once in Settings. The [UI compatibility notes](docs/ui-compatibility.md) explain the scope of each family.
 
@@ -150,7 +158,7 @@ The collection now contains **39 matched app/terminal pairs**. The 26 additions 
 
 REA inspected the pinned shipped theme modules; Superdesign proposed the palette directions. All palettes now have stronger structural shades and hue-tinted selection fills that do not rely on a preview-only stripe. The preview supports grouped search. Source editor backgrounds and mode identities remain intact; text and information-bearing terminal colors are adapted for readability. Since 2.5.0 they also carry each source theme's own code colors; native pane geometry is not installed.
 
-Use `npm run generate:themes` followed by `npm run package:marketplace` to rebuild offline. The generated modern collection is version **2.5.3**; the legacy manifest is **1.9.3**, and the legacy `orca-marketplace.json` listing stays on `v1.8.1` for Orca 1.4.244. Package and original-author notices are included in [THIRD_PARTY_THEMES.md](THIRD_PARTY_THEMES.md) and `licenses/`. The catalog pins release `v1.12.0`. The collection's source manifest is `legacy-orca-plugin.json`, not a root `orca-plugin.json`, so Orca's community directory lists the packages from `orca-catalog.json`. Code is MIT ([LICENSE](LICENSE)); third-party palettes, icons and fonts keep their own licences.
+Use `npm run generate:themes` to rebuild offline. The generated modern collection is version **2.7.0**; the legacy manifest is **1.13.0**, and the legacy `orca-marketplace.json` listing stays on `v1.8.1` for Orca 1.4.244. Package and original-author notices are included in [THIRD_PARTY_THEMES.md](THIRD_PARTY_THEMES.md) and `licenses/`. The catalog pins release `v1.13.0`. The collection's source manifest is `legacy-orca-plugin.json`, not a root `orca-plugin.json`, so Orca's community directory lists the packages from `orca-catalog.json`. Code is MIT ([LICENSE](LICENSE)); third-party palettes, icons and fonts keep their own licences.
 
 The 1.8.1 / modern 2.4.1 correction restores subdued surfaces and stronger theme-colored selection fills. [Selected-item previews](previews/selected-items.png) show the paired native host patch: active tabs, tools and worktrees follow each theme’s accent. Those native styles and the zero-tint sidebar fix require an updated Orca host; a theme ZIP cannot install them. See [the review and exact REA capture](docs/popular-themes.md#selected-items-correction-181--241).
 

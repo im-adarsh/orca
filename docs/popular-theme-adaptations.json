@@ -12,7 +12,7 @@
       "popover": "#2E2F30",
       "mainAccent": "#3A73E1",
       "sourceAccent": "#3871E1",
-      "selection": "#304875",
+      "selection": "#30446C",
       "terminalFallbacks": []
     },
     {
@@ -22,10 +22,10 @@
       "projectRail": "#F1F1F1",
       "explorer": "#ECECEC",
       "card": "#F9F9F9",
-      "popover": "#FBFBFB",
+      "popover": "#E9E9E9",
       "mainAccent": "#3871E1",
       "sourceAccent": "#3871E1",
-      "selection": "#A4BBE8",
+      "selection": "#B4C6E9",
       "terminalFallbacks": []
     },
     {
@@ -38,7 +38,7 @@
       "popover": "#323336",
       "mainAccent": "#4B7AD3",
       "sourceAccent": "#4475D1",
-      "selection": "#3A4E73",
+      "selection": "#394969",
       "terminalFallbacks": []
     },
     {
@@ -48,10 +48,10 @@
       "projectRail": "#F1F1F1",
       "explorer": "#ECECEC",
       "card": "#F9F9F9",
-      "popover": "#FBFBFB",
+      "popover": "#E9E9E9",
       "mainAccent": "#3369D6",
       "sourceAccent": "#3369D6",
-      "selection": "#A2B8E3",
+      "selection": "#B6C6E6",
       "terminalFallbacks": []
     },
     {
@@ -64,7 +64,7 @@
       "popover": "#3E3E3E",
       "mainAccent": "#4C8DFF",
       "sourceAccent": "#4C8DFF",
-      "selection": "#425C89",
+      "selection": "#405476",
       "terminalFallbacks": []
     },
     {
@@ -74,10 +74,10 @@
       "projectRail": "#F1F1F1",
       "explorer": "#ECECEC",
       "card": "#F9F9F9",
-      "popover": "#FBFBFB",
+      "popover": "#E9E9E9",
       "mainAccent": "#2675BF",
       "sourceAccent": "#2675BF",
-      "selection": "#9DBCDA",
+      "selection": "#B1C8DF",
       "terminalFallbacks": []
     },
     {
@@ -87,10 +87,10 @@
       "projectRail": "#0E0E0E",
       "explorer": "#131313",
       "card": "#111111",
-      "popover": "#171717",
+      "popover": "#181818",
       "mainAccent": "#1AEBFF",
       "sourceAccent": "#1AEBFF",
-      "selection": "#166971",
+      "selection": "#14383B",
       "terminalFallbacks": []
     },
     {
@@ -100,10 +100,10 @@
       "projectRail": "#D7D5CE",
       "explorer": "#D3D0CA",
       "card": "#DEDBD5",
-      "popover": "#E1DED7",
+      "popover": "#D0CDC7",
       "mainAccent": "#4B5E5A",
       "sourceAccent": "#4B5E5A",
-      "selection": "#9DA29D",
+      "selection": "#AAAEA8",
       "terminalFallbacks": []
     },
     {
@@ -116,7 +116,7 @@
       "popover": "#404347",
       "mainAccent": "#D1AE74",
       "sourceAccent": "#D1AE74",
-      "selection": "#786C57",
+      "selection": "#5C574E",
       "terminalFallbacks": []
     },
     {
@@ -126,10 +126,10 @@
       "projectRail": "#ECE8E1",
       "explorer": "#E7E4DC",
       "card": "#F4F0E8",
-      "popover": "#F6F2EA",
+      "popover": "#E4E0D9",
       "mainAccent": "#85543B",
       "sourceAccent": "#85543B",
-      "selection": "#C0AA9C",
+      "selection": "#CCBCAF",
       "terminalFallbacks": []
     },
     {
@@ -142,7 +142,7 @@
       "popover": "#3D4752",
       "mainAccent": "#91B7CF",
       "sourceAccent": "#91B7CF",
-      "selection": "#5D7282",
+      "selection": "#4D5D6B",
       "terminalFallbacks": []
     },
     {
@@ -155,7 +155,7 @@
       "popover": "#2A2626",
       "mainAccent": "#E07850",
       "sourceAccent": "#E07850",
-      "selection": "#714534",
+      "selection": "#55382E",
       "terminalFallbacks": []
     },
     {
@@ -165,10 +165,10 @@
       "projectRail": "#EBEBEC",
       "explorer": "#E6E6E7",
       "card": "#F3F3F4",
-      "popover": "#F5F5F6",
+      "popover": "#E3E3E4",
       "mainAccent": "#2864C7",
       "sourceAccent": "#2864C7",
-      "selection": "#9AB2DA",
+      "selection": "#AFC0DE",
       "terminalFallbacks": []
     },
     {
@@ -181,7 +181,7 @@
       "popover": "#3B3D48",
       "mainAccent": "#BD93F9",
       "sourceAccent": "#BD93F9",
-      "selection": "#6D5E8D",
+      "selection": "#554E6D",
       "terminalFallbacks": []
     },
     {
@@ -194,7 +194,7 @@
       "popover": "#3B3F46",
       "mainAccent": "#61AFEF",
       "sourceAccent": "#61AFEF",
-      "selection": "#486A88",
+      "selection": "#41566B",
       "terminalFallbacks": []
     },
     {
@@ -204,10 +204,10 @@
       "projectRail": "#ECECEC",
       "explorer": "#E7E7E7",
       "card": "#F4F4F4",
-      "popover": "#F6F6F6",
+      "popover": "#E4E4E4",
       "mainAccent": "#4078F2",
       "sourceAccent": "#4078F2",
-      "selection": "#A4BBEB",
+      "selection": "#AEC1EB",
       "terminalFallbacks": [
         "black",
         "red",
@@ -237,7 +237,7 @@
       "popover": "#323241",
       "mainAccent": "#CBA6F7",
       "sourceAccent": "#CBA6F7",
-      "selection": "#6D5F88",
+      "selection": "#4D4661",
       "terminalFallbacks": []
     },
     {
@@ -247,10 +247,10 @@
       "projectRail": "#E2E4E8",
       "explorer": "#DDDFE3",
       "card": "#E9EBEF",
-      "popover": "#EBEDF1",
+      "popover": "#DADCE0",
       "mainAccent": "#8839EF",
       "sourceAccent": "#8839EF",
-      "selection": "#BB9DE8",
+      "selection": "#C5B1E6",
       "terminalFallbacks": []
     },
     {
@@ -263,7 +263,7 @@
       "popover": "#2F303A",
       "mainAccent": "#7AA2F7",
       "sourceAccent": "#7AA2F7",
-      "selection": "#4B5B83",
+      "selection": "#3C455F",
       "terminalFallbacks": []
     },
     {
@@ -276,7 +276,7 @@
       "popover": "#414651",
       "mainAccent": "#88C0D0",
       "sourceAccent": "#88C0D0",
-      "selection": "#5C7582",
+      "selection": "#4E5D69",
       "terminalFallbacks": []
     },
     {
@@ -289,7 +289,7 @@
       "popover": "#23262C",
       "mainAccent": "#58A6FF",
       "sourceAccent": "#58A6FF",
-      "selection": "#36577E",
+      "selection": "#2B3F55",
       "terminalFallbacks": []
     },
     {
@@ -299,10 +299,10 @@
       "projectRail": "#F1F1F1",
       "explorer": "#ECECEC",
       "card": "#F9F9F9",
-      "popover": "#FBFBFB",
+      "popover": "#E9E9E9",
       "mainAccent": "#0969DA",
       "sourceAccent": "#0969DA",
-      "selection": "#91B8E5",
+      "selection": "#ACC7E7",
       "terminalFallbacks": []
     },
     {
@@ -315,7 +315,7 @@
       "popover": "#3B3B3B",
       "mainAccent": "#FABD2F",
       "sourceAccent": "#FABD2F",
-      "selection": "#866D34",
+      "selection": "#5B5036",
       "terminalFallbacks": []
     },
     {
@@ -325,10 +325,10 @@
       "projectRail": "#EDE4BC",
       "explorer": "#E8DFB8",
       "card": "#F5EBC2",
-      "popover": "#F7EDC4",
+      "popover": "#E6DCB6",
       "mainAccent": "#AF3A03",
       "sourceAccent": "#AF3A03",
-      "selection": "#D19D70",
+      "selection": "#D9B287",
       "terminalFallbacks": []
     },
     {
@@ -341,7 +341,7 @@
       "popover": "#173E48",
       "mainAccent": "#2AA198",
       "sourceAccent": "#2AA198",
-      "selection": "#1C6466",
+      "selection": "#19565B",
       "terminalFallbacks": []
     },
     {
@@ -351,10 +351,10 @@
       "projectRail": "#EFE8D7",
       "explorer": "#EAE4D2",
       "card": "#F7F0DD",
-      "popover": "#F9F2E0",
+      "popover": "#E6E0CF",
       "mainAccent": "#2588CE",
       "sourceAccent": "#268BD2",
-      "selection": "#9BBFD0",
+      "selection": "#A3C3D1",
       "terminalFallbacks": []
     },
     {
@@ -367,7 +367,7 @@
       "popover": "#2E2C38",
       "mainAccent": "#EBBCBA",
       "sourceAccent": "#EBBCBA",
-      "selection": "#77636A",
+      "selection": "#494049",
       "terminalFallbacks": []
     },
     {
@@ -377,10 +377,10 @@
       "projectRail": "#ECE7E0",
       "explorer": "#E7E2DB",
       "card": "#F4EEE7",
-      "popover": "#F6F0E9",
+      "popover": "#E4DED8",
       "mainAccent": "#B4637A",
       "sourceAccent": "#B4637A",
-      "selection": "#D3AFB4",
+      "selection": "#D5B6B9",
       "terminalFallbacks": []
     },
     {
@@ -393,7 +393,7 @@
       "popover": "#182B3A",
       "mainAccent": "#82AAFF",
       "sourceAccent": "#82AAFF",
-      "selection": "#405B87",
+      "selection": "#2A415F",
       "terminalFallbacks": []
     },
     {
@@ -403,10 +403,10 @@
       "projectRail": "#EDEDED",
       "explorer": "#E8E8E8",
       "card": "#F5F5F5",
-      "popover": "#F7F7F7",
+      "popover": "#E5E5E5",
       "mainAccent": "#4876D6",
       "sourceAccent": "#4876D6",
-      "selection": "#A8BAE1",
+      "selection": "#B3C2E2",
       "terminalFallbacks": []
     },
     {
@@ -419,7 +419,7 @@
       "popover": "#262930",
       "mainAccent": "#E6B450",
       "sourceAccent": "#E6B450",
-      "selection": "#705F3B",
+      "selection": "#454033",
       "terminalFallbacks": []
     },
     {
@@ -429,10 +429,10 @@
       "projectRail": "#EEEEEE",
       "explorer": "#E9E9E9",
       "card": "#F6F6F6",
-      "popover": "#F8F8F8",
+      "popover": "#E6E6E6",
       "mainAccent": "#BD7613",
       "sourceAccent": "#F29718",
-      "selection": "#D7BB93",
+      "selection": "#D9BE9A",
       "terminalFallbacks": []
     },
     {
@@ -445,7 +445,7 @@
       "popover": "#3A3B36",
       "mainAccent": "#A6E22E",
       "sourceAccent": "#A6E22E",
-      "selection": "#637C31",
+      "selection": "#4A5532",
       "terminalFallbacks": []
     },
     {
@@ -458,7 +458,7 @@
       "popover": "#33333B",
       "mainAccent": "#7E9CD8",
       "sourceAccent": "#7E9CD8",
-      "selection": "#4F5B78",
+      "selection": "#42495D",
       "terminalFallbacks": []
     },
     {
@@ -468,10 +468,10 @@
       "projectRail": "#E5DFB2",
       "explorer": "#E0DAAE",
       "card": "#ECE6B7",
-      "popover": "#EEE8B9",
+      "popover": "#DDD8AC",
       "mainAccent": "#4D699B",
       "sourceAccent": "#4D699B",
-      "selection": "#A5ADA6",
+      "selection": "#B1B6A8",
       "terminalFallbacks": []
     },
     {
@@ -484,7 +484,7 @@
       "popover": "#3C404F",
       "mainAccent": "#C792EA",
       "sourceAccent": "#C792EA",
-      "selection": "#725F8B",
+      "selection": "#5A5170",
       "terminalFallbacks": []
     },
     {
@@ -497,7 +497,7 @@
       "popover": "#3A3747",
       "mainAccent": "#FF7EDB",
       "sourceAccent": "#FF7EDB",
-      "selection": "#865280",
+      "selection": "#624465",
       "terminalFallbacks": [
         "black",
         "white",
@@ -515,7 +515,7 @@
       "popover": "#323232",
       "mainAccent": "#097FCE",
       "sourceAccent": "#007ACC",
-      "selection": "#204F6F",
+      "selection": "#214C68",
       "terminalFallbacks": [
         "black",
         "red",
@@ -542,10 +542,10 @@
       "projectRail": "#F1F1F1",
       "explorer": "#ECECEC",
       "card": "#F9F9F9",
-      "popover": "#FBFBFB",
+      "popover": "#E9E9E9",
       "mainAccent": "#0066B8",
       "sourceAccent": "#0066B8",
-      "selection": "#8EB6D7",
+      "selection": "#AFC9DE",
       "terminalFallbacks": [
         "black",
         "red",

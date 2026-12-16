@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
-import {repairDiff} from './theme-color.mjs';
+import {applyStates, repairDiff} from './theme-color.mjs';
 const root=path.resolve(import.meta.dirname,'..');
 const pending=new Map();
 const read=p=>JSON.parse(pending.get(p)??fs.readFileSync(path.join(root,p),'utf8'));
@@ -104,12 +104,8 @@ for(const source of [
   color=opaque(color,editor);
   terminal[name]=['black','white','brightWhite'].includes(name)?color:readable(color,[editor],dark);
  }
- // JetBrains chrome: active tab joins the editor with an accent underline; rows, links and VCS colors follow the IDE.
  const own=source.existing?syntaxSources.jetbrains.schemes[jetbrainsScheme[source.id]??(dark?'Dark':'Light')]:null;
- Object.assign(t,{'--worktree-sidebar-active':railSelection,'--worktree-sidebar-active-border':railSelection,
-  '--tab-bar':chrome,'--tab-active':editor,'--tab-active-foreground':fg,'--tab-active-indicator':primary,
-  '--tab-inactive':chrome,'--tab-inactive-foreground':muted,'--split-divider':border,'--split-divider-hover':primary,
-  '--text-link':readable(primary,[editor],dark)});
+ t['--text-link']=readable(primary,[editor],dark);
  const editorSelection=translucent(opaque(own?.selection||raw['editor.selectionBackground']||selection,editor),editor,fg);
  if(editorSelection)t['--editor-selection']=editorSelection;
  const status=own?.fileStatus||{added:terminal.green,modified:terminal.blue,deleted:terminal.brightBlack,renamed:terminal.cyan,untracked:terminal.red,copied:terminal.green,ignored:terminal.yellow};
@@ -117,24 +113,25 @@ for(const source of [
  t['--diff-added']=opaque(own?.diff.added||terminal.green,editor);t['--diff-removed']=opaque(own?.diff.removed||terminal.red,editor);
  // Orca 1.4.312 derives the diff row and chat-diff colors from these hues and drops a hue whose
  // derived tints fail; the JetBrains row backgrounds it derives beat any we could pin.
+ applyStates(t,dark);
  repairDiff(t,dark);
  // Orca drops any code color under 3:1 on the editor, so lift those instead of losing them.
  const tokenColors=Object.entries((own||syntaxSources.popular.themes[source.id]).syntax).map(([scope,s])=>({scope,settings:{foreground:readable(opaque(s?.foreground||fg,editor),[editor],dark,3),...(s?.fontStyle?{fontStyle:s.fontStyle}:{})}}));
  const entry={id:source.id,label:source.label||source.id,path:'themes/'+source.id+'.json'};
  write(entry.path,{base:source.mode,tokens:t,tokenColors});write(entry.path.replace('.json','-terminal.json'),{schemaVersion:1,mode:source.mode,terminal});
- adaptations.push({id:source.id,editor,chrome,projectRail:rail,explorer:sidebar,card,popover,mainAccent:primary,sourceAccent:proposedAccent,selection,terminalFallbacks:fallbacks});
+ adaptations.push({id:source.id,editor,chrome,projectRail:rail,explorer:sidebar,card,popover:t["--popover"],mainAccent:primary,sourceAccent:proposedAccent,selection:t["--sidebar-accent"],terminalFallbacks:fallbacks});
  if(!source.existing)entries.push(entry);
 }
 manifest.contributes.themes=entries;
 manifest.contributes.terminalThemes=entries.map(t=>({id:t.id+'-terminal',label:t.label,path:t.path.replace('.json','-terminal.json')}));
-manifest.version='1.12.0';manifest.description=`${entries.length} layered im IDE-inspired app and terminal palettes, with clear selection accents and a portable setup guide.`;
+manifest.version='1.13.0';manifest.description=`${entries.length} layered im IDE-inspired app and terminal palettes, with clear selection accents and a portable setup guide.`;
 write('legacy-orca-plugin.json',manifest);
 const profile=read('presets/goland-style.json');profile.themePairs=entries.map(e=>({app:e.label,terminal:e.label,mode:read(e.path).base}));write('presets/goland-style.json',profile);
 const palettes=entries.map(e=>({id:e.id,name:e.label,family:input.find(s=>s.id===e.id)?.family||'Originals',...read(e.path),terminal:read(e.path.replace('.json','-terminal.json')).terminal}));
 const panelPath=path.join(root,'setup/index.html');
 let panel=fs.readFileSync(panelPath,'utf8');
 panel=panel.replace(/(<script id="palettes" type="application\/json">)[\s\S]*?(<\/script>)/,(_,a,b)=>a+JSON.stringify(palettes)+b).replace(/(<script id="preset-data" type="application\/json">)[\s\S]*?(<\/script>)/,(_,a,b)=>a+JSON.stringify(profile)+b);
-panel=panel.replace(/Marketplace · [\d.]+/,'Marketplace · 1.12.0').replace('Thirteen distinct palette pairs',entries.length+' distinct palette pairs');
+panel=panel.replace(/Marketplace · [\d.]+/,'Marketplace · 1.13.0').replace('Thirteen distinct palette pairs',entries.length+' distinct palette pairs');
 pending.set('setup/index.html',panel);
 write('docs/popular-theme-adaptations.json',{schemaVersion:1,notes:'Source editor surfaces retained; structural shades, accents and text adapted to host contrast. Missing terminal colors are explicit fallbacks. ANSI black/white preserved. Code colors: originals use pinned JetBrains editor schemes, popular themes their source tokenColors (presets/syntax-sources.json), lifted to 3:1 where needed.',themes:adaptations});
 for(const [file,contents]of pending)fs.writeFileSync(path.join(root,file),contents);

@@ -1,6 +1,6 @@
 # im Themes · Underline Dark
 
-23 app themes with matching terminal themes: every family in **im Theme Collection** and **im Herdr-style Themes**, in dark mode with the default accent underline under the active tab.
+23 app themes with matching terminal themes: every family in **im Theme Collection** and **im Herdr-style Themes**, in dark mode with a subtle active tab fill (Orca 1.4.312 ignores the legacy underline).
 
 Pick the same **…-underline-dark** name for the app theme and the terminal theme. Requires Orca 1.4.253+.
 

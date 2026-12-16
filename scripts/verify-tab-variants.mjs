@@ -22,7 +22,7 @@ const MAX_THEMES_PER_PLUGIN = 64, MAX_THEME_BYTES = 16 * 1024;
 const PLUGINS = ['plugins/goland-style', 'plugins/herdr-style', ...PLUGIN_IDS.map(id => 'plugins/' + id)];
 
 const hosted = fs.existsSync(out);
-if (!hosted) console.error('NOTE: no installed Orca at ' + app + '; limits and shape are checked, host parse and contrast rules are not.');
+if (!hosted) console.error('NOTE: no installed Orca at ' + app + '; checking states and limits without the host parser or renderer rules.');
 
 /** The contrast contract, lifted verbatim out of the installed renderer. */
 function hostContract() {
@@ -133,6 +133,88 @@ assert.equal(treeDigest(variantDirs), committed, 'Regenerating the variants chan
 
 let failures = 0, checked = 0;
 const fail = (ok, message) => { if (!ok) { console.error('FAIL ' + message); failures++; } };
+// Verify the shipped result of applyStates independently of theme-color.mjs and
+// the installed app. The renderer checks the three label pairs documented in
+// docs/rea/islands-variants.json, but has no floor for the indicator or fills.
+const families = new Set();
+const cells = new Set();
+function checkStates(id, { base, tokens }, style) {
+  const color = key => {
+    const value = probe(tokens['--' + key]);
+    assert(value?.[3] === 1, `${id}: expected opaque --${key}`);
+    return value;
+  };
+  function contrast(key, minimum, ...surfaces) {
+    for (const surface of surfaces) {
+      const actual = ratio(color(key), color(surface));
+      fail(actual >= minimum, `${id}: --${key} on --${surface} is ${actual.toFixed(4)}, expected >= ${minimum}`);
+    }
+  }
+  // Allow channel rounding while requiring fills to follow the family's accent.
+  function tint(key, surface, minimum, ceiling) {
+    contrast(key, minimum, surface);
+    const fill = color(key), from = color(surface), to = color('primary');
+    fail(ratio(fill, from) < ceiling, `${id}: --${key} too strong for ${style}`);
+    fail(fill.every((v, i) => v >= Math.min(from[i], to[i]) && v <= Math.max(from[i], to[i])),
+      `${id}: --${key} outside --${surface} to --primary range`);
+  }
+
+  const frame = 'background', editor = 'editor-surface', files = 'sidebar', rail = 'worktree-sidebar';
+  const layers = [frame, editor, 'card', 'popover'];
+  const panes = [frame, editor, files, rail];
+  fail((relative(color('foreground')) > relative(color(frame))) === (base === 'dark'), `${id}: wrong foreground polarity`);
+  contrast('popover', 1.12, frame);
+  contrast('popover-foreground', 4.5, 'popover');
+  contrast('border', 1.55, ...layers);
+  contrast('input', 1.85, ...layers);
+  contrast('floating-border', 2, ...layers);
+  contrast('menu-separator', 1.55, 'popover');
+  contrast('split-divider', 1.75, ...panes);
+  contrast('split-divider-hover', 3, ...panes);
+  contrast('split-divider-hover', 1.5, 'split-divider');
+  contrast('ring', 3, ...layers, files, rail);
+
+  for (const region of [frame, files, rail]) {
+    const prefix = region === frame ? '' : region + '-';
+    if (region === frame && base === 'dark') contrast('accent', 1.45, frame);
+    else tint(prefix + 'accent', region, 1.45, 1.65);
+    contrast(prefix + 'accent-foreground', 4.5, prefix + 'accent');
+    contrast(prefix + 'foreground', 4.5, region);
+    if (region !== frame) {
+      contrast(prefix + 'border', 1.55, region, editor, frame);
+      contrast(prefix + 'ring', 3, region, prefix + 'accent');
+    }
+  }
+  tint('worktree-sidebar-active', rail, 1.65, 2);
+  contrast('worktree-sidebar-foreground', 4.5, 'worktree-sidebar-active');
+  contrast('worktree-sidebar-active-border', 3, rail, 'worktree-sidebar-active');
+  contrast('worktree-sidebar-section-divider', 1.55, rail);
+
+  if (style === 'tinted') tint('tab-bar', frame, 1.12, 1.30);
+  else assert.deepEqual(color('tab-bar'), color(frame), `${id}: unexpected strip tint`);
+  assert.deepEqual(color('tab-inactive'), color('tab-bar'), `${id}: inactive fill must match strip`);
+  if (style === 'filled') tint('tab-active', 'tab-bar', 1.68, 2);
+  else tint('tab-active', 'tab-bar', 1.30, 1.68);
+  contrast('tab-inactive-foreground', 4.5, 'tab-inactive');
+  contrast('tab-active-foreground', 4.5, 'tab-active', 'tab-inactive');
+  contrast('tab-active-foreground', 1.25, 'tab-inactive-foreground');
+  contrast('tab-active-indicator', 3, 'tab-active', 'tab-bar');
+  // Orca 1.4.312 uses composites, including for unfocused split tabs.
+  const dark = base === 'dark', strip = color('tab-bar'), active = color('tab-active');
+  const unfocused = blend(active, strip, dark ? 30 : 35);
+  const hover = blend(color('foreground'), strip, dark ? 6 : 5);
+  const text = color('tab-active-foreground');
+  fail(ratio(text, hover) >= 4.5, id + ': hovered tab label');
+  fail(ratio(blend(text, unfocused, 82), unfocused) >= 4.5, id + ': unfocused tab label');
+  contrast('ring', 3, 'tab-active', 'tab-bar');
+  for (const hovered of [false, true]) {
+    const row = dark ? blend(color('accent'), color(files), hovered ? 80 : 70)
+      : blend(color('foreground'), color('accent'), hovered ? 10 : 8);
+    fail(ratio(color('accent-foreground'), row) >= 4.5, id + ': selected Explorer text');
+    fail(ratio(row, color(files)) >= 1.20, id + ': selected Explorer fill');
+  }
+}
+
 for (const relative of PLUGINS) {
   const dir = path.join(root, relative);
   const manifest = JSON.parse(fs.readFileSync(path.join(dir, 'orca-plugin.json'), 'utf8'));
@@ -165,6 +247,19 @@ for (const relative of PLUGINS) {
     fail(fs.statSync(file).size <= MAX_THEME_BYTES, `${entry.id}: over Orca's 16 KiB theme file limit`);
     const raw = fs.readFileSync(file, 'utf8');
     const source = JSON.parse(raw);
+    // Native underline cells live in the two original packages.
+    const variant = relative.match(/^plugins\/im-themes-(underline|filled|tinted)-(dark|light|paper)$/);
+    const style = variant?.[1] ?? 'underline', mode = variant?.[2] ?? source.base;
+    const suffix = `-${style}-${mode}`;
+    if (variant) {
+      fail(entry.id.endsWith(suffix), `${entry.id}: expected ${suffix} suffix`);
+      fail(source.base === (mode === 'dark' ? 'dark' : 'light'), `${entry.id}: wrong base for ${mode}`);
+      cells.add(entry.id);
+    } else {
+      families.add(entry.id);
+      cells.add(entry.id + suffix);
+    }
+    checkStates(entry.id, source, style);
     fail(['dark', 'light'].includes(source.base) && Array.isArray(source.tokenColors) && source.tokenColors.length > 0, `${entry.id}: theme shape`);
     const partner = terminals.find(t => t.id === entry.id + '-terminal');
     fail(!!partner, `${entry.id}: missing terminal pair`);
@@ -198,6 +293,11 @@ for (const relative of PLUGINS) {
     checked++;
   }
   console.log(`${relative}: ${themes.length} themes`);
+}
+fail(families.size === 56 && cells.size === 504 && checked === cells.size, 'Expected 56 families with nine unique states each');
+for (const family of families) for (const style of ['underline', 'filled', 'tinted']) for (const mode of ['dark', 'light', 'paper']) {
+  const cell = `${family}-${style}-${mode}`;
+  fail(cells.has(cell), `Missing ${cell}`);
 }
 if (failures) { console.error(`${failures} failures`); process.exit(1); }
 console.log(hosted

@@ -31,13 +31,13 @@
       "--tab-bar": "the whole strip; Orca derives it from --card when a theme omits it",
       "--tab-active": "the active tab fill; derived as 4% (light) / 6% (dark) --foreground into --tab-bar",
       "--tab-active-foreground": "active tab label; derived from --foreground",
-      "--tab-active-indicator": "the accent line under the active tab; no derivation and no contrast rule in 1.4.312, so Orca never drops it",
+      "--tab-active-indicator": "deprecated and ignored on 1.4.312, retained for compatibility",
       "--tab-inactive": "inactive tab fill; derived from --tab-bar",
       "--tab-inactive-foreground": "inactive tab label; derived from --muted-foreground"
     },
     "selectedRows": {
       "--accent / --accent-foreground": "generic selected row",
-      "--sidebar-accent / --sidebar-accent-foreground": "explorer selection",
+      "--sidebar-accent / --sidebar-accent-foreground": "sidebar accent (Explorer uses generic accent, see theme-states.md)",
       "--worktree-sidebar-accent, --worktree-sidebar-active, --worktree-sidebar-active-border": "project rail selection and current row"
     },
     "contrastRules": {

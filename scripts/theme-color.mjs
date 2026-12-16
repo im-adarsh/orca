@@ -47,13 +47,87 @@ export function retarget(color, anchor, keep) {
   const [r, g, b] = rgb(color), grey = (r + g + b) / 3, [ar, ag, ab] = rgb(anchor);
   return hex([ar + (r - grey) * keep, ag + (g - grey) * keep, ab + (b - grey) * keep]);
 }
-/** The strongest tint of `accent` into `base` that still keeps every text color readable on it. */
-export function tintUpTo(base, accent, texts, most, minimum = 4.6) {
-  for (let amount = most; amount >= 0.02; amount -= 0.01) {
-    const value = mix(base, accent, amount);
-    if (texts.every(text => contrast(value, text) >= minimum)) return value;
+// Keep the accent hue but control the contrast of the painted fill, not the
+// mixing percentage. A fixed alpha looks very different on Paper and Dark.
+export function applyStates(t, dark, style = 'underline') {
+  const primary = t['--primary'], fg = t['--foreground'];
+  const frame = t['--background'], rail = t['--worktree-sidebar'], files = t['--sidebar'];
+  const editor = t['--editor-surface'];
+  const ink = (color, surfaces, minimum) => readable(color, surfaces, dark, minimum);
+  function tint(base, target) {
+    for (let i = 1; i <= 100; i++) {
+      const candidate = mix(base, primary, i / 100);
+      if (contrast(candidate, base) >= target) return candidate;
+    }
+    throw Error('Insufficient accent contrast on ' + base);
   }
-  return base;
+
+  // A quiet frame, a raised popover and a stronger edge for floating UI.
+  const popover = ink(t['--popover'], [frame], 1.12);
+  t['--popover'] = popover;
+  t['--popover-foreground'] = ink(fg, [popover]);
+  const line = (base, surfaces, minimum = 1.55) => ink(mix(base, fg, 0.16), surfaces, minimum);
+  const layers = [frame, editor, t['--card'], popover];
+  t['--border'] = line(frame, layers);
+  t['--input'] = line(frame, layers, 1.85);
+  t['--floating-border'] = line(popover, layers, 2);
+  t['--menu-separator'] = line(popover, [popover]);
+  t['--split-divider'] = line(frame, [frame, editor, files, rail], 1.75);
+  t['--split-divider-hover'] = ink(primary, [frame, editor, files, rail], 3);
+
+  for (const [prefix, base] of [['--', frame], ['--sidebar-', files], ['--worktree-sidebar-', rail]]) {
+    const selected = tint(base, 1.45);
+    t[prefix + 'accent'] = selected;
+    t[prefix + 'accent-foreground'] = ink(fg, [selected]);
+    if (prefix !== '--') {
+      t[prefix + 'border'] = line(base, [base, editor, frame]);
+      t[prefix + 'ring'] = ink(primary, [base, selected], 3);
+    }
+  }
+  // Explorer uses generic accent, diluted over the sidebar in dark mode.
+  // Light mode adds foreground on top, strongest on a hovered selection.
+  const explorer = dark ? tint(files, 1.38) : t['--accent'];
+  if (dark && contrast(explorer, frame) > contrast(t['--accent'], frame)) t['--accent'] = explorer;
+  const accent = t['--accent'];
+  const selectedRow = dark ? mix(files, accent, 0.8) : mix(accent, fg, 0.10);
+  t['--accent-foreground'] = ink(fg, [accent, selectedRow], 4.56);
+  const current = tint(rail, 1.65);
+  t['--worktree-sidebar-active'] = current;
+  t['--worktree-sidebar-foreground'] = ink(fg, [rail, current]);
+  t['--worktree-sidebar-active-border'] = ink(primary, [rail, current], 3);
+  t['--worktree-sidebar-section-divider'] = t['--worktree-sidebar-border'];
+
+  const strip = style === 'tinted' ? tint(frame, 1.12) : frame;
+  const active = tint(strip, style === 'filled' ? 1.68 : 1.30);
+  t['--tab-bar'] = t['--tab-inactive'] = strip;
+  t['--tab-active'] = active;
+  t['--ring'] = ink(primary, [...layers, files, rail, active, strip], 3);
+  const unfocused = mix(strip, active, dark ? 0.30 : 0.35);
+  const hover = mix(strip, fg, dark ? 0.06 : 0.05);
+  const labelBase = ink(fg, [strip, active, hover]);
+  let activeText;
+  // Orca fades active labels in unfocused panes to 82% opacity.
+  for (let i = 0; i <= 255; i++) {
+    const label = mix(labelBase, dark ? '#FFFFFF' : '#000000', i / 255);
+    if (contrast(mix(unfocused, label, 0.82), unfocused) >= 4.60) {
+      activeText = label;
+      break;
+    }
+  }
+  // Some palettes supply a muted foreground brighter than the active label.
+  // Keep its hue while reducing emphasis, with headroom above the host floor.
+  if (!activeText) throw Error('Cannot keep unfocused tab text readable on ' + unfocused);
+  t['--tab-active-foreground'] = activeText;
+  const muted = ink(t['--muted-foreground'], [strip], 4.55);
+  for (let i = 0; i <= 255; i++) {
+    const label = mix(muted, strip, i / 255);
+    if (contrast(label, strip) < 4.5) throw Error('Cannot separate tab labels on ' + strip);
+    if (contrast(activeText, strip) >= 1.25 * contrast(label, strip)) {
+      t['--tab-inactive-foreground'] = label;
+      break;
+    }
+  }
+  t['--tab-active-indicator'] = ink(primary, [active, strip], 3);
 }
 
 // Orca derives the diff row tint from --diff-<side> at these alphas, the emphasis tint at these,

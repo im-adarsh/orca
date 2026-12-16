@@ -2,7 +2,7 @@
   "manifestVersion": 2,
   "id": "im-themes-tinted-light",
   "name": "im Themes · Tinted Light",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "execution": "data",
   "description": "56 light app and terminal themes with an accent-tinted tab strip, derived from the im Theme Collection and im Herdr-style palettes. GoLand Islands referenced.",
   "license": "MIT AND Apache-2.0",

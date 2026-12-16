@@ -1,8 +1,9 @@
+const assert=require('node:assert/strict');
 const {chromium}=require('playwright');
 const fs=require('fs'),path=require('path');
 (async()=>{
  const root=path.resolve(__dirname,'..');
- const chrome=process.env.CHROME_PATH || (process.platform==='darwin'?'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome':undefined);
+ const chrome=process.env.CHROME_PATH || (fs.existsSync('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome')?'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome':undefined);
  const browser=await chromium.launch({executablePath:chrome,headless:true});
  try{
  const page=await browser.newPage({viewport:{width:1280,height:1100},deviceScaleFactor:1});
@@ -11,24 +12,50 @@ const fs=require('fs'),path=require('path');
  await page.goto('file://'+root+'/setup/index.html');
  const ids=await page.locator('#palette option').evaluateAll(options=>options.map(o=>({id:o.value,name:o.textContent})));
  const assets=path.join(process.env.ORCA_APP_PATH || '/Applications/Orca.app','Contents/Resources/app.asar.unpacked/out/renderer/assets');
- const {hostFilterSource,hostModule}=require('./host-contract.cjs');
+ const {hostFilterSource,panelShell}=require('./host-contract.cjs');
  await page.addScriptTag({content:hostFilterSource(assets)});
  const cards=[];
+ const {themes}=require('../legacy-orca-plugin.json').contributes;
+ const palettes=await page.locator('#palettes').evaluate(el=>JSON.parse(el.textContent));
+ assert.deepEqual(ids.map(p=>p.id).sort(),themes.map(p=>p.id).sort());
+ function verifyPreview(el,{tokens,base,id}){
+  const doc=el.ownerDocument;
+  const swatch=doc.createElement('span');
+  doc.body.append(swatch);
+  function check(selector,property,key){
+   const style=getComputedStyle(doc.querySelector(selector));
+   if(!tokens[key])throw Error(id+' missing '+key);
+   swatch.style.color=tokens[key];
+   const expected=getComputedStyle(swatch).color;
+   if(style[property]!==expected)throw Error([id,selector,property,style[property],key,expected].join(' '));
+  }
+  check('.tabbar','backgroundColor','--tab-bar');
+  for(const [selector,key] of [['.tab:not(.inactive)','--tab-active'],['.tab.inactive','--tab-inactive']]){
+   check(selector,'backgroundColor',key);
+   check(selector,'color',key+'-foreground');
+  }
+  check('.worktree:not(.inactive)','backgroundColor','--worktree-sidebar-active');
+  check('.worktree:not(.inactive)','borderTopColor','--worktree-sidebar-active-border');
+  if(!parseFloat(getComputedStyle(doc.querySelector('.worktree:not(.inactive)')).borderTopWidth))throw Error(id+' missing worktree border');
+  check('.editor','backgroundColor','--editor-surface');
+  check('.terminal','backgroundColor','--editor-surface');
+  swatch.remove();
+  const surfaces=['body','.titlebar','.projects','.files','.editor','.terminal','.footer','.card'].map(selector=>getComputedStyle(doc.querySelector(selector)).backgroundColor);
+  if(new Set(surfaces).size<5 || doc.documentElement.dataset.theme!==id || getComputedStyle(doc.documentElement).colorScheme!==base || doc.documentElement.scrollWidth>innerWidth)throw Error('Preview mismatch or overflow: '+id);
+ }
  for(const {id,name} of ids){
+  const p=palettes.find(p=>p.id===id);
+  const theme=JSON.parse(fs.readFileSync(path.join(root,themes.find(t=>t.id===id).path),'utf8'));
+  assert.deepEqual(p.tokens,theme.tokens,id);
+  assert.equal(p.base,theme.base,id);
   await page.selectOption('#palette',id);
-  const result=await page.evaluate(()=>{
-   const p=JSON.parse(document.querySelector('#palettes').textContent).find(p=>p.id===document.documentElement.dataset.theme);
-   const canvas=document.createElement('canvas');canvas.width=canvas.height=1;const ctx=canvas.getContext('2d',{willReadFrequently:true});
-   function probe(value){if(!CSS.supports('color',value))return null;ctx.clearRect(0,0,1,1);ctx.fillStyle=value;ctx.fillRect(0,0,1,1);const v=Array.from(ctx.getImageData(0,0,1,1).data);v[3]/=255;return v;}
-   const filtered=window.hostFilter(p.tokens,p.tokens,probe);
-   const editor=getComputedStyle(document.querySelector('.editor')).backgroundColor;
-   const terminal=getComputedStyle(document.querySelector('.terminal')).backgroundColor;
-   const surfaces=['body','.titlebar','.projects','.files','.editor','.terminal','.footer','.card'].map(selector=>getComputedStyle(document.querySelector(selector)).backgroundColor);
-   return {tokens:Object.keys(filtered).length,editor,terminal,surfaces,theme:document.documentElement.dataset.theme,mode:getComputedStyle(document.documentElement).colorScheme};
-  });
-  if(result.tokens!==37||new Set(result.surfaces).size<5 || result.editor!==result.terminal||result.theme!==id)throw Error(name+JSON.stringify(result));
-  const png=await page.locator('.workspace').screenshot();cards.push({name,png:png.toString('base64')});
-  console.log(name+': browser retained all 37 tokens; layered surfaces; editor and terminal match');
+  const filtered=await page.evaluate(({tokens,base})=>window.hostFilter(tokens,base,{},window.hostProbe),p);
+  assert.deepEqual(filtered,theme.tokens,id+' host filter');
+  await page.locator('.workspace').evaluate(verifyPreview,p);
+  const png=await page.locator('.workspace').screenshot();
+  if(['islands-dark','islands-light'].includes(id))fs.writeFileSync(path.join(root,'artifacts',id+'.png'),png);
+  cards.push({name,png:png.toString('base64')});
+  console.log(name+': browser retained all '+Object.keys(filtered).length+' tokens; preview matched theme');
  }
  await page.selectOption('#palette','im-daylight');
  await page.locator('#palette-search').fill('catppuccin');
@@ -42,7 +69,6 @@ const fs=require('fs'),path=require('path');
  if(await page.locator('#palette').inputValue()!=='im-catppuccin-latte')throw Error('No-match search lost the current palette');
  await page.locator('#palette-search').fill('');
  if(await page.locator('#palette option').count()!==ids.length)throw Error('Clearing search must restore every theme');
- for(const width of [360,768]){await page.setViewportSize({width,height:1000});const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth);if(overflow)throw Error('Horizontal overflow at '+width);}
  await page.setViewportSize({width:1280,height:1100});
  await page.selectOption('#palette','jetbrains-dark');
  await page.evaluate(()=>document.fonts.ready);
@@ -50,39 +76,34 @@ const fs=require('fs'),path=require('path');
  await page.setViewportSize({width:1280,height:fullHeight});
  await page.screenshot({path:path.join(root,'artifacts/setup-desktop.png')});
  // Exercise the same CSP and opaque-origin frame wrapper used by installed plugins.
- const host=hostModule(path.resolve(assets,'../../shared/plugins'),'frames/plugin-panel-shell','plugin-panel-shell');
- let wrapped=host.buildPluginPanelShellHtml(fs.readFileSync(path.join(root,'setup/index.html'),'utf8'));
- wrapped=wrapped.replaceAll(host.PANEL_SHELL_COLOR_SCHEME_PLACEHOLDER,'dark').replaceAll(host.PANEL_SHELL_TOKENS_PLACEHOLDER,'');
+ const wrap=panelShell(path.resolve(assets,'../..'));
+ const setup=fs.readFileSync(path.join(root,'setup/index.html'),'utf8');
  const shell=await browser.newPage({viewport:{width:420,height:1000}});
  shell.on('pageerror',e=>errors.push(e.message));
  await shell.setContent('<iframe id="host-panel" sandbox="allow-scripts" style="width:100%;height:940px;border:0"></iframe>');
- await shell.locator('#host-panel').evaluate((el,html)=>{el.srcdoc=html},wrapped);
  const frame=shell.frameLocator('#host-panel');
- const sourcePalettes=await page.locator('#palettes').evaluate(el=>JSON.parse(el.textContent));
- for(const p of sourcePalettes){
-  const sharedTokens=Object.entries(p.tokens).filter(([k])=>host.PANEL_DESIGN_TOKEN_ALLOWLIST.includes(k));
-  const html=host.buildPluginPanelShellHtml(fs.readFileSync(path.join(root,'setup/index.html'),'utf8')).replaceAll(host.PANEL_SHELL_COLOR_SCHEME_PLACEHOLDER,p.base).replaceAll(host.PANEL_SHELL_TOKENS_PLACEHOLDER,sharedTokens.map(([k,v])=>k+':'+v).join(';'));
-  await shell.locator('#host-panel').evaluate((el,html)=>{el.srcdoc=html},html);
-  await frame.locator('#palette').waitFor();
-  const initial=await frame.locator('#palette').inputValue();
-  if(initial!==p.id)throw Error('Setup panel did not inherit host theme '+p.id);
+ for(const p of palettes){
+  const html=wrap(setup,p.base,p.tokens);
+  assert(html.includes('--orca-background:'+p.tokens['--background']));
+  await shell.locator('#host-panel').evaluate((el,html)=>new Promise(resolve=>{
+   el.onload=()=>resolve();
+   el.srcdoc=html;
+  }),html);
+  assert.equal(await frame.locator('#palette').inputValue(),p.id,'Setup panel did not inherit '+p.id);
  }
- for(const {id,name} of ids){
-  await frame.locator('#palette').selectOption(id);
-  const matched=await frame.locator('.workspace').evaluate(el=>{
-   const root=el.ownerDocument;
-   return getComputedStyle(root.querySelector('.editor')).backgroundColor===getComputedStyle(root.querySelector('.terminal')).backgroundColor && root.documentElement.scrollWidth<=innerWidth;
-  });
-  if(!matched)throw Error('Sandbox preview mismatch or overflow: '+name);
+ for(const p of palettes){
+  await frame.locator('#palette').selectOption(p.id);
+  await frame.locator('.workspace').evaluate(verifyPreview,p);
  }
  await frame.locator('#palette').selectOption('jetbrains-dark');
  await shell.screenshot({path:path.join(root,'artifacts/setup-sandbox.png')});
  console.log('Installed Orca CSP and sandbox wrapper: all theme choices work without overflow.');
-if(errors.length)throw Error(errors.join('\n'));
+ for(const width of [360,768]){await page.setViewportSize({width,height:1000});const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth);if(overflow)throw Error('Horizontal overflow at '+width);}
+ if(errors.length)throw Error(errors.join('\n'));
  const sheet=await browser.newPage({viewport:{width:1440,height:1360},deviceScaleFactor:1});
- const html='<!doctype html><html><head><meta charset="utf-8"><style>*{box-sizing:border-box}body{margin:0;padding:36px;background:#e8eaed;color:#25282f;font:15px Inter,Arial,sans-serif}h1{margin:0 0 10px;font-size:28px}p{margin:0 0 24px;color:#555c67}main{display:grid;grid-template-columns:1fr 1fr;gap:26px}h2{font-size:19px;margin:0 0 10px}img{width:100%;display:block;border-radius:7px}footer{margin-top:24px;color:#555c67;font-size:12px}</style></head><body><h1>im Theme Collection</h1><p>'+ids.length+' matched app and terminal palettes · Renderer-verified on Orca 1.4.245</p><main>'+cards.map(c=>'<article><h2>'+c.name+'</h2><img src="data:image/png;base64,'+c.png+'"></article>').join('')+'</main><footer>Rendered setup-panel previews. Orca controls the actual app layout; fonts and opacity are selected in its settings.</footer></body></html>';
+ const html='<!doctype html><html><head><meta charset="utf-8"><style>*{box-sizing:border-box}body{margin:0;padding:36px;background:#e8eaed;color:#25282f;font:15px Inter,Arial,sans-serif}h1{margin:0 0 10px;font-size:28px}p{margin:0 0 24px;color:#555c67}main{display:grid;grid-template-columns:1fr 1fr;gap:26px}h2{font-size:19px;margin:0 0 10px}img{width:100%;display:block;border-radius:7px}footer{margin-top:24px;color:#555c67;font-size:12px}</style></head><body><h1>im Theme Collection</h1><p>'+ids.length+' matched app and terminal palettes · Verified with installed Orca theme filter</p><main>'+cards.map(c=>'<article><h2>'+c.name+'</h2><img src="data:image/png;base64,'+c.png+'"></article>').join('')+'</main><footer>Rendered setup-panel previews. Orca controls the actual app layout; fonts and opacity are selected in its settings.</footer></body></html>';
  await sheet.setContent(html);await sheet.locator('img').evaluateAll(imgs=>Promise.all(imgs.map(i=>i.decode())));
- await sheet.locator('body').screenshot({path:path.join(root,'previews/themes.png')});
+ await sheet.locator('body').screenshot({path:path.join(root,'artifacts/themes.png')});
  console.log('Setup panel verified at desktop, tablet, and narrow widths; no browser script errors.');
  } finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1});

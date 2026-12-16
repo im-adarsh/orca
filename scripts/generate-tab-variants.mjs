@@ -15,7 +15,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
-import { mix, contrast, readable, foreground, surface, selected, translucent, retarget, tintUpTo, repairDiff } from './theme-color.mjs';
+import { mix, contrast, readable, foreground, surface, selected, translucent, retarget, applyStates, repairDiff } from './theme-color.mjs';
 import { STYLES, MODES, NOTICES, LICENSE } from './variant-packages.mjs';
 
 const root = path.resolve(import.meta.dirname, '..');
@@ -25,10 +25,6 @@ const ANSI = ['black', 'red', 'green', 'yellow', 'blue', 'magenta', 'cyan', 'whi
 const GIT = ['added', 'modified', 'deleted', 'renamed', 'untracked', 'copied', 'ignored'];
 // Paper is a light mode: a warm, low-glare reading surface taken from the shipped im-paper theme.
 const ANCHOR = { dark: { editor: '#1A1B1D', dark: true, keep: 1.4 }, light: { editor: '#FAFAFA', dark: false, keep: 1.4 }, paper: { editor: '#FAF6EE', dark: false, keep: 0.7 } };
-// Islands' selected-tab fill and underline strength, by mode.
-const FILL = { dark: 0.31, light: 0.14, paper: 0.14 };
-const UNDERLINE_TINT = { dark: 0.6, light: 0.42, paper: 0.42 };
-const STRIP_TINT = { dark: 0.12, light: 0.08, paper: 0.08 };
 const SOURCES = [
   { plugin: 'plugins/goland-style', family: 'im Theme Collection' },
   { plugin: 'plugins/herdr-style', family: 'im Herdr-style Themes' }
@@ -49,23 +45,7 @@ function familiesFrom({ plugin }) {
 /** The same palette the family already ships, with only the tab strip restyled. */
 function restyle(tokens, style, dark) {
   const t = { ...tokens };
-  const editor = t['--editor-surface'], chrome = t['--background'], accent = t['--primary'], fg = t['--foreground'], muted = t['--muted-foreground'];
-  const flat = chrome === editor;
-  if (style === 'underline') {
-    Object.assign(t, { '--tab-bar': chrome, '--tab-active': editor, '--tab-inactive': chrome, '--tab-active-indicator': accent });
-  } else if (style === 'filled') {
-    const fill = tintUpTo(editor, accent, [fg], FILL[dark ? 'dark' : 'light']);
-    Object.assign(t, {
-      '--tab-bar': chrome, '--tab-active': fill, '--tab-inactive': chrome,
-      '--tab-active-indicator': readable(mix(editor, accent, UNDERLINE_TINT[dark ? 'dark' : 'light']), [fill], dark, 2)
-    });
-  } else {
-    // Inactive tabs sit on the strip itself, so it must keep both tab label colors readable.
-    const strip = tintUpTo(flat ? editor : chrome, accent, [fg, muted], STRIP_TINT[dark ? 'dark' : 'light']);
-    Object.assign(t, { '--tab-bar': strip, '--tab-active': editor, '--tab-inactive': strip, '--tab-active-indicator': readable(accent, [editor], dark, 2) });
-  }
-  t['--tab-active-foreground'] = fg;
-  t['--tab-inactive-foreground'] = muted;
+  applyStates(t, dark, style);
   repairDiff(t, dark);
   return t;
 }
@@ -106,8 +86,6 @@ function remode(source, mode) {
   t['--sidebar-primary'] = primary; t['--sidebar-primary-foreground'] = foreground(primary);
   t['--worktree-sidebar'] = rail; t['--worktree-sidebar-foreground'] = fg; t['--worktree-sidebar-accent'] = railSelection;
   t['--worktree-sidebar-accent-foreground'] = fg; t['--worktree-sidebar-border'] = railLine; t['--worktree-sidebar-ring'] = primary;
-  t['--worktree-sidebar-active'] = railSelection; t['--worktree-sidebar-active-border'] = railSelection;
-  t['--split-divider'] = line; t['--split-divider-hover'] = primary;
   t['--text-link'] = readable(srcTokens['--text-link'], [editor], dark);
   for (const key of ['--floating-border', '--menu-separator']) if (key in srcTokens) t[key] = line;
   if ('--worktree-sidebar-section-divider' in srcTokens) t['--worktree-sidebar-section-divider'] = railLine;
@@ -119,8 +97,6 @@ function remode(source, mode) {
     const hue = srcTokens['--diff-' + side];
     if (hue) t['--diff-' + side] = readable(hue, [editor], dark, 3);
   }
-  // Placeholder tabs; restyle() replaces them.
-  Object.assign(t, { '--tab-bar': chrome, '--tab-active': editor, '--tab-active-foreground': fg, '--tab-active-indicator': primary, '--tab-inactive': chrome, '--tab-inactive-foreground': muted });
   const tokenColors = source.tokenColors.map(rule => ({
     scope: rule.scope,
     settings: { foreground: readable(rule.settings.foreground, [editor], dark, 3), ...(rule.settings.fontStyle ? { fontStyle: rule.settings.fontStyle } : {}) }
@@ -201,7 +177,7 @@ JetBrains Mono and Inter faces and their SIL Open Font License notices.
 
 const families = SOURCES.flatMap(familiesFrom);
 assert.equal(families.length, 56, 'Expected 39 collection themes plus 17 herdr themes');
-const version = '1.0.0';
+const version = '1.1.0';
 const packages = [];
 for (const style of STYLES) for (const mode of MODES) {
   const themes = cell(families, style, mode);
@@ -212,7 +188,7 @@ for (const style of STYLES) for (const mode of MODES) {
   const derivedCount = themes.filter(t => t.derived).length;
   const manifest = {
     manifestVersion: 2, id, name, version, execution: 'data',
-    description: `${themes.length} ${mode} app and terminal themes with ${style === 'underline' ? 'an accent underline under the active tab' : style === 'filled' ? 'an accent-filled active tab' : 'an accent-tinted tab strip'}, derived from the im Theme Collection and im Herdr-style palettes. GoLand Islands referenced.`,
+    description: `${themes.length} ${mode} app and terminal themes with ${style === 'underline' ? 'a subtle active tab fill' : style === 'filled' ? 'an accent-filled active tab' : 'an accent-tinted tab strip'}, derived from the im Theme Collection and im Herdr-style palettes. GoLand Islands referenced.`,
     license: LICENSE, repository: 'https://github.com/im-adarsh/orca', engines: { orca: '>=1.4.253' },
     contributes: {
       themes: themes.map(t => ({ id: t.id, path: `themes/${t.id}.json`, title: t.title })),
@@ -236,7 +212,7 @@ for (const style of STYLES) for (const mode of MODES) {
   fs.writeFileSync(path.join(out, 'THIRD_PARTY_THEMES.md'), THIRD_PARTY(name, themes.length));
   fs.writeFileSync(path.join(out, 'README.md'), `# ${name}
 
-${themes.length} app themes with matching terminal themes: every family in **im Theme Collection** and **im Herdr-style Themes**, in ${mode} mode with ${style === 'underline' ? 'the default accent underline under the active tab' : style === 'filled' ? 'an accent-tinted fill on the active tab' : 'the tab strip tinted toward the theme accent'}.
+${themes.length} app themes with matching terminal themes: every family in **im Theme Collection** and **im Herdr-style Themes**, in ${mode} mode with ${style === 'underline' ? 'a subtle active tab fill (Orca 1.4.312 ignores the legacy underline)' : style === 'filled' ? 'an accent-tinted fill on the active tab' : 'the tab strip tinted toward the theme accent'}.
 
 Pick the same **…-${style}-${mode}** name for the app theme and the terminal theme. Requires Orca 1.4.253+.
 
@@ -253,11 +229,11 @@ fs.writeFileSync(path.join(root, 'docs/tab-variant-adaptations.json'), JSON.stri
   notes: 'Tab styles and modes derived from the shipped im palettes. Underline + the family\'s native mode is what plugins/goland-style and plugins/herdr-style already ship, so those cells are absent here and no shipped id changed. Derived modes rebuild surfaces from the family accent and its surface tint; hues, code colors and ANSI colors are re-lifted to Orca\'s floors for the new editor surface.',
   islands: {
     reference: 'docs/palette-sources.json islands/ManyIslandsDark.theme.json, islands/ManyIslandsLight.theme.json',
-    activeTabFill: FILL, activeTabUnderline: UNDERLINE_TINT, tabStripTint: STRIP_TINT,
+    minimumContrast: { activeTab: 1.3, filledTab: 1.68, indicator: 3, tintedStrip: 1.12 },
     mapping: {
       'EditorTabs.background': '--tab-bar',
-      'EditorTabs.underlinedTabBackground': '--tab-active (filled style)',
-      'EditorTabs.underlinedBorderColor': '--tab-active-indicator (filled style)',
+      'EditorTabs.underlinedTabBackground': '--tab-active (all styles)',
+      'EditorTabs.underlinedBorderColor': '--tab-active-indicator (legacy only, ignored on 1.4.312)',
       'EditorTabs.inactiveUnderlinedTabBackground': 'not themeable in Orca; inactive tabs follow --tab-inactive',
       'MainToolbar.background / ToolWindow.Stripe.background': '--tab-bar (tinted style) and --worktree-sidebar',
       '*.selectionBackground': '--accent, --sidebar-accent, --worktree-sidebar-accent',

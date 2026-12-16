@@ -2,9 +2,9 @@
   "manifestVersion": 2,
   "id": "herdr-style",
   "name": "im Herdr-style Themes",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "execution": "data",
-  "description": "17 flat, single-surface app and terminal themes from herdr's built-in palettes, with an accent tab underline and bundled JetBrains Mono. Not affiliated with herdr.",
+  "description": "17 flat, single-surface app and terminal themes from herdr's built-in palettes, with accent-filled active tabs and bundled JetBrains Mono. Not affiliated with herdr.",
   "license": "MIT AND Apache-2.0",
   "repository": "https://github.com/im-adarsh/orca",
   "engines": {
