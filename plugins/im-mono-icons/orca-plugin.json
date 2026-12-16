@@ -1,0 +1,29 @@
+{
+  "manifestVersion": 2,
+  "id": "im-mono-icons",
+  "publisher": "im-adarsh",
+  "name": "im Mono File Icons",
+  "version": "1.0.0",
+  "execution": "data",
+  "description": "Single-colour terminal-style file icons that take the file tree's own text colour.",
+  "license": "MIT",
+  "repository": "https://github.com/im-adarsh/orca",
+  "engines": {
+    "orca": ">=1.4.245"
+  },
+  "contributes": {
+    "iconThemes": [
+      {
+        "id": "im-mono-dark",
+        "title": "im-mono-dark",
+        "path": "themes/dark.json"
+      },
+      {
+        "id": "im-mono-light",
+        "title": "im-mono-light",
+        "path": "themes/light.json"
+      }
+    ]
+  },
+  "capabilities": []
+}

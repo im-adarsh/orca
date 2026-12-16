@@ -98,7 +98,9 @@ All current app, terminal and file-icon choices use `im-` names. The [duplicate 
 
 [im Material File Icons](plugins/im-material-icons/README.md) supplies shared, pinned MIT artwork with distinct dark/light mappings. It requires Orca 1.4.245+. The installed 1.4.245 host supports file-icon contributions. Global toolbar icons are outside that API. These packages are published in release `v1.8.1`.
 
-For local installation, choose **Settings → Plugins → Install plugin → Local folder**, then supply the absolute path to `plugins/goland-style`, `plugins/im-material-icons`, or `plugins/jetbrains-icons`. Install each desired package once. Review and enable it in Orca, then select matching app/terminal names and the appropriate file-icon variant. If an old saved selection was Islands Darcula, select `im-classic-dark`. The current local theme identity matches the existing collection, so it updates that package. Do not install both the root legacy collection and its generated modern bundle as separate collections.
+[im Mono File Icons](plugins/im-mono-icons/README.md) is an original single-colour, terminal-style set: every glyph is stroked with `currentColor` alone, so Orca masks it with the file tree's own text colour instead of pasting a fixed-colour image. It ships `im-mono-dark` and `im-mono-light`, which differ only in stroke weight.
+
+For local installation, choose **Settings → Plugins → Install plugin → Local folder**, then supply the absolute path to `plugins/goland-style`, `plugins/im-material-icons`, `plugins/im-mono-icons`, or `plugins/jetbrains-icons`. Install each desired package once. Review and enable it in Orca, then select matching app/terminal names and the appropriate file-icon variant. If an old saved selection was Islands Darcula, select `im-classic-dark`. The current local theme identity matches the existing collection, so it updates that package. Do not install both the root legacy collection and its generated modern bundle as separate collections.
 
 ## Global IDE palettes (1.7.0)
 
