@@ -12,7 +12,8 @@ const packages = [
   ['plugins/goland-style', ['themes', 'appearance']],
   ['plugins/jetbrains-icons', ['icons', 'appearance']],
   ['plugins/im-material-icons', ['icons', 'appearance']],
-  ['plugins/herdr-style', ['themes', 'appearance']]
+  ['plugins/herdr-style', ['themes', 'appearance']],
+  ['plugins/im-mono-icons', ['icons', 'appearance']]
 ];
 const entries = packages.map(([relative, categories]) => {
   if (execFileSync('git', ['status', '--porcelain', '--', relative], {cwd: root, encoding: 'utf8'}).trim() ||

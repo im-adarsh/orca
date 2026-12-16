@@ -1,0 +1,617 @@
+{
+  "schemaVersion": 1,
+  "package": "im-mono-icons",
+  "version": "1.0.0",
+  "origin": "original artwork drawn by scripts/generate-mono-icons.mjs; no upstream icon set, brand logo or app icon is included",
+  "license": "MIT",
+  "assets": [
+    {
+      "localPath": "assets/dark/file.svg",
+      "glyph": "file",
+      "variant": "im-mono-dark",
+      "sha256": "e7ad496e1d37e9db5b02fa1a3e4924b14b8766c179a7f10167d047a6fb2a47f6",
+      "bytes": 298,
+      "modified": false
+    },
+    {
+      "localPath": "assets/dark/folder.svg",
+      "glyph": "folder",
+      "variant": "im-mono-dark",
+      "sha256": "f7db6ce10227fa12a782cdef0eb4b0ad6464e24f6e41d7d6e7a0e3bbeb9bf910",
+      "bytes": 305,
+      "modified": false
+    },
+    {
+      "localPath": "assets/dark/folder-open.svg",
+      "glyph": "folder-open",
+      "variant": "im-mono-dark",
+      "sha256": "7601c674b2e5a35f827bd5f5dbc3f261f1d5d8c1a887638ec01d54e7be51ecb3",
+      "bytes": 387,
+      "modified": false
+    },
+    {
+      "localPath": "assets/dark/code.svg",
+      "glyph": "code",
+      "variant": "im-mono-dark",
+      "sha256": "40f33ae0cbb867b59ec8539767892752300126c85047c72513114ba40c057244",
+      "bytes": 260,
+      "modified": false
+    },
+    {
+      "localPath": "assets/dark/braces.svg",
+      "glyph": "braces",
+      "variant": "im-mono-dark",
+      "sha256": "c2f9884a944f82310c670f694432d50f563beaf60d309588e593879cb511d119",
+      "bytes": 406,
+      "modified": false
+    },
+    {
+      "localPath": "assets/dark/brackets.svg",
+      "glyph": "brackets",
+      "variant": "im-mono-dark",
+      "sha256": "4d7629d68b96e00c8c2a8328728df24ff184bb395ac93cf88e9adb6ada7f881b",
+      "bytes": 233,
+      "modified": false
+    },
+    {
+      "localPath": "assets/dark/markup.svg",
+      "glyph": "markup",
+      "variant": "im-mono-dark",
+      "sha256": "253968004c501f0d81e8869c46d8d1099248a66cea2b00e26be6db12fba9e918",
+      "bytes": 239,
+      "modified": false
+    },
+    {
+      "localPath": "assets/dark/terminal.svg",
+      "glyph": "terminal",
+      "variant": "im-mono-dark",
+      "sha256": "c2826cddfd4076aad63ea23c74f1622c9f4115241378c5f4584b00d36102b817",
+      "bytes": 228,
+      "modified": false
+    },
+    {
+      "localPath": "assets/dark/brush.svg",
+      "glyph": "brush",
+      "variant": "im-mono-dark",
+      "sha256": "b7d9fc71277746aaef62682743e571a2974bf517c716bd657e328a69d45cde25",
+      "bytes": 239,
+      "modified": false
+    },
+    {
+      "localPath": "assets/dark/sliders.svg",
+      "glyph": "sliders",
+      "variant": "im-mono-dark",
+      "sha256": "85816169ad3bd1e02fc5e5948a62d4032e864dd1d7862a806f959b8c6589030d",
+      "bytes": 267,
+      "modified": false
+    },
+    {
+      "localPath": "assets/dark/list.svg",
+      "glyph": "list",
+      "variant": "im-mono-dark",
+      "sha256": "2a04488ac8eda208dd085f361192226498f5603835534486a3908a6f6c3ea393",
+      "bytes": 297,
+      "modified": false
+    },
+    {
+      "localPath": "assets/dark/text.svg",
+      "glyph": "text",
+      "variant": "im-mono-dark",
+      "sha256": "cc07549b60b9c0f29af80b67ae0b4f84256b5f44c04500214612e7ce1ec0e012",
+      "bytes": 252,
+      "modified": false
+    },
+    {
+      "localPath": "assets/dark/archive.svg",
+      "glyph": "archive",
+      "variant": "im-mono-dark",
+      "sha256": "237346f223af15120bef87f548128d45babeee4b47b66df43c010c1d5595b2d8",
+      "bytes": 302,
+      "modified": false
+    },
+    {
+      "localPath": "assets/dark/image.svg",
+      "glyph": "image",
+      "variant": "im-mono-dark",
+      "sha256": "ba3ceba9382ecb1b0768af09874c8a28b53c680a220b84ccbdf9e3de58ef3e1c",
+      "bytes": 359,
+      "modified": false
+    },
+    {
+      "localPath": "assets/dark/video.svg",
+      "glyph": "video",
+      "variant": "im-mono-dark",
+      "sha256": "b89202c2f966fbcbb721d1417d49de0038e8c2bbbc989acc720314fc29cb89ec",
+      "bytes": 310,
+      "modified": false
+    },
+    {
+      "localPath": "assets/dark/audio.svg",
+      "glyph": "audio",
+      "variant": "im-mono-dark",
+      "sha256": "fa820fa3bda9a6a5c4bfdb82113c265304aa5ea0035710226558a759a4bbeeb7",
+      "bytes": 252,
+      "modified": false
+    },
+    {
+      "localPath": "assets/dark/binary.svg",
+      "glyph": "binary",
+      "variant": "im-mono-dark",
+      "sha256": "3e22597499f6e5ea69f3328a2e77fa29339607d19bef2743d2d74963af5590dc",
+      "bytes": 325,
+      "modified": false
+    },
+    {
+      "localPath": "assets/dark/data.svg",
+      "glyph": "data",
+      "variant": "im-mono-dark",
+      "sha256": "b157d56690f8c53f03ad1605c492778c46d84bccaead203c1238195ab33beabc",
+      "bytes": 361,
+      "modified": false
+    },
+    {
+      "localPath": "assets/dark/table.svg",
+      "glyph": "table",
+      "variant": "im-mono-dark",
+      "sha256": "10e9c3c072af48bb11f11b63c2d3156eaa35044e945212449a80235bcf02f2e9",
+      "bytes": 273,
+      "modified": false
+    },
+    {
+      "localPath": "assets/dark/chart.svg",
+      "glyph": "chart",
+      "variant": "im-mono-dark",
+      "sha256": "cad4d0ca3f0689e98b07965896b8dbb65104522c6534a34317dc82e68cf7e179",
+      "bytes": 266,
+      "modified": false
+    },
+    {
+      "localPath": "assets/dark/font.svg",
+      "glyph": "font",
+      "variant": "im-mono-dark",
+      "sha256": "6f89d890bbaf8674bc20ae3ae228d6eb33229368e26a1731724b0b8372920739",
+      "bytes": 227,
+      "modified": false
+    },
+    {
+      "localPath": "assets/dark/diff.svg",
+      "glyph": "diff",
+      "variant": "im-mono-dark",
+      "sha256": "993197c41fb147be8711e7746820e32d21f5d1940f5136844ff438bfb75313e6",
+      "bytes": 238,
+      "modified": false
+    },
+    {
+      "localPath": "assets/dark/link.svg",
+      "glyph": "link",
+      "variant": "im-mono-dark",
+      "sha256": "af59a2e0f78e2b3a8183f479c9af8ce809f88f646b9d9fc6e224874055b7f146",
+      "bytes": 309,
+      "modified": false
+    },
+    {
+      "localPath": "assets/dark/lock.svg",
+      "glyph": "lock",
+      "variant": "im-mono-dark",
+      "sha256": "268209f5400a09669a21673787fa748b72009f4ccd11e6e74a297d98a29dd762",
+      "bytes": 246,
+      "modified": false
+    },
+    {
+      "localPath": "assets/dark/key.svg",
+      "glyph": "key",
+      "variant": "im-mono-dark",
+      "sha256": "58b7205c33fe6e5c37aa736d47fa8ff26255c52338bd118da6b022bece1f33b5",
+      "bytes": 257,
+      "modified": false
+    },
+    {
+      "localPath": "assets/dark/shield.svg",
+      "glyph": "shield",
+      "variant": "im-mono-dark",
+      "sha256": "5ad9da72d15ac72a8093238711a803c2a023026d6474ed3ac87296c045a7ce68",
+      "bytes": 240,
+      "modified": false
+    },
+    {
+      "localPath": "assets/dark/gear.svg",
+      "glyph": "gear",
+      "variant": "im-mono-dark",
+      "sha256": "61387692fb57b0f0ac1e07cbe2055590bc4fc90c4a5e2fe7d63783f929ee251d",
+      "bytes": 424,
+      "modified": false
+    },
+    {
+      "localPath": "assets/dark/package.svg",
+      "glyph": "package",
+      "variant": "im-mono-dark",
+      "sha256": "3e976461e9c15ca1bfbde4d665cfef5cfca21b35337a3e07f784087b9926a3e4",
+      "bytes": 262,
+      "modified": false
+    },
+    {
+      "localPath": "assets/dark/branch.svg",
+      "glyph": "branch",
+      "variant": "im-mono-dark",
+      "sha256": "bae5e3a1d8f38b726ba8331d019c77f69119dd1cd54afd95cb55b15d704a3ac5",
+      "bytes": 423,
+      "modified": false
+    },
+    {
+      "localPath": "assets/dark/container.svg",
+      "glyph": "container",
+      "variant": "im-mono-dark",
+      "sha256": "7fcf80e8fb575f46e725189d28b874ae2508472d020bcd68662694757e5b525d",
+      "bytes": 310,
+      "modified": false
+    },
+    {
+      "localPath": "assets/dark/wrench.svg",
+      "glyph": "wrench",
+      "variant": "im-mono-dark",
+      "sha256": "29353c94d52f4f58c4b8108688c1fdafca4299c28f53253bf7b26e3be2b45b07",
+      "bytes": 271,
+      "modified": false
+    },
+    {
+      "localPath": "assets/dark/bolt.svg",
+      "glyph": "bolt",
+      "variant": "im-mono-dark",
+      "sha256": "70ff549cf19f2a6508c3f548d354861cc5c1b256db5bb3174772b445dc21c62f",
+      "bytes": 218,
+      "modified": false
+    },
+    {
+      "localPath": "assets/dark/book.svg",
+      "glyph": "book",
+      "variant": "im-mono-dark",
+      "sha256": "88a8209e0ed997a9bc009ae92bbd41eead02f6ef57f894aa9cc67e3a7890d6be",
+      "bytes": 314,
+      "modified": false
+    },
+    {
+      "localPath": "assets/dark/globe.svg",
+      "glyph": "globe",
+      "variant": "im-mono-dark",
+      "sha256": "855cb4bc206c32d0552c67b1f504378774c34bd86e2280e7444959c2240620ef",
+      "bytes": 324,
+      "modified": false
+    },
+    {
+      "localPath": "assets/dark/sparkle.svg",
+      "glyph": "sparkle",
+      "variant": "im-mono-dark",
+      "sha256": "dbce9947a6cf34e3ba10a76e87938506754345b1db3fc32d2df76f6626df4db5",
+      "bytes": 385,
+      "modified": false
+    },
+    {
+      "localPath": "assets/dark/disc.svg",
+      "glyph": "disc",
+      "variant": "im-mono-dark",
+      "sha256": "0c64a19cf53a6b0e351bd5830d01c691b11e42d4485cd2357f91fa6ec71464f7",
+      "bytes": 272,
+      "modified": false
+    },
+    {
+      "localPath": "assets/dark/cloud.svg",
+      "glyph": "cloud",
+      "variant": "im-mono-dark",
+      "sha256": "330921c5e44c6fc4ac3869617bd5aec97b6724b90b67cd43fe3036c820aa1658",
+      "bytes": 255,
+      "modified": false
+    },
+    {
+      "localPath": "assets/dark/pen.svg",
+      "glyph": "pen",
+      "variant": "im-mono-dark",
+      "sha256": "1e9f7585859c2fc052d82588043af9bb4fbfc522fd0be75a5b656c1be0461d1a",
+      "bytes": 245,
+      "modified": false
+    },
+    {
+      "localPath": "assets/light/file.svg",
+      "glyph": "file",
+      "variant": "im-mono-light",
+      "sha256": "187a0ff7dd24b38aa32df377df820470d7a4cbb8adae82360ebbdcfee7a17dec",
+      "bytes": 299,
+      "modified": false
+    },
+    {
+      "localPath": "assets/light/folder.svg",
+      "glyph": "folder",
+      "variant": "im-mono-light",
+      "sha256": "1feaafd335a9a0539a8ba6bd34b5891b12e84d44703c7f0ec017e05cd02b02e8",
+      "bytes": 306,
+      "modified": false
+    },
+    {
+      "localPath": "assets/light/folder-open.svg",
+      "glyph": "folder-open",
+      "variant": "im-mono-light",
+      "sha256": "90b5c8695d5f7a4a6fcf2082175cd17357905062951956478bd03f8794dfd1cb",
+      "bytes": 388,
+      "modified": false
+    },
+    {
+      "localPath": "assets/light/code.svg",
+      "glyph": "code",
+      "variant": "im-mono-light",
+      "sha256": "0dfae3055d9621584c8863b8204611b1c5b25d3c11667242a4ff8b82ef36f6f7",
+      "bytes": 261,
+      "modified": false
+    },
+    {
+      "localPath": "assets/light/braces.svg",
+      "glyph": "braces",
+      "variant": "im-mono-light",
+      "sha256": "9b2538d5b9e0e57ea68d210c32385e2951f7af3f304ab611b57d40d1d0000e14",
+      "bytes": 407,
+      "modified": false
+    },
+    {
+      "localPath": "assets/light/brackets.svg",
+      "glyph": "brackets",
+      "variant": "im-mono-light",
+      "sha256": "1f43ed92227b44cc20e66551ed7f591c5f1348780c68a341f66d05b1032bb934",
+      "bytes": 234,
+      "modified": false
+    },
+    {
+      "localPath": "assets/light/markup.svg",
+      "glyph": "markup",
+      "variant": "im-mono-light",
+      "sha256": "a364bf1b6cb55a2c361a64cf421a4e4572f1dba653a0e66d17a6c53ca6efcced",
+      "bytes": 240,
+      "modified": false
+    },
+    {
+      "localPath": "assets/light/terminal.svg",
+      "glyph": "terminal",
+      "variant": "im-mono-light",
+      "sha256": "6d28b7cdfc31b9c7a6a97dcd755de9baffcf90a97542e2562ff3a839d0f43343",
+      "bytes": 229,
+      "modified": false
+    },
+    {
+      "localPath": "assets/light/brush.svg",
+      "glyph": "brush",
+      "variant": "im-mono-light",
+      "sha256": "0564ab7282b6562f82cbd131624909ad19b89ab6362889785e6ea2d3fc6febeb",
+      "bytes": 240,
+      "modified": false
+    },
+    {
+      "localPath": "assets/light/sliders.svg",
+      "glyph": "sliders",
+      "variant": "im-mono-light",
+      "sha256": "8e99bb782f4dee0d0c69e6af0ec782fa6f09015a9a0fedb47270cf1b2ca2257c",
+      "bytes": 268,
+      "modified": false
+    },
+    {
+      "localPath": "assets/light/list.svg",
+      "glyph": "list",
+      "variant": "im-mono-light",
+      "sha256": "4c7aaffe3280805203bb61a1a89758a75c365361879483140e3c7a09ea8416a2",
+      "bytes": 298,
+      "modified": false
+    },
+    {
+      "localPath": "assets/light/text.svg",
+      "glyph": "text",
+      "variant": "im-mono-light",
+      "sha256": "3000298e9f1c7f2ed5495b8d6738a90b5e7915ef1342169c62ed01af9f1a0cae",
+      "bytes": 253,
+      "modified": false
+    },
+    {
+      "localPath": "assets/light/archive.svg",
+      "glyph": "archive",
+      "variant": "im-mono-light",
+      "sha256": "b5e5b5c311830fe6bfb45396c677801e5f95874254f0a03d6cec437154ff6665",
+      "bytes": 303,
+      "modified": false
+    },
+    {
+      "localPath": "assets/light/image.svg",
+      "glyph": "image",
+      "variant": "im-mono-light",
+      "sha256": "5157aa0a230a4140df1197c25a767efee49677962fe13b8c33e2897934c7c0c4",
+      "bytes": 360,
+      "modified": false
+    },
+    {
+      "localPath": "assets/light/video.svg",
+      "glyph": "video",
+      "variant": "im-mono-light",
+      "sha256": "18f5853b50190a56779ae60d32fa357d31472e9cce26ac94223ba1ffa9e08e06",
+      "bytes": 311,
+      "modified": false
+    },
+    {
+      "localPath": "assets/light/audio.svg",
+      "glyph": "audio",
+      "variant": "im-mono-light",
+      "sha256": "f122e0ee6bd5b416cf0d28fda1cb35a1132d242d2a9a90d8fc4cece37153f802",
+      "bytes": 253,
+      "modified": false
+    },
+    {
+      "localPath": "assets/light/binary.svg",
+      "glyph": "binary",
+      "variant": "im-mono-light",
+      "sha256": "956f3afb99a76f31417ae3f04a26cc0407d339231d054b4d03bb3c34713ed729",
+      "bytes": 326,
+      "modified": false
+    },
+    {
+      "localPath": "assets/light/data.svg",
+      "glyph": "data",
+      "variant": "im-mono-light",
+      "sha256": "796f546d6bd375b1db4e2474fbe8d2d627fb6fdc5cb0540842e41a82d7329d27",
+      "bytes": 362,
+      "modified": false
+    },
+    {
+      "localPath": "assets/light/table.svg",
+      "glyph": "table",
+      "variant": "im-mono-light",
+      "sha256": "ba4c22d78ed8e753e0804aff85d6ace4a58c65fd043548cc41cf5921b6d3ac35",
+      "bytes": 274,
+      "modified": false
+    },
+    {
+      "localPath": "assets/light/chart.svg",
+      "glyph": "chart",
+      "variant": "im-mono-light",
+      "sha256": "2fdf31a80bb8e973ea0a70507b8924146fca3f70c11764262e8e50126ee6924f",
+      "bytes": 267,
+      "modified": false
+    },
+    {
+      "localPath": "assets/light/font.svg",
+      "glyph": "font",
+      "variant": "im-mono-light",
+      "sha256": "792e4b1091af8723837ee0898b93adb961a28ed5a21bde548969fcae1170cec1",
+      "bytes": 228,
+      "modified": false
+    },
+    {
+      "localPath": "assets/light/diff.svg",
+      "glyph": "diff",
+      "variant": "im-mono-light",
+      "sha256": "c4ba8f2c2cd2949fde462fcea05c144b5875f33feddfaecdd4b7f6839e4c4f81",
+      "bytes": 239,
+      "modified": false
+    },
+    {
+      "localPath": "assets/light/link.svg",
+      "glyph": "link",
+      "variant": "im-mono-light",
+      "sha256": "686a5ef0c13a5e30b05c87b0f287139832872ffbdec2e98c7872c1391b10babd",
+      "bytes": 310,
+      "modified": false
+    },
+    {
+      "localPath": "assets/light/lock.svg",
+      "glyph": "lock",
+      "variant": "im-mono-light",
+      "sha256": "0f55c0b616fbaeddf7473358bbc0f4802387c2fc6d010002bff5335ebbfab352",
+      "bytes": 247,
+      "modified": false
+    },
+    {
+      "localPath": "assets/light/key.svg",
+      "glyph": "key",
+      "variant": "im-mono-light",
+      "sha256": "b748cd8ef1d15c500d66f46b29eb3689223d97cd5baa1c39e54bb7fd833b681f",
+      "bytes": 258,
+      "modified": false
+    },
+    {
+      "localPath": "assets/light/shield.svg",
+      "glyph": "shield",
+      "variant": "im-mono-light",
+      "sha256": "f61358038d76147b0d1b97ff34a38d753ddadd105ce772943b597477d2b735d5",
+      "bytes": 241,
+      "modified": false
+    },
+    {
+      "localPath": "assets/light/gear.svg",
+      "glyph": "gear",
+      "variant": "im-mono-light",
+      "sha256": "a4f1477df7a34158846c2f01c17b8ba22bdf6f6bcdc64311e5b74245fa092a86",
+      "bytes": 425,
+      "modified": false
+    },
+    {
+      "localPath": "assets/light/package.svg",
+      "glyph": "package",
+      "variant": "im-mono-light",
+      "sha256": "1170bc7c5fa01f5dca9709ca5c6d5d6e70f263a17309ad667a3f9304c217fa7c",
+      "bytes": 263,
+      "modified": false
+    },
+    {
+      "localPath": "assets/light/branch.svg",
+      "glyph": "branch",
+      "variant": "im-mono-light",
+      "sha256": "8328b02125ea5d6dafd8aa92988efdab3979f8e4e92fc8b2682d176b924026c0",
+      "bytes": 424,
+      "modified": false
+    },
+    {
+      "localPath": "assets/light/container.svg",
+      "glyph": "container",
+      "variant": "im-mono-light",
+      "sha256": "eb8d8a24799bcab23b820d04cad7dd5ddbc7a8fbb508bf4c2070be237f2c5da0",
+      "bytes": 311,
+      "modified": false
+    },
+    {
+      "localPath": "assets/light/wrench.svg",
+      "glyph": "wrench",
+      "variant": "im-mono-light",
+      "sha256": "37d17e9c0c9a2686a587551358638d019bc6eb1186d972ea3e88f4b2356b2ceb",
+      "bytes": 272,
+      "modified": false
+    },
+    {
+      "localPath": "assets/light/bolt.svg",
+      "glyph": "bolt",
+      "variant": "im-mono-light",
+      "sha256": "47b57fb1413ca69b1b0cbe7365b578acf98117197da6113d43e5776776b4ec61",
+      "bytes": 219,
+      "modified": false
+    },
+    {
+      "localPath": "assets/light/book.svg",
+      "glyph": "book",
+      "variant": "im-mono-light",
+      "sha256": "6eafa6c98a391ba31548aa1864b19300fccbe70bf5595dc2a539b74b9a2b7291",
+      "bytes": 315,
+      "modified": false
+    },
+    {
+      "localPath": "assets/light/globe.svg",
+      "glyph": "globe",
+      "variant": "im-mono-light",
+      "sha256": "f0e6b686cda50c630e01698cacbc0b7294090c6ef4e1763102b701de1cb45dbf",
+      "bytes": 325,
+      "modified": false
+    },
+    {
+      "localPath": "assets/light/sparkle.svg",
+      "glyph": "sparkle",
+      "variant": "im-mono-light",
+      "sha256": "5e44c69884efbeb4f24cad1d97d3fb0c3da34fef3b8ff2f150c8a859930e98d4",
+      "bytes": 386,
+      "modified": false
+    },
+    {
+      "localPath": "assets/light/disc.svg",
+      "glyph": "disc",
+      "variant": "im-mono-light",
+      "sha256": "964274c8c864a47005610a020c65ccfb633247c1307e25a2b89f70966eea5ba8",
+      "bytes": 273,
+      "modified": false
+    },
+    {
+      "localPath": "assets/light/cloud.svg",
+      "glyph": "cloud",
+      "variant": "im-mono-light",
+      "sha256": "2df40ea027cd5b8a1b64b31a697ca79409142e7343e1b37598a53c790dff8b13",
+      "bytes": 256,
+      "modified": false
+    },
+    {
+      "localPath": "assets/light/pen.svg",
+      "glyph": "pen",
+      "variant": "im-mono-light",
+      "sha256": "3f6f920a6d5fdd559f9aeba09b6fb494be84884b172e9ddf313d259601ef2441",
+      "bytes": 246,
+      "modified": false
+    }
+  ]
+}

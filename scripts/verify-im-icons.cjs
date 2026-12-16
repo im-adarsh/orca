@@ -7,7 +7,7 @@ const {parsePluginManifest}=hostModule(api,'manifest/plugin-manifest','plugin-ma
 const {parsePluginIconThemeArtifact,isPlausiblePluginIconSvg}=hostModule(api,'artifacts/plugin-icon-theme-artifact','plugin-icon-theme-artifact');
 (async()=>{
  const sources=[];
- for(const plugin of ['goland-style','jetbrains-icons','im-material-icons']){
+ for(const plugin of ['goland-style','jetbrains-icons','im-material-icons','im-mono-icons']){
   const dir=path.join(root,'plugins',plugin),manifest=JSON.parse(fs.readFileSync(path.join(dir,'orca-plugin.json')));
   const parsed=parsePluginManifest(manifest);assert(parsed.ok,JSON.stringify(parsed));
   for(const entry of manifest.contributes.iconThemes||[])parsePluginIconThemeArtifact(fs.readFileSync(path.join(dir,entry.path),'utf8'));
@@ -37,6 +37,17 @@ const {parsePluginIconThemeArtifact,isPlausiblePluginIconSvg}=hostModule(api,'ar
       if(/^on/i.test(a.name)||['href','src','style'].includes(a.localName)||/https?:|data:|javascript:/i.test(a.value))throw Error(source.path+': unsafe attribute '+a.name);
      }
     }
+    if(source.plugin==='im-mono-icons'){
+     const colors=new Set(),drawable=new Set(['path','rect','circle','ellipse','polygon','polyline','text','use']);
+     for(const node of doc.querySelectorAll('*'))for(const a of node.attributes)if(['fill','stroke','stop-color','color'].includes(a.localName))colors.add(a.value.trim().toLowerCase());
+     colors.delete('none');
+     if(colors.size!==1||!colors.has('currentcolor'))throw Error(source.path+': not masked as currentColor ('+Array.from(colors)+')');
+     for(const node of doc.querySelectorAll('*')){
+      if(!drawable.has(node.localName)||node.closest('defs, clipPath, mask, symbol'))continue;
+      let filled=false;for(let n=node;n;n=n.parentElement)if(n.getAttribute('fill')!==null){filled=true;break}
+      if(!filled)throw Error(source.path+': unfilled shape defeats currentColor masking');
+     }
+    }
     const image=new Image();image.src='data:image/svg+xml;base64,'+btoa(unescape(encodeURIComponent(source.svg)));await image.decode();
     const canvas=document.createElement('canvas');canvas.width=canvas.height=16;const ctx=canvas.getContext('2d');ctx.drawImage(image,0,0,16,16);
     if(!Array.from(ctx.getImageData(0,0,16,16).data).some((v,i)=>i%4===3&&v>0))throw Error(source.path+': invisible SVG');
@@ -45,11 +56,13 @@ const {parsePluginIconThemeArtifact,isPlausiblePluginIconSvg}=hostModule(api,'ar
    return results;
   },sources);
   fs.mkdirSync(path.join(root,'artifacts'),{recursive:true});
-  fs.writeFileSync(path.join(root,'artifacts/im-icons-verification.json'),JSON.stringify({host:'Orca 1.4.245',method:'Installed manifest/artifact parser, pinned hashes, SVG XML safety and browser pixel readback. No native installation claimed.',results},null,2)+'\n');
-  await page.goto('file://'+path.join(root,'plugins/im-material-icons/preview.html'));
-  await page.locator('img').evaluateAll(xs=>Promise.all(xs.map(x=>x.decode())));
-  for(const width of [360,768,1440]){await page.setViewportSize({width,height:1000});assert(!await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth));}
-  await page.locator('main').screenshot({path:path.join(root,'previews/im-material-icons.png')});
+  fs.writeFileSync(path.join(root,'artifacts/im-icons-verification.json'),JSON.stringify({host:'Orca '+(process.env.ORCA_VERSION||'1.4.312'),method:'Installed manifest/artifact parser, pinned hashes, SVG XML safety and browser pixel readback. No native installation claimed.',results},null,2)+'\n');
+  for(const plugin of ['im-material-icons','im-mono-icons']){
+   await page.goto('file://'+path.join(root,'plugins/'+plugin+'/preview.html'));
+   await page.locator('img').evaluateAll(xs=>Promise.all(xs.map(x=>x.decode())));
+   for(const width of [360,768,1440]){await page.setViewportSize({width,height:1000});assert(!await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),plugin+' overflows at '+width);}
+   await page.locator('main').screenshot({path:path.join(root,'previews/'+plugin+'.png')});
+  }
   console.log('PASS: modern manifests and icon artifacts accepted by installed Orca; '+results.length+' SVGs hashed, safely parsed and visibly rendered; preview fits 360/768/1440px');
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
