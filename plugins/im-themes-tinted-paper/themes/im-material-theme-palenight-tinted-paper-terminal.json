@@ -4,9 +4,9 @@
   "terminal": {
     "background": "#F4F3F7",
     "foreground": "#494A4D",
-    "cursor": "#9970B4",
+    "cursor": "#9971B3",
     "cursorAccent": "#000000",
-    "selectionBackground": "#C5B4D1",
+    "selectionBackground": "#C5B4D0",
     "selectionForeground": "#494A4D",
     "red": "#B05358",
     "green": "#637648",

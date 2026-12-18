@@ -7,7 +7,7 @@
     "node": ">=22"
   },
   "scripts": {
-    "test": "node scripts/validate-themes.mjs && node scripts/verify-im-themes.mjs && node scripts/verify-popular-themes.mjs && node scripts/verify-theme-generator.mjs && node scripts/verify-herdr-themes.mjs && node scripts/verify-mono-icons.cjs && node scripts/verify-tab-variants.mjs",
+    "test": "node scripts/validate-themes.mjs && node scripts/verify-im-themes.mjs && node scripts/verify-popular-themes.mjs && node scripts/verify-theme-generator.mjs && node scripts/verify-herdr-themes.mjs && node scripts/verify-mono-icons.cjs && node scripts/verify-tab-variants.mjs && node scripts/verify-state-contract.mjs",
     "verify:orca": "node scripts/verify-orca.mjs",
     "test:browser": "node scripts/verify-browser.cjs",
     "package:marketplace": "node scripts/package-marketplace.mjs",
@@ -16,7 +16,8 @@
     "verify:icons": "node scripts/verify-im-icons.cjs",
     "generate:themes": "node scripts/generate-popular-themes.mjs && node scripts/package-marketplace.mjs && node scripts/generate-herdr-themes.mjs && node scripts/generate-tab-variants.mjs",
     "verify:mono-icons": "node scripts/verify-mono-icons.cjs",
-    "generate:mono-icons": "node scripts/generate-mono-icons.mjs"
+    "generate:mono-icons": "node scripts/generate-mono-icons.mjs",
+    "verify:state-contract": "node scripts/verify-state-contract.mjs --report"
   },
   "devDependencies": {
     "ajv": "8.20.0",

@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
-import {applyStates, repairDiff} from './theme-color.mjs';
+import {applyLayers, applyText, applyStates, applyStatus} from './theme-color.mjs';
 const root=path.resolve(import.meta.dirname,'..');
 const pending=new Map();
 const read=p=>JSON.parse(pending.get(p)??fs.readFileSync(path.join(root,p),'utf8'));
@@ -91,7 +91,6 @@ for(const source of [
   t['--'+prefix]=region;t['--'+prefix+'-foreground']=fg;
   for(const [key,value]of Object.entries({accent:prefix==='sidebar'?selection:railSelection,'accent-foreground':fg,border:mix(region,fg,dark?.23:.2),ring:primary}))t['--'+prefix+'-'+key]=value;
  }
- t['--sidebar-primary']=primary;t['--sidebar-primary-foreground']=foreground(primary);
  const terminal={background:editor,foreground:fg,cursor:primary,cursorAccent:foreground(primary),selectionBackground:selection,selectionForeground:fg};
  const fallbacks=[];
  for(const name of ansi){
@@ -113,8 +112,12 @@ for(const source of [
  t['--diff-added']=opaque(own?.diff.added||terminal.green,editor);t['--diff-removed']=opaque(own?.diff.removed||terminal.red,editor);
  // Orca 1.4.312 derives the diff row and chat-diff colors from these hues and drops a hue whose
  // derived tints fail; the JetBrains row backgrounds it derives beat any we could pin.
+ // One shared role engine, same call order in every generator: planes, then ink, then states,
+ // then the status hues that have to stay apart by hue rather than by luminance.
+ applyLayers(t,dark);
+ applyText(t,dark);
  applyStates(t,dark);
- repairDiff(t,dark);
+ applyStatus(t,dark);
  // Orca drops any code color under 3:1 on the editor, so lift those instead of losing them.
  const tokenColors=Object.entries((own||syntaxSources.popular.themes[source.id]).syntax).map(([scope,s])=>({scope,settings:{foreground:readable(opaque(s?.foreground||fg,editor),[editor],dark,3),...(s?.fontStyle?{fontStyle:s.fontStyle}:{})}}));
  const entry={id:source.id,label:source.label||source.id,path:'themes/'+source.id+'.json'};

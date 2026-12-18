@@ -3,11 +3,11 @@
   "mode": "light",
   "terminal": {
     "background": "#DEFCFF",
-    "foreground": "#494C50",
+    "foreground": "#4A4C50",
     "cursor": "#6381C2",
     "cursorAccent": "#000000",
     "selectionBackground": "#A3BFDB",
-    "selectionForeground": "#494C50",
+    "selectionForeground": "#4A4C50",
     "red": "#C54442",
     "green": "#148242",
     "yellow": "#67773F",
@@ -21,7 +21,7 @@
     "brightBlue": "#5670A8",
     "brightMagenta": "#87639F",
     "brightCyan": "#477A70",
-    "black": "#646C70",
+    "black": "#656C70",
     "white": "#BDD5D9",
     "brightWhite": "#F2FEFF"
   }

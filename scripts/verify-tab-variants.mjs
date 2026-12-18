@@ -2,21 +2,21 @@
 // parser of the installed Orca. The rules, ring list, border list and derived-token table are
 // read out of the installed renderer bundle itself, so this fails closed when Orca changes them.
 //
-// REA on the shipped 1.4.312 artifact located them (see docs/rea/islands-variants.json):
-//   renderer/assets/use-reduce-visual-effects-DSFnzv0d.js  contrast rules + derived tokens
-//   shared/plugins/artifacts/plugin-theme-artifact.js       the 79-token strict parser
+// The host contract, the colour maths and Orca's token filter all come from
+// scripts/state-contract.mjs, which reads them out of the installed renderer and fails closed
+// only when Orca's own rules change. Evidence: docs/design/evidence-index.md.
 import fs from 'node:fs';
 import path from 'node:path';
-import vm from 'node:vm';
 import assert from 'node:assert/strict';
-import { createRequire } from 'node:module';
 import crypto from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { PLUGIN_IDS, NOTICE_FILES, LICENSE } from './variant-packages.mjs';
+import { hostContract, hostArtifact, paintedTheme, probe, ratio, relative as luminanceOf, blend, DEFAULT_APP }
+  from './state-contract.mjs';
+import { TAB_STYLES as TABS, TAB_INACTIVE_SEPARATION, STATE_CEILING } from './theme-color.mjs';
 
-const require = createRequire(import.meta.url);
 const root = path.resolve(import.meta.dirname, '..');
-const app = process.argv[2] || '/Applications/Orca.app';
+const app = process.argv[2] || DEFAULT_APP;
 const out = path.join(app, 'Contents/Resources/app.asar.unpacked/out');
 const MAX_THEMES_PER_PLUGIN = 64, MAX_THEME_BYTES = 16 * 1024;
 const PLUGINS = ['plugins/goland-style', 'plugins/herdr-style', ...PLUGIN_IDS.map(id => 'plugins/' + id)];
@@ -24,93 +24,14 @@ const PLUGINS = ['plugins/goland-style', 'plugins/herdr-style', ...PLUGIN_IDS.ma
 const hosted = fs.existsSync(out);
 if (!hosted) console.error('NOTE: no installed Orca at ' + app + '; checking states and limits without the host parser or renderer rules.');
 
-/** The contrast contract, lifted verbatim out of the installed renderer. */
-function hostContract() {
-  const assets = path.join(out, 'renderer/assets');
-  const file = fs.readdirSync(assets).find(n => /^(?:use-reduce-visual-effects|document-theme)-.*\.js$/.test(n));
-  assert(file, 'Renderer layout changed; review the contrast-rule extraction');
-  const source = fs.readFileSync(path.join(assets, file), 'utf8');
-  const start = source.indexOf('var ht=4.5'), end = source.indexOf('var W={codecs:', start);
-  assert(start >= 0 && end > start, 'Renderer contrast rules moved; review the extraction');
-  const context = vm.createContext({});
-  vm.runInContext(source.slice(start, end) + ';globalThis.contract={rules:vt,rings:yt,borders:bt,derived:St};', context, { timeout: 2000 });
-  const contract = context.contract;
-  assert(contract.rules.length > 30 && contract.rings.length === 3 && contract.borders.length >= 10, 'Extracted contrast contract looks wrong');
-  return contract;
-}
-
-const { rules, rings, borders, derived } = hosted ? hostContract() : {};
-const artifact = hosted ? require(path.join(out, 'shared/plugins/artifacts/plugin-theme-artifact.js')) : null;
+const contract = hosted ? { ...hostContract(app), required: new Set(hostArtifact(app).PLUGIN_APP_THEME_REQUIRED_TOKENS) } : null;
+const artifact = hosted ? hostArtifact(app) : null;
 const parsePluginAppThemeArtifact = artifact?.parsePluginAppThemeArtifact;
-const parsePluginTerminalThemeArtifact = hosted ? require(path.join(out, 'shared/plugins/artifacts/plugin-terminal-theme-artifact.js')).parsePluginTerminalThemeArtifact : null;
-const allowed = new Set(artifact?.PLUGIN_APP_THEME_TOKENS ?? []), required = new Set(artifact?.PLUGIN_APP_THEME_REQUIRED_TOKENS ?? []);
+const parsePluginTerminalThemeArtifact = artifact?.parsePluginTerminalThemeArtifact;
+const allowed = new Set(artifact?.PLUGIN_APP_THEME_TOKENS ?? []);
 
-const probe = value => {
-  if (!/^#(?:[0-9a-f]{3}|[0-9a-f]{4}|[0-9a-f]{6}|[0-9a-f]{8})$/i.test(value)) return null;
-  let h = value.slice(1);
-  if (h.length <= 4) h = h.split('').map(c => c + c).join('');
-  if (h.length === 6) h += 'ff';
-  return [0, 2, 4, 6].map((i, j) => parseInt(h.slice(i, i + 2), 16) / (j === 3 ? 255 : 1));
-};
-const blend = (top, bottom, percent) => [0, 1, 2, 3].map(i => bottom[i] + (top[i] - bottom[i]) * percent / 100);
-const over = (top, bottom) => {
-  const a = top[3] + bottom[3] * (1 - top[3]);
-  return a === 0 ? [0, 0, 0, 0] : [0, 1, 2].map(i => (top[i] * top[3] + bottom[i] * bottom[3] * (1 - top[3])) / a).concat(a);
-};
-const channel = v => { const s = v / 255; return s <= 0.04045 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4; };
-const relative = c => 0.2126 * channel(c[0]) + 0.7152 * channel(c[1]) + 0.0722 * channel(c[2]);
-const ratio = (a, b) => { const x = relative(a), y = relative(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
-
-/** Port of the renderer's token filter: which tokens Orca would keep from this theme. */
-function kept(tokens, mode) {
-  const live = new Map();
-  for (const [key, value] of Object.entries(tokens)) {
-    const parsed = probe(value);
-    if (parsed && !(borders.includes(key) && parsed[3] < 0.05)) live.set(key, parsed);
-  }
-  const resolve = key => {
-    const explicit = live.get(key);
-    if (explicit) return explicit;
-    const spec = derived(key, mode);
-    if (!spec) return null;
-    if (Array.isArray(spec)) return spec.map(resolve).find(Boolean) ?? null;
-    if ('tint' in spec) {
-      const tint = resolve(spec.tint);
-      if (!tint) return null;
-      if (!spec.into) return [tint[0], tint[1], tint[2], tint[3] * spec.percent / 100];
-      const into = resolve(spec.into);
-      return into ? blend(tint, into, spec.percent) : null;
-    }
-    const fg = resolve('--foreground'), into = resolve(spec.into ?? '--background');
-    return fg && into ? blend(fg, into, spec.mixForeground) : null;
-  };
-  const stack = (spec) => (typeof spec === 'string' ? [spec] : spec ?? []).reduceRight((acc, key) => {
-    const value = resolve(key);
-    return value && acc?.[3] === 1 ? over(value, acc) : value;
-  }, null);
-  const drop = (...keys) => keys.map(k => live.delete(k)).some(Boolean);
-  const supplied = key => tokens[key] !== undefined && !probe(tokens[key]);
-  for (let again = true; again;) {
-    again = false;
-    for (const rule of rules) {
-      const dropped = rule.surfaceSource && tokens[rule.surface] === undefined ? [...rule.dropped, rule.surfaceSource] : rule.dropped;
-      if (!dropped.some(k => live.has(k))) continue;
-      const text = resolve(rule.text), base = resolve(rule.surface), under = stack(rule.over);
-      const painted = base && under?.[3] === 1 ? over(base, under) : base;
-      const min = rule.noWorseThanOver && under?.[3] === 1 && text?.[3] === 1 ? Math.min(rule.min, ratio(under, text)) : rule.min;
-      if (!painted || !text) {
-        if (required.has(rule.surface) && required.has(rule.text) && [rule.surface, rule.text].some(supplied)) again = drop(...dropped) || again;
-      } else if (painted[3] < 1 || text[3] < 1 || ratio(painted, text) < min) again = drop(...dropped) || again;
-    }
-    for (const [ring, bg] of rings) {
-      const value = live.get(ring);
-      if (!value) continue;
-      const base = resolve(bg);
-      if (base && ratio(over(value, base), base) < 2) again = drop(ring) || again;
-    }
-  }
-  return new Set(live.keys());
-}
+/** Which tokens Orca would keep from this theme, through its own filter. */
+const kept = (tokens, mode) => new Set(paintedTheme(contract, tokens, mode).live.keys());
 
 /** The committed variants must be exactly what the generator produces, every time. */
 function treeDigest(dirs) {
@@ -133,9 +54,9 @@ assert.equal(treeDigest(variantDirs), committed, 'Regenerating the variants chan
 
 let failures = 0, checked = 0;
 const fail = (ok, message) => { if (!ok) { console.error('FAIL ' + message); failures++; } };
-// Verify the shipped result of applyStates independently of theme-color.mjs and
-// the installed app. The renderer checks the three label pairs documented in
-// docs/rea/islands-variants.json, but has no floor for the indicator or fills.
+// Verify the shipped result of the role engine independently of theme-color.mjs and of the
+// installed app. Orca 1.4.313 checks the three tab label pairs and the three rings; it has no
+// floor at all for the fills, which is why the contract supplies one.
 const families = new Set();
 const cells = new Set();
 function checkStates(id, { base, tokens }, style) {
@@ -150,21 +71,35 @@ function checkStates(id, { base, tokens }, style) {
       fail(actual >= minimum, `${id}: --${key} on --${surface} is ${actual.toFixed(4)}, expected >= ${minimum}`);
     }
   }
-  // Allow channel rounding while requiring fills to follow the family's accent.
-  function tint(key, surface, minimum, ceiling) {
+  /** A fill in the family's own accent, separated from its region but never louder than the contract allows. */
+  function tint(key, surface, minimum, ceiling = STATE_CEILING + 0.05) {
     contrast(key, minimum, surface);
-    const fill = color(key), from = color(surface), to = color('primary');
-    fail(ratio(fill, from) < ceiling, `${id}: --${key} too strong for ${style}`);
-    fail(fill.every((v, i) => v >= Math.min(from[i], to[i]) && v <= Math.max(from[i], to[i])),
-      `${id}: --${key} outside --${surface} to --primary range`);
+    fail(ratio(color(key), color(surface)) <= ceiling, `${id}: --${key} too strong for ${style}`);
   }
 
   const frame = 'background', editor = 'editor-surface', files = 'sidebar', rail = 'worktree-sidebar';
   const layers = [frame, editor, 'card', 'popover'];
   const panes = [frame, editor, files, rail];
-  fail((relative(color('foreground')) > relative(color(frame))) === (base === 'dark'), `${id}: wrong foreground polarity`);
-  contrast('popover', 1.12, frame);
+  const flat = ['card', 'popover', files, rail].every(k => tokens['--' + k] === tokens['--' + frame])
+    && tokens['--' + frame] === tokens['--' + editor];
+  fail((luminanceOf(color('foreground')) > luminanceOf(color(frame))) === (base === 'dark'), `${id}: wrong foreground polarity`);
+  // Layers. A flat family declares one plane and keeps it; everything else steps.
+  if (flat) {
+    fail(['card', 'popover', files, rail, 'tab-bar'].every(k => ratio(color(k), color(frame)) < 1.03),
+      `${id}: a flat family must keep one plane`);
+  } else {
+    for (const [a, b] of [[editor, frame], [files, frame], [files, editor], [rail, frame], ['card', frame],
+      ['popover', 'card'], ['popover', frame], ['tab-bar', frame], ['tab-bar', editor]]) {
+      const step = ratio(color(a), color(b));
+      fail(step >= 1.2, `${id}: layer --${a} on --${b} is ${step.toFixed(3)}, expected >= 1.2`);
+    }
+    for (const key of layers.concat(files, rail, 'tab-bar')) {
+      const spread = ratio(color(key), color(editor));
+      fail(spread <= 2.05, `${id}: --${key} is ${spread.toFixed(2)}:1 off the editor, past the contract's stack`);
+    }
+  }
   contrast('popover-foreground', 4.5, 'popover');
+  contrast('card-foreground', 4.5, 'card');
   contrast('border', 1.55, ...layers);
   contrast('input', 1.85, ...layers);
   contrast('floating-border', 2, ...layers);
@@ -173,11 +108,12 @@ function checkStates(id, { base, tokens }, style) {
   contrast('split-divider-hover', 3, ...panes);
   contrast('split-divider-hover', 1.5, 'split-divider');
   contrast('ring', 3, ...layers, files, rail);
+  contrast('host-badge-foreground', 4.5, 'host-badge');
 
   for (const region of [frame, files, rail]) {
     const prefix = region === frame ? '' : region + '-';
-    if (region === frame && base === 'dark') contrast('accent', 1.45, frame);
-    else tint(prefix + 'accent', region, 1.45, 1.65);
+    // The global accent is measured over the popover, the region accents over their own region.
+    tint(prefix + 'accent', region === frame ? 'popover' : region, 1.2);
     contrast(prefix + 'accent-foreground', 4.5, prefix + 'accent');
     contrast(prefix + 'foreground', 4.5, region);
     if (region !== frame) {
@@ -185,31 +121,38 @@ function checkStates(id, { base, tokens }, style) {
       contrast(prefix + 'ring', 3, region, prefix + 'accent');
     }
   }
-  tint('worktree-sidebar-active', rail, 1.65, 2);
+  fail(ratio(color('accent'), color('sidebar-accent')) >= 1.2, `${id}: menu selection must differ from row selection`);
+  fail(ratio(color('accent'), color(frame)) >= 1.2, `${id}: menu selection must differ from the frame`);
+  tint('worktree-sidebar-active', rail, 1.2);
+  fail(ratio(color('worktree-sidebar-active'), color('worktree-sidebar-accent')) >= 1.2,
+    `${id}: the current workspace row must differ from hover`);
   contrast('worktree-sidebar-foreground', 4.5, 'worktree-sidebar-active');
-  contrast('worktree-sidebar-active-border', 3, rail, 'worktree-sidebar-active');
+  contrast('worktree-sidebar-active-border', 1.1, 'worktree-sidebar-active');
   contrast('worktree-sidebar-section-divider', 1.55, rail);
 
-  if (style === 'tinted') tint('tab-bar', frame, 1.12, 1.30);
-  else assert.deepEqual(color('tab-bar'), color(frame), `${id}: unexpected strip tint`);
-  assert.deepEqual(color('tab-inactive'), color('tab-bar'), `${id}: inactive fill must match strip`);
-  if (style === 'filled') tint('tab-active', 'tab-bar', 1.68, 2);
-  else tint('tab-active', 'tab-bar', 1.30, 1.68);
-  contrast('tab-inactive-foreground', 4.5, 'tab-inactive');
+  // Tabs: a fill-only pill. --tab-active-indicator is gone, so --tab-active carries it all.
+  fail(!('--tab-active-indicator' in tokens), `${id}: --tab-active-indicator paints nothing on 1.4.313`);
+  fail(!('--sidebar-primary' in tokens) && !('--sidebar-primary-foreground' in tokens), `${id}: --sidebar-primary paints nothing`);
+  // The Tinted bar style colours the strip without moving it off its plane, so a layered family
+  // keeps its 1.2:1 step and a flat family keeps its single plane.
+  if (style === 'tinted') fail(ratio(color('tab-bar'), color(frame)) >= (flat ? 0 : 1.2), `${id}: the tinted strip must keep its plane`);
+  tint('tab-active', 'tab-bar', TABS[style].active - 0.25);
+  tint('tab-inactive', 'tab-bar', TAB_INACTIVE_SEPARATION - 0.04);
+  fail(ratio(color('tab-active'), color('tab-inactive')) >= TAB_INACTIVE_SEPARATION - 0.04,
+    `${id}: the active pill must differ from the resting pill`);
+  contrast('tab-inactive-foreground', 4.5, 'tab-inactive', 'tab-bar');
   contrast('tab-active-foreground', 4.5, 'tab-active', 'tab-inactive');
-  contrast('tab-active-foreground', 1.25, 'tab-inactive-foreground');
-  contrast('tab-active-indicator', 3, 'tab-active', 'tab-bar');
-  // Orca 1.4.312 uses composites, including for unfocused split tabs.
+  // Orca 1.4.313 composites the hovered pill, the unfocused-group pill and the selected row.
   const dark = base === 'dark', strip = color('tab-bar'), active = color('tab-active');
-  const unfocused = blend(active, strip, dark ? 30 : 35);
-  const hover = blend(color('foreground'), strip, dark ? 6 : 5);
+  const unfocused = blend(active, blend(probe('#000000'), strip, 4), dark ? 30 : 35);
+  const hover = blend(color('foreground'), color('tab-inactive'), 5);
   const text = color('tab-active-foreground');
   fail(ratio(text, hover) >= 4.5, id + ': hovered tab label');
   fail(ratio(blend(text, unfocused, 82), unfocused) >= 4.5, id + ': unfocused tab label');
   contrast('ring', 3, 'tab-active', 'tab-bar');
   for (const hovered of [false, true]) {
-    const row = dark ? blend(color('accent'), color(files), hovered ? 80 : 70)
-      : blend(color('foreground'), color('accent'), hovered ? 10 : 8);
+    const row = dark ? blend(color('sidebar-accent'), color(files), hovered ? 80 : 70)
+      : blend(color('foreground'), color('sidebar-accent'), hovered ? 10 : 8);
     fail(ratio(color('accent-foreground'), row) >= 4.5, id + ': selected Explorer text');
     fail(ratio(row, color(files)) >= 1.20, id + ': selected Explorer fill');
   }

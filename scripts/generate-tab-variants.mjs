@@ -15,7 +15,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
-import { mix, contrast, readable, foreground, surface, selected, translucent, retarget, applyStates, repairDiff } from './theme-color.mjs';
+import { mix, readable, foreground, surface, selected, retarget, applyLayers, applyText, applyStates, applyStatus, TAB_STYLES } from './theme-color.mjs';
 import { STYLES, MODES, NOTICES, LICENSE } from './variant-packages.mjs';
 
 const root = path.resolve(import.meta.dirname, '..');
@@ -42,11 +42,13 @@ function familiesFrom({ plugin }) {
   });
 }
 
-/** The same palette the family already ships, with only the tab strip restyled. */
-function restyle(tokens, style, dark) {
+/** The same palette the family already ships, run through the shared role engine. */
+function restyle(tokens, style, dark, flat) {
   const t = { ...tokens };
+  applyLayers(t, dark, { flat });
+  applyText(t, dark);
   applyStates(t, dark, style);
-  repairDiff(t, dark);
+  applyStatus(t, dark);
   return t;
 }
 
@@ -83,14 +85,11 @@ function remode(source, mode) {
   }
   t['--sidebar'] = sidebar; t['--sidebar-foreground'] = fg; t['--sidebar-accent'] = selection;
   t['--sidebar-accent-foreground'] = fg; t['--sidebar-border'] = line; t['--sidebar-ring'] = primary;
-  t['--sidebar-primary'] = primary; t['--sidebar-primary-foreground'] = foreground(primary);
   t['--worktree-sidebar'] = rail; t['--worktree-sidebar-foreground'] = fg; t['--worktree-sidebar-accent'] = railSelection;
   t['--worktree-sidebar-accent-foreground'] = fg; t['--worktree-sidebar-border'] = railLine; t['--worktree-sidebar-ring'] = primary;
   t['--text-link'] = readable(srcTokens['--text-link'], [editor], dark);
   for (const key of ['--floating-border', '--menu-separator']) if (key in srcTokens) t[key] = line;
   if ('--worktree-sidebar-section-divider' in srcTokens) t['--worktree-sidebar-section-divider'] = railLine;
-  const sel = translucent(mix(editor, primary, 0.5), editor, fg);
-  if (sel) t['--editor-selection'] = sel;
   for (const s of GIT) t['--git-decoration-' + s] = readable(srcTokens['--git-decoration-' + s], [sidebar], dark, 3);
   // A family can omit a diff hue when none survives Orca's derived row tints; restyle() repairs ours.
   for (const side of ['added', 'removed']) {
@@ -116,10 +115,11 @@ function cell(families, style, mode) {
   return families.flatMap(source => {
     const native = source.base === mode;
     if (native && style === 'underline') return []; // already shipped, ids untouched
+    const flat = source.tokens['--background'] === source.tokens['--editor-surface'];
     const built = native
       ? { base: source.base, tokens: source.tokens, tokenColors: source.tokenColors, terminal: source.terminal }
       : remode(source, mode);
-    const tokens = restyle(built.tokens, style, dark);
+    const tokens = restyle(built.tokens, style, dark, flat);
     const id = `${source.id}-${style}-${mode}`;
     return [{
       id, title: `${source.title}-${style}-${mode}`, derived: !native,

@@ -3,11 +3,11 @@
   "mode": "light",
   "terminal": {
     "background": "#ECF7FB",
-    "foreground": "#484B4F",
+    "foreground": "#494B4F",
     "cursor": "#6280C0",
     "cursorAccent": "#000000",
     "selectionBackground": "#AABCD8",
-    "selectionForeground": "#484B4F",
+    "selectionForeground": "#494B4F",
     "red": "#C54442",
     "green": "#148141",
     "yellow": "#66763E",
