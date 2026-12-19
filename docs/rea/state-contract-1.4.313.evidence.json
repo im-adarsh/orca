@@ -1,3 +1,80 @@
 {
- "placeholder": true
+ "schemaVersion": 1,
+ "note": "REA evidence pointers for docs/design/state-contract.md. The full session bundle is 106 MB (the semantic graph of the renderer chunk) and is not committed; these are the record identities plus the facts read from them. docs/design/evidence-index.md carries the byte offsets.",
+ "target": {
+  "product": "Orca",
+  "version": "1.4.313",
+  "path": "/Applications/Orca.app/Contents/Resources/app.asar.unpacked/out",
+  "sha256": "309886073f377d734c3106b44e7b2426ea643911c9d9b3bb6b5a887c6bc6b6b9",
+  "rendererAssets": [
+   "renderer/assets/use-reduce-visual-effects-DTL6rb58.js",
+   "renderer/assets/client-BWtDy9hb.css",
+   "renderer/assets/App-NTif5knz.js",
+   "renderer/assets/drop-indicator-Bf7UzcR2.js",
+   "renderer/assets/RightSidebar-DvarUxor.js"
+  ]
+ },
+ "evidence": [
+  {
+   "id": "ev_e0aa04751027df5aa4c6a997bf1af21b1f9bda4f4e4b0032b2a4c2da8ae2af76",
+   "operation": "analyze_javascript_application",
+   "authority": "shipped-artifact",
+   "confidence": "derived",
+   "sources": [
+    "renderer/assets/use-reduce-visual-effects-DTL6rb58.js",
+    "shared/plugins/artifacts/plugin-theme-artifact-tokens.js",
+    "shared/plugins/artifacts/plugin-theme-artifact.js"
+   ],
+   "statistics": {"parsedJavascriptFiles": 3, "visitedAstNodes": 28417, "findings": 176},
+   "limitations": [
+    "JavaScript and HTML were parsed as inert text; bundle bootstrap code was never executed.",
+    "Caller-selected source analysis leaves 3672 inventoried files outside analysis scope.",
+    "Static imports, entrypoints and relationships do not prove runtime execution."
+   ]
+  },
+  {
+   "id": "ev_09a2ad4da34771991e7a1031a3afe6f8ecde83d7b9aee2447f51a0f48e81a88d",
+   "operation": "inspect_analysis_view",
+   "view": "summary",
+   "parent": "ev_e0aa04751027df5aa4c6a997bf1af21b1f9bda4f4e4b0032b2a4c2da8ae2af76"
+  },
+  {
+   "id": "ev_a8dd7329e7f500acadd62ed0166d59c771f87ac2630b99a88f8c3b88d962c84e",
+   "operation": "record_unknown",
+   "note": "mutation evidence for unk_5014563766239ebea0d0d7116f45ab0496f9c8b8b41837cc36bccb216eadd7d6"
+  }
+ ],
+ "unknowns": [
+  {
+   "id": "unk_5014563766239ebea0d0d7116f45ab0496f9c8b8b41837cc36bccb216eadd7d6",
+   "status": "open",
+   "severity": "medium",
+   "question": "In Orca 1.4.313, can an app theme separate row hover from row selection in the right sidebar / file explorer, or in the worktree rail, by any theme token? Static CSS shows both states resolving to the single token --sidebar-accent (and --worktree-sidebar-accent) at component-chosen alphas, with no second token; only the worktree \"current\" row has its own --worktree-sidebar-active / --worktree-sidebar-active-border pair.",
+   "recommendedProbe": "inspect_web_page: read the computed background-color of a hovered versus selected explorer row in a running Orca renderer."
+  }
+ ],
+ "findings": {
+  "tabActiveIndicatorIgnored": {
+   "conclusion": "deprecated and ignored",
+   "checks": [
+    "appears in exactly two files, both the accepted-token list (use-reduce-visual-effects-DTL6rb58.js byte 61959, plugin-theme-artifact-tokens.js)",
+    "zero var(--tab-active-indicator) occurrences anywhere in renderer/assets",
+    "no contrast rule names it, and derived('--tab-active-indicator', mode) is undefined for dark and light"
+   ]
+  },
+  "activeTabIsFillOnly": {
+   "conclusion": "the pill has no themeable outline",
+   "evidence": "drop-indicator-Bf7UzcR2.js tab class table: `rounded-md border border-transparent bg-pill-active-bg`, recoloured only under forced-colors"
+  },
+  "hoverEqualsSelected": {
+   "conclusion": "one token per region, alpha chosen by the component",
+   "evidence": "client-BWtDy9hb.css bytes 147351 (.bg-sidebar-accent), 324808 (.hover:bg-sidebar-accent), 367602 (.data-[active=true]:bg-sidebar-accent)"
+  },
+  "deadTokens": {
+   "removed": ["--tab-active-indicator", "--sidebar-primary", "--sidebar-primary-foreground"],
+   "keptBecauseStillConsumed": ["--git-decoration-untracked"],
+   "evidence": "--sidebar-primary is contrast-checked at byte 56373 and declared in :root only; --git-decoration-untracked is read by the tab status-ink map at byte 80399"
+  },
+  "hostContract": {"contrastRules": 56, "rings": 3, "borderTokens": 10, "sliceBytes": [53430, 59053]}
+ }
 }
