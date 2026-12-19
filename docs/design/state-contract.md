@@ -299,3 +299,10 @@ The gate fails if any of the 95 roles is not prominent in any of the 504 themes,
 in different classes across its nine variants, if a dead token reappears, if Orca's filter would drop
 a token, or if a theme trips the Monaco cliff. `docs/design/symmetry-report.json` is the per-role
 tally.
+
+**One residual, stated plainly.** Family symmetry is exact for the 90 roles the gate measures. The
+five unreachable diff-tint roles still vary across a family's variants — `status.diff-added-row` in
+43 families, `status.diff-added-emphasis` in 19, `status.diff-removed-row` in 16 — because Orca's
+fixed 11-32% wash lands either side of the 1.2:1 absent line depending on the editor surface, and a
+theme has no token to move it with. The hue separation the contract *does* require
+(`status.diff-added-vs-removed`, §10) is symmetric in all 504.
