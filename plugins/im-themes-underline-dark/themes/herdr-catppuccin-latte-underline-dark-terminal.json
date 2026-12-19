@@ -3,11 +3,11 @@
   "mode": "dark",
   "terminal": {
     "background": "#161A22",
-    "foreground": "#A2A3B1",
+    "foreground": "#A3A4AE",
     "cursor": "#1E66F5",
     "cursorAccent": "#FFFFFF",
     "selectionBackground": "#193876",
-    "selectionForeground": "#A2A3B1",
+    "selectionForeground": "#A3A4AE",
     "red": "#DE4F6E",
     "green": "#519144",
     "yellow": "#A87937",
@@ -21,8 +21,8 @@
     "brightBlue": "#417DF2",
     "brightMagenta": "#9F60F2",
     "brightCyan": "#368E93",
-    "black": "#2F333C",
-    "white": "#838592",
-    "brightWhite": "#C7C8D0"
+    "black": "#2F333B",
+    "white": "#84868F",
+    "brightWhite": "#C8C8CE"
   }
 }

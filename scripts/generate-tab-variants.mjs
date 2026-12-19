@@ -15,8 +15,14 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
-import { mix, contrast, readable, foreground, surface, selected, translucent, retarget, applyStates, repairDiff } from './theme-color.mjs';
+import { mix, readable, foreground, surface, selected, retarget, applyLayers, applyText, applyStates, applyStatus, TAB_STYLES } from './theme-color.mjs';
 import { STYLES, MODES, NOTICES, LICENSE } from './variant-packages.mjs';
+
+const TAB_STYLE_BLURB = {
+  underline: 'an accent-filled active tab pill on a plain strip',
+  filled: 'the loudest accent fill on the active tab',
+  tinted: 'an accent-tinted tab strip under the active pill'
+};
 
 const root = path.resolve(import.meta.dirname, '..');
 const read = p => JSON.parse(fs.readFileSync(path.join(root, p), 'utf8'));
@@ -42,11 +48,13 @@ function familiesFrom({ plugin }) {
   });
 }
 
-/** The same palette the family already ships, with only the tab strip restyled. */
-function restyle(tokens, style, dark) {
+/** The same palette the family already ships, run through the shared role engine. */
+function restyle(tokens, style, dark, flat) {
   const t = { ...tokens };
+  applyLayers(t, dark, { flat });
+  applyText(t, dark);
   applyStates(t, dark, style);
-  repairDiff(t, dark);
+  applyStatus(t, dark);
   return t;
 }
 
@@ -83,14 +91,11 @@ function remode(source, mode) {
   }
   t['--sidebar'] = sidebar; t['--sidebar-foreground'] = fg; t['--sidebar-accent'] = selection;
   t['--sidebar-accent-foreground'] = fg; t['--sidebar-border'] = line; t['--sidebar-ring'] = primary;
-  t['--sidebar-primary'] = primary; t['--sidebar-primary-foreground'] = foreground(primary);
   t['--worktree-sidebar'] = rail; t['--worktree-sidebar-foreground'] = fg; t['--worktree-sidebar-accent'] = railSelection;
   t['--worktree-sidebar-accent-foreground'] = fg; t['--worktree-sidebar-border'] = railLine; t['--worktree-sidebar-ring'] = primary;
   t['--text-link'] = readable(srcTokens['--text-link'], [editor], dark);
   for (const key of ['--floating-border', '--menu-separator']) if (key in srcTokens) t[key] = line;
   if ('--worktree-sidebar-section-divider' in srcTokens) t['--worktree-sidebar-section-divider'] = railLine;
-  const sel = translucent(mix(editor, primary, 0.5), editor, fg);
-  if (sel) t['--editor-selection'] = sel;
   for (const s of GIT) t['--git-decoration-' + s] = readable(srcTokens['--git-decoration-' + s], [sidebar], dark, 3);
   // A family can omit a diff hue when none survives Orca's derived row tints; restyle() repairs ours.
   for (const side of ['added', 'removed']) {
@@ -116,10 +121,11 @@ function cell(families, style, mode) {
   return families.flatMap(source => {
     const native = source.base === mode;
     if (native && style === 'underline') return []; // already shipped, ids untouched
+    const flat = source.tokens['--background'] === source.tokens['--editor-surface'];
     const built = native
       ? { base: source.base, tokens: source.tokens, tokenColors: source.tokenColors, terminal: source.terminal }
       : remode(source, mode);
-    const tokens = restyle(built.tokens, style, dark);
+    const tokens = restyle(built.tokens, style, dark, flat);
     const id = `${source.id}-${style}-${mode}`;
     return [{
       id, title: `${source.title}-${style}-${mode}`, derived: !native,
@@ -177,18 +183,21 @@ JetBrains Mono and Inter faces and their SIL Open Font License notices.
 
 const families = SOURCES.flatMap(familiesFrom);
 assert.equal(families.length, 56, 'Expected 39 collection themes plus 17 herdr themes');
-const version = '1.1.0';
+const version = '1.2.0';
 const packages = [];
 for (const style of STYLES) for (const mode of MODES) {
   const themes = cell(families, style, mode);
   assert(themes.length > 0 && themes.length <= 64, `${style}/${mode}: ${themes.length} themes exceeds Orca's 64 per plugin`);
   const id = `im-themes-${style}-${mode}`;
-  const name = `im Themes · ${style[0].toUpperCase() + style.slice(1)} ${mode[0].toUpperCase() + mode.slice(1)}`;
+  // The style ids are frozen so nobody loses the theme they picked; only the names changed.
+  // "Underline" has not drawn an underline since Orca deprecated --tab-active-indicator, so that
+  // cell is now the Islands pill. See docs/design/state-contract.md section 2.
+  const name = `im Themes · ${TAB_STYLES[style].label} ${mode[0].toUpperCase() + mode.slice(1)}`;
   const out = path.join(root, 'plugins', id);
   const derivedCount = themes.filter(t => t.derived).length;
   const manifest = {
     manifestVersion: 2, id, name, version, execution: 'data',
-    description: `${themes.length} ${mode} app and terminal themes with ${style === 'underline' ? 'a subtle active tab fill' : style === 'filled' ? 'an accent-filled active tab' : 'an accent-tinted tab strip'}, derived from the im Theme Collection and im Herdr-style palettes. GoLand Islands referenced.`,
+    description: `${themes.length} ${mode} app and terminal themes with ${TAB_STYLE_BLURB[style]}, derived from the im Theme Collection and im Herdr-style palettes. Every one meets the same state contract: layered surfaces, an accent-filled active tab, a recessed resting tab, accent row selection, a bordered current workspace, visible dividers and focus rings, and git statuses kept apart by hue. GoLand Islands referenced.`,
     license: LICENSE, repository: 'https://github.com/im-adarsh/orca', engines: { orca: '>=1.4.253' },
     contributes: {
       themes: themes.map(t => ({ id: t.id, path: `themes/${t.id}.json`, title: t.title })),
@@ -212,13 +221,21 @@ for (const style of STYLES) for (const mode of MODES) {
   fs.writeFileSync(path.join(out, 'THIRD_PARTY_THEMES.md'), THIRD_PARTY(name, themes.length));
   fs.writeFileSync(path.join(out, 'README.md'), `# ${name}
 
-${themes.length} app themes with matching terminal themes: every family in **im Theme Collection** and **im Herdr-style Themes**, in ${mode} mode with ${style === 'underline' ? 'a subtle active tab fill (Orca 1.4.312 ignores the legacy underline)' : style === 'filled' ? 'an accent-tinted fill on the active tab' : 'the tab strip tinted toward the theme accent'}.
+${themes.length} app themes with matching terminal themes: every family in **im Theme Collection** and **im Herdr-style Themes**, in ${mode} mode with ${TAB_STYLE_BLURB[style]}.
 
 Pick the same **…-${style}-${mode}** name for the app theme and the terminal theme. Requires Orca 1.4.253+.
 
 ${derivedCount} of these are **derived**: the source family does not ship ${mode} mode, so the surfaces were rebuilt from the family's own accent and surface tint. Their names carry \`-${mode}\` like the rest; see \`docs/tab-variant-adaptations.json\` for which.
 
-Tab treatment follows GoLand's Islands UI (\`platform/platform-resources/src/themes/islands\`, pinned in \`docs/palette-sources.json\`). Colors below Orca's contrast floors are lightened or darkened until Orca keeps them.
+Every theme here meets the same state contract — the same feature set in each family's own colours.
+See [docs/design/state-contract.md](https://github.com/im-adarsh/orca/blob/main/docs/design/state-contract.md).
+
+The style id is still \`${style}\` so your selection survives the rename: Orca 1.4.313 ignores
+\`--tab-active-indicator\` and the tab pill's border is hardcoded transparent, so there is no
+underline to draw and that cell is now the Islands pill. Tab treatment follows GoLand's Islands UI
+(\`platform/platform-resources/src/themes/islands\`, pinned in \`docs/palette-sources.json\`).
+Colors below Orca's contrast floors are lightened or darkened until Orca keeps them. Rounded
+corners are fixed by Orca and depend on [stablyai/orca#71361](https://github.com/stablyai/orca/issues/71361).
 
 The adaptation is MIT; the package is \`MIT AND Apache-2.0\` because the palettes derive from JetBrains' Apache-2.0 editor schemes and herdr's Apache-2.0 palettes. Every notice is included: see [THIRD_PARTY_THEMES.md](THIRD_PARTY_THEMES.md) and \`licenses/\`.
 `);

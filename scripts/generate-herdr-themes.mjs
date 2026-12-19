@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
-import {applyStates, repairDiff} from './theme-color.mjs';
+import {applyLayers, applyText, applyStates, applyStatus} from './theme-color.mjs';
 const root=path.resolve(import.meta.dirname,'..'),out=path.join(root,'plugins/herdr-style');
 const read=p=>JSON.parse(fs.readFileSync(path.join(root,p),'utf8'));
 const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
@@ -37,18 +37,20 @@ for(const {id,title,colors:c} of palettes){
   '--primary':accent,'--primary-foreground':onAccent,'--secondary':c.surface0,'--secondary-foreground':fg,'--muted':c.surface0,'--muted-foreground':muted,
   '--accent':c.selection_bg,'--accent-foreground':fg,'--border':line,'--input':line,'--floating-border':line,'--menu-separator':line,'--ring':accent,
   '--chart-1':accent,'--chart-2':c.green,'--chart-3':c.yellow,'--chart-4':c.mauve,'--chart-5':c.teal,
-  '--sidebar':T,'--sidebar-foreground':fg,'--sidebar-primary':accent,'--sidebar-primary-foreground':onAccent,'--sidebar-accent':c.selection_bg,
+  '--sidebar':T,'--sidebar-foreground':fg,'--sidebar-accent':c.selection_bg,
   '--sidebar-accent-foreground':fg,'--sidebar-border':line,'--sidebar-ring':accent,
   '--worktree-sidebar':T,'--worktree-sidebar-foreground':fg,'--worktree-sidebar-accent':c.selection_bg,'--worktree-sidebar-accent-foreground':fg,
   '--worktree-sidebar-border':line,'--worktree-sidebar-section-divider':line,'--worktree-sidebar-ring':accent,
   '--text-link':readable(c.blue,[T],dark),
   '--diff-added':c.green,'--diff-removed':c.red};
- const sel=translucent(c.selection_bg,T,fg);if(sel)t['--editor-selection']=sel;
- // Orca 1.4.312 drops --diff-<side> when the row tint it derives from it fails its contrast rules.
- applyStates(t,dark);
- repairDiff(t,dark);
  const status={added:c.green,modified:c.yellow,deleted:c.red,renamed:c.blue,untracked:c.teal,copied:c.green,ignored:c.overlay0};
  for(const [k,v] of Object.entries(status))t['--git-decoration-'+k]=readable(v,[T],dark,3);
+ // herdr is flat by design: applyLayers keeps its one surface, the rest of the contract applies.
+ // applyStatus has to see the git decorations, so they are set first.
+ applyLayers(t,dark,{flat:true});
+ applyText(t,dark);
+ applyStates(t,dark);
+ applyStatus(t,dark);
  // herdr has no syntax colors; this maps its named hues the way its source themes color code.
  const code={comment:c.overlay0,'comment.block.documentation':c.overlay1,string:c.green,'constant.character.escape':c.peach,'constant.numeric':c.peach,
   constant:c.peach,'constant.language':c.peach,keyword:c.mauve,'keyword.control':c.mauve,storage:c.mauve,'storage.type':c.mauve,'keyword.operator':c.teal,
@@ -69,8 +71,8 @@ for(const {id,title,colors:c} of palettes){
  void title;
 }
 assert.equal(themes.length,17);
-const manifest={manifestVersion:2,id:'herdr-style',name:'im Herdr-style Themes',version:'1.1.0',execution:'data',
- description:'17 flat, single-surface app and terminal themes from herdr\'s built-in palettes, with accent-filled active tabs and bundled JetBrains Mono. Not affiliated with herdr.',
+const manifest={manifestVersion:2,id:'herdr-style',name:'im Herdr-style Themes',version:'1.2.0',execution:'data',
+ description:'17 flat, single-surface app and terminal themes from herdr\'s built-in palettes. One state contract: an accent-filled active tab pill, a recessed resting pill, accent row selection, a bordered current workspace, visible dividers and focus rings, and git statuses kept apart by hue. Bundled JetBrains Mono. Not affiliated with herdr.',
  license:'MIT AND Apache-2.0',repository:'https://github.com/im-adarsh/orca',engines:{orca:'>=1.4.253'},
  contributes:{themes,terminalThemes:terminals,
   fonts:[{family:'JetBrains Mono',faces:[{path:'fonts/JetBrainsMono-Variable.woff2',weight:'100 800'},{path:'fonts/JetBrainsMono-Italic-Variable.woff2',weight:'100 800',style:'italic'}]}]},

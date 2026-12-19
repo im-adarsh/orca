@@ -2,9 +2,9 @@
   "manifestVersion": 2,
   "id": "im-themes-filled-paper",
   "name": "im Themes · Filled Paper",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "execution": "data",
-  "description": "56 paper app and terminal themes with an accent-filled active tab, derived from the im Theme Collection and im Herdr-style palettes. GoLand Islands referenced.",
+  "description": "56 paper app and terminal themes with the loudest accent fill on the active tab, derived from the im Theme Collection and im Herdr-style palettes. Every one meets the same state contract: layered surfaces, an accent-filled active tab, a recessed resting tab, accent row selection, a bordered current workspace, visible dividers and focus rings, and git statuses kept apart by hue. GoLand Islands referenced.",
   "license": "MIT AND Apache-2.0",
   "repository": "https://github.com/im-adarsh/orca",
   "engines": {

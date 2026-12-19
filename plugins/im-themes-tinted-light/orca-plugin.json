@@ -1,10 +1,10 @@
 {
   "manifestVersion": 2,
   "id": "im-themes-tinted-light",
-  "name": "im Themes · Tinted Light",
-  "version": "1.1.0",
+  "name": "im Themes · Tinted Bar Light",
+  "version": "1.2.0",
   "execution": "data",
-  "description": "56 light app and terminal themes with an accent-tinted tab strip, derived from the im Theme Collection and im Herdr-style palettes. GoLand Islands referenced.",
+  "description": "56 light app and terminal themes with an accent-tinted tab strip under the active pill, derived from the im Theme Collection and im Herdr-style palettes. Every one meets the same state contract: layered surfaces, an accent-filled active tab, a recessed resting tab, accent row selection, a bordered current workspace, visible dividers and focus rings, and git statuses kept apart by hue. GoLand Islands referenced.",
   "license": "MIT AND Apache-2.0",
   "repository": "https://github.com/im-adarsh/orca",
   "engines": {

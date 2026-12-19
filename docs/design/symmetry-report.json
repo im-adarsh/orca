@@ -1,0 +1,780 @@
+{
+ "host": "1.4.313",
+ "asset": "use-reduce-visual-effects-DTL6rb58.js",
+ "themes": 504,
+ "flat": 153,
+ "roles": [
+  {
+   "role": "layer.editor-vs-frame",
+   "kind": "separation",
+   "prominent": 351,
+   "absent": 153,
+   "min": 1,
+   "median": 1.247,
+   "max": 1.292
+  },
+  {
+   "role": "layer.sidebar-vs-frame",
+   "kind": "separation",
+   "prominent": 351,
+   "absent": 153,
+   "min": 1,
+   "median": 1.259,
+   "max": 1.319
+  },
+  {
+   "role": "layer.sidebar-vs-editor",
+   "kind": "separation",
+   "prominent": 351,
+   "absent": 153,
+   "min": 1,
+   "median": 1.57,
+   "max": 1.686
+  },
+  {
+   "role": "layer.worktree-sidebar-vs-frame",
+   "kind": "separation",
+   "prominent": 351,
+   "absent": 153,
+   "min": 1,
+   "median": 1.288,
+   "max": 1.405
+  },
+  {
+   "role": "layer.card-vs-frame",
+   "kind": "separation",
+   "prominent": 351,
+   "absent": 153,
+   "min": 1,
+   "median": 1.243,
+   "max": 1.276
+  },
+  {
+   "role": "layer.popover-vs-card",
+   "kind": "separation",
+   "prominent": 351,
+   "absent": 153,
+   "min": 1,
+   "median": 1.226,
+   "max": 1.572
+  },
+  {
+   "role": "layer.popover-vs-frame",
+   "kind": "separation",
+   "prominent": 351,
+   "absent": 153,
+   "min": 1,
+   "median": 1.235,
+   "max": 1.577
+  },
+  {
+   "role": "layer.tab-bar-vs-frame",
+   "kind": "separation",
+   "prominent": 351,
+   "absent": 153,
+   "min": 1,
+   "median": 1.225,
+   "max": 1.245
+  },
+  {
+   "role": "layer.tab-bar-vs-editor",
+   "kind": "separation",
+   "prominent": 351,
+   "absent": 153,
+   "min": 1,
+   "median": 1.533,
+   "max": 1.587
+  },
+  {
+   "role": "sel.tab-active-vs-tab-bar",
+   "kind": "selection",
+   "prominent": 504,
+   "min": 1.45,
+   "median": 1.492,
+   "max": 1.97
+  },
+  {
+   "role": "sel.tab-inactive-vs-tab-bar",
+   "kind": "selection",
+   "prominent": 504,
+   "min": 1.24,
+   "median": 1.244,
+   "max": 1.257
+  },
+  {
+   "role": "sel.tab-inactive-vs-tab-active",
+   "kind": "selection",
+   "prominent": 504,
+   "min": 1.241,
+   "median": 1.814,
+   "max": 2.46
+  },
+  {
+   "role": "sel.accent-vs-popover",
+   "kind": "selection",
+   "prominent": 504,
+   "min": 1.202,
+   "median": 1.573,
+   "max": 1.943
+  },
+  {
+   "role": "sel.accent-vs-frame",
+   "kind": "selection",
+   "prominent": 504,
+   "min": 1.24,
+   "median": 1.276,
+   "max": 2.392
+  },
+  {
+   "role": "sel.sidebar-accent-vs-sidebar",
+   "kind": "selection",
+   "prominent": 504,
+   "min": 1.4,
+   "median": 1.408,
+   "max": 1.442
+  },
+  {
+   "role": "sel.worktree-accent-vs-worktree",
+   "kind": "selection",
+   "prominent": 504,
+   "min": 1.4,
+   "median": 1.409,
+   "max": 1.432
+  },
+  {
+   "role": "sel.worktree-active-vs-worktree",
+   "kind": "selection",
+   "prominent": 504,
+   "min": 1.783,
+   "median": 1.91,
+   "max": 1.956
+  },
+  {
+   "role": "sel.worktree-active-vs-accent",
+   "kind": "selection",
+   "prominent": 504,
+   "min": 1.272,
+   "median": 1.358,
+   "max": 2.734
+  },
+  {
+   "role": "sel.sidebar-accent-vs-accent",
+   "kind": "selection",
+   "prominent": 504,
+   "min": 1.24,
+   "median": 1.39,
+   "max": 2.298
+  },
+  {
+   "role": "sel.editor-selection-vs-editor",
+   "kind": "selection",
+   "prominent": 504,
+   "min": 1.615,
+   "median": 1.97,
+   "max": 3.653
+  },
+  {
+   "role": "focus.ring-vs-frame",
+   "kind": "ring",
+   "prominent": 504,
+   "min": 4.201,
+   "median": 5.431,
+   "max": 11.505
+  },
+  {
+   "role": "focus.ring-vs-card",
+   "kind": "ring",
+   "prominent": 504,
+   "min": 3.39,
+   "median": 4.671,
+   "max": 11.505
+  },
+  {
+   "role": "focus.ring-vs-editor",
+   "kind": "ring",
+   "prominent": 504,
+   "min": 4.346,
+   "median": 6.762,
+   "max": 14.371
+  },
+  {
+   "role": "focus.ring-vs-popover",
+   "kind": "ring",
+   "prominent": 504,
+   "min": 3.001,
+   "median": 6.243,
+   "max": 11.505
+  },
+  {
+   "role": "focus.ring-vs-tab-active",
+   "kind": "ring",
+   "prominent": 504,
+   "min": 3,
+   "median": 3.018,
+   "max": 10.705
+  },
+  {
+   "role": "focus.sidebar-ring-vs-sidebar",
+   "kind": "ring",
+   "prominent": 504,
+   "min": 3.619,
+   "median": 4.254,
+   "max": 11.505
+  },
+  {
+   "role": "focus.worktree-ring-vs-worktree",
+   "kind": "ring",
+   "prominent": 504,
+   "min": 3.414,
+   "median": 4.255,
+   "max": 11.505
+  },
+  {
+   "role": "border.border-vs-frame",
+   "kind": "border",
+   "prominent": 504,
+   "min": 1.55,
+   "median": 1.938,
+   "max": 2.467
+  },
+  {
+   "role": "border.border-vs-card",
+   "kind": "border",
+   "prominent": 504,
+   "min": 1.55,
+   "median": 1.56,
+   "max": 1.934
+  },
+  {
+   "role": "border.input-vs-frame",
+   "kind": "border",
+   "prominent": 504,
+   "min": 1.85,
+   "median": 2.31,
+   "max": 2.925
+  },
+  {
+   "role": "border.floating-vs-popover",
+   "kind": "border",
+   "prominent": 504,
+   "min": 2,
+   "median": 2.022,
+   "max": 3.168
+  },
+  {
+   "role": "border.menu-separator-vs-popover",
+   "kind": "border",
+   "prominent": 504,
+   "min": 1.55,
+   "median": 1.557,
+   "max": 1.653
+  },
+  {
+   "role": "border.split-divider-vs-frame",
+   "kind": "border",
+   "prominent": 504,
+   "min": 1.752,
+   "median": 2.267,
+   "max": 2.467
+  },
+  {
+   "role": "border.split-divider-hover-vs-divider",
+   "kind": "border",
+   "prominent": 504,
+   "min": 1.696,
+   "median": 1.76,
+   "max": 6.54
+  },
+  {
+   "role": "border.sidebar-border-vs-sidebar",
+   "kind": "border",
+   "prominent": 504,
+   "min": 1.55,
+   "median": 1.558,
+   "max": 1.653
+  },
+  {
+   "role": "border.worktree-border-vs-worktree",
+   "kind": "border",
+   "prominent": 504,
+   "min": 1.55,
+   "median": 1.558,
+   "max": 1.653
+  },
+  {
+   "role": "border.worktree-section-divider",
+   "kind": "border",
+   "prominent": 504,
+   "min": 1.55,
+   "median": 1.558,
+   "max": 1.653
+  },
+  {
+   "role": "border.worktree-active-border",
+   "kind": "border",
+   "prominent": 504,
+   "min": 3,
+   "median": 3.018,
+   "max": 10.792
+  },
+  {
+   "role": "text.fg-on-frame",
+   "kind": "text",
+   "prominent": 504,
+   "min": 7.279,
+   "median": 11.332,
+   "max": 17.404
+  },
+  {
+   "role": "text.muted-on-frame",
+   "kind": "text",
+   "prominent": 504,
+   "min": 5.792,
+   "median": 6.94,
+   "max": 13.166
+  },
+  {
+   "role": "text.fg-on-editor",
+   "kind": "text",
+   "prominent": 504,
+   "min": 8.78,
+   "median": 14.112,
+   "max": 21
+  },
+  {
+   "role": "text.muted-on-editor",
+   "kind": "text",
+   "prominent": 504,
+   "min": 5.792,
+   "median": 8.099,
+   "max": 16.826
+  },
+  {
+   "role": "text.fg-on-card",
+   "kind": "text",
+   "prominent": 504,
+   "min": 5.869,
+   "median": 9.167,
+   "max": 17.404
+  },
+  {
+   "role": "text.muted-on-card",
+   "kind": "text",
+   "prominent": 504,
+   "min": 5.063,
+   "median": 5.865,
+   "max": 10.489
+  },
+  {
+   "role": "text.fg-on-popover",
+   "kind": "text",
+   "prominent": 504,
+   "min": 4.806,
+   "median": 11.034,
+   "max": 20.797
+  },
+  {
+   "role": "text.muted-on-popover",
+   "kind": "text",
+   "prominent": 504,
+   "min": 4.505,
+   "median": 7.862,
+   "max": 10.833
+  },
+  {
+   "role": "text.fg-on-sidebar",
+   "kind": "text",
+   "prominent": 504,
+   "min": 5.011,
+   "median": 6.726,
+   "max": 17.404
+  },
+  {
+   "role": "text.muted-on-sidebar",
+   "kind": "text",
+   "prominent": 504,
+   "min": 5.011,
+   "median": 5.8,
+   "max": 10.489
+  },
+  {
+   "role": "text.fg-on-worktree",
+   "kind": "text",
+   "prominent": 504,
+   "min": 5.611,
+   "median": 8.872,
+   "max": 17.404
+  },
+  {
+   "role": "text.fg-on-worktree-active",
+   "kind": "text",
+   "prominent": 504,
+   "min": 4.602,
+   "median": 4.663,
+   "max": 15.554
+  },
+  {
+   "role": "text.tab-active-fg",
+   "kind": "text",
+   "prominent": 504,
+   "min": 4.601,
+   "median": 6.135,
+   "max": 16.577
+  },
+  {
+   "role": "text.tab-inactive-fg",
+   "kind": "text",
+   "prominent": 504,
+   "min": 4.577,
+   "median": 6.59,
+   "max": 13.258
+  },
+  {
+   "role": "text.accent-fg-on-accent",
+   "kind": "text",
+   "prominent": 504,
+   "min": 4.612,
+   "median": 8.964,
+   "max": 13.224
+  },
+  {
+   "role": "text.sidebar-accent-fg",
+   "kind": "text",
+   "prominent": 504,
+   "min": 4.772,
+   "median": 6.433,
+   "max": 12.201
+  },
+  {
+   "role": "text.worktree-accent-fg",
+   "kind": "text",
+   "prominent": 504,
+   "min": 4.633,
+   "median": 6.307,
+   "max": 12.201
+  },
+  {
+   "role": "text.fg-on-editor-selection",
+   "kind": "text",
+   "prominent": 504,
+   "min": 4.585,
+   "median": 5.997,
+   "max": 10.573
+  },
+  {
+   "role": "text.primary-fg",
+   "kind": "text",
+   "prominent": 504,
+   "min": 4.682,
+   "median": 5.706,
+   "max": 14.371
+  },
+  {
+   "role": "text.secondary-fg",
+   "kind": "text",
+   "prominent": 504,
+   "min": 6.492,
+   "median": 11.726,
+   "max": 19.384
+  },
+  {
+   "role": "text.host-badge-fg",
+   "kind": "text",
+   "prominent": 504,
+   "min": 4.677,
+   "median": 6.533,
+   "max": 12.556
+  },
+  {
+   "role": "status.link-on-editor",
+   "kind": "status",
+   "prominent": 504,
+   "min": 4.5,
+   "median": 4.544,
+   "max": 14.371
+  },
+  {
+   "role": "status.link-vs-foreground",
+   "kind": "hue",
+   "prominent": 504,
+   "min": 18.3,
+   "median": 46.6,
+   "max": 101.9
+  },
+  {
+   "role": "status.git-added",
+   "kind": "status",
+   "prominent": 504,
+   "min": 3,
+   "median": 3.031,
+   "max": 14.735
+  },
+  {
+   "role": "status.git-modified",
+   "kind": "status",
+   "prominent": 504,
+   "min": 3.001,
+   "median": 3.029,
+   "max": 13.815
+  },
+  {
+   "role": "status.git-deleted",
+   "kind": "status",
+   "prominent": 504,
+   "min": 3,
+   "median": 3.024,
+   "max": 8.996
+  },
+  {
+   "role": "status.git-renamed",
+   "kind": "status",
+   "prominent": 504,
+   "min": 3,
+   "median": 3.031,
+   "max": 10.288
+  },
+  {
+   "role": "status.git-untracked",
+   "kind": "status",
+   "prominent": 504,
+   "min": 3,
+   "median": 3.025,
+   "max": 11.786
+  },
+  {
+   "role": "status.git-copied",
+   "kind": "status",
+   "prominent": 504,
+   "min": 3,
+   "median": 3.036,
+   "max": 15.003
+  },
+  {
+   "role": "status.git-ignored",
+   "kind": "status",
+   "prominent": 504,
+   "min": 3,
+   "median": 3.032,
+   "max": 7.879
+  },
+  {
+   "role": "status.diff-added-row",
+   "kind": "status",
+   "weak": 276,
+   "absent": 228,
+   "min": 1.159,
+   "median": 1.201,
+   "max": 1.571
+  },
+  {
+   "role": "status.diff-removed-row",
+   "kind": "status",
+   "weak": 435,
+   "absent": 69,
+   "min": 1.173,
+   "median": 1.213,
+   "max": 1.717
+  },
+  {
+   "role": "status.diff-added-vs-removed",
+   "kind": "hue",
+   "prominent": 504,
+   "min": 12.6,
+   "median": 14.2,
+   "max": 26.4
+  },
+  {
+   "role": "status.diff-added-gutter",
+   "kind": "status",
+   "weak": 504,
+   "min": 1.353,
+   "median": 1.462,
+   "max": 2.5
+  },
+  {
+   "role": "status.diff-removed-gutter",
+   "kind": "status",
+   "weak": 504,
+   "min": 1.384,
+   "median": 1.485,
+   "max": 2.631
+  },
+  {
+   "role": "status.diff-added-emphasis",
+   "kind": "status",
+   "weak": 399,
+   "absent": 105,
+   "min": 1.168,
+   "median": 1.219,
+   "max": 1.744
+  },
+  {
+   "role": "hue.git-added-vs-modified",
+   "kind": "hue",
+   "prominent": 504,
+   "min": 13.1,
+   "median": 59,
+   "max": 145.1
+  },
+  {
+   "role": "hue.git-added-vs-deleted",
+   "kind": "hue",
+   "prominent": 504,
+   "min": 16.2,
+   "median": 58,
+   "max": 136.6
+  },
+  {
+   "role": "hue.git-added-vs-renamed",
+   "kind": "hue",
+   "prominent": 504,
+   "min": 13.5,
+   "median": 54.9,
+   "max": 156.4
+  },
+  {
+   "role": "hue.git-added-vs-untracked",
+   "kind": "hue",
+   "prominent": 504,
+   "min": 13.1,
+   "median": 67.2,
+   "max": 132.3
+  },
+  {
+   "role": "hue.git-added-vs-copied",
+   "kind": "hue",
+   "prominent": 504,
+   "min": 13,
+   "median": 14,
+   "max": 46.5
+  },
+  {
+   "role": "hue.git-added-vs-ignored",
+   "kind": "hue",
+   "prominent": 504,
+   "min": 13.1,
+   "median": 42.8,
+   "max": 115.2
+  },
+  {
+   "role": "hue.git-modified-vs-deleted",
+   "kind": "hue",
+   "prominent": 504,
+   "min": 13.1,
+   "median": 40.6,
+   "max": 100.6
+  },
+  {
+   "role": "hue.git-modified-vs-renamed",
+   "kind": "hue",
+   "prominent": 504,
+   "min": 13.2,
+   "median": 36.9,
+   "max": 136.9
+  },
+  {
+   "role": "hue.git-modified-vs-untracked",
+   "kind": "hue",
+   "prominent": 504,
+   "min": 27.3,
+   "median": 63.3,
+   "max": 118.6
+  },
+  {
+   "role": "hue.git-modified-vs-copied",
+   "kind": "hue",
+   "prominent": 504,
+   "min": 15.3,
+   "median": 52.7,
+   "max": 132.2
+  },
+  {
+   "role": "hue.git-modified-vs-ignored",
+   "kind": "hue",
+   "prominent": 504,
+   "min": 26,
+   "median": 68.3,
+   "max": 122.3
+  },
+  {
+   "role": "hue.git-deleted-vs-renamed",
+   "kind": "hue",
+   "prominent": 504,
+   "min": 13.4,
+   "median": 37.4,
+   "max": 115.3
+  },
+  {
+   "role": "hue.git-deleted-vs-untracked",
+   "kind": "hue",
+   "prominent": 504,
+   "min": 16.1,
+   "median": 56.1,
+   "max": 113.4
+  },
+  {
+   "role": "hue.git-deleted-vs-copied",
+   "kind": "hue",
+   "prominent": 504,
+   "min": 13,
+   "median": 50.1,
+   "max": 131.9
+  },
+  {
+   "role": "hue.git-deleted-vs-ignored",
+   "kind": "hue",
+   "prominent": 504,
+   "min": 19.5,
+   "median": 50.7,
+   "max": 92.3
+  },
+  {
+   "role": "hue.git-renamed-vs-untracked",
+   "kind": "hue",
+   "prominent": 504,
+   "min": 13.2,
+   "median": 54,
+   "max": 112.4
+  },
+  {
+   "role": "hue.git-renamed-vs-copied",
+   "kind": "hue",
+   "prominent": 504,
+   "min": 13,
+   "median": 44.5,
+   "max": 143.8
+  },
+  {
+   "role": "hue.git-renamed-vs-ignored",
+   "kind": "hue",
+   "prominent": 504,
+   "min": 13.3,
+   "median": 51.3,
+   "max": 127.5
+  },
+  {
+   "role": "hue.git-untracked-vs-copied",
+   "kind": "hue",
+   "prominent": 504,
+   "min": 13,
+   "median": 65.8,
+   "max": 127.1
+  },
+  {
+   "role": "hue.git-untracked-vs-ignored",
+   "kind": "hue",
+   "prominent": 504,
+   "min": 13.6,
+   "median": 40.1,
+   "max": 102
+  },
+  {
+   "role": "hue.git-copied-vs-ignored",
+   "kind": "hue",
+   "prominent": 504,
+   "min": 18.7,
+   "median": 45.7,
+   "max": 103.9
+  }
+ ]
+}

@@ -11,30 +11,29 @@ export const textPairs = [
   ['card', 'card-foreground'], ['popover', 'popover-foreground'],
   ['primary', 'primary-foreground'], ['secondary', 'secondary-foreground'],
   ['muted', 'muted-foreground'], ['accent', 'accent-foreground'],
-  ['sidebar', 'sidebar-foreground'], ['sidebar-primary', 'sidebar-primary-foreground'],
-  ['sidebar-accent', 'sidebar-accent-foreground'],
+  ['sidebar', 'sidebar-foreground'], ['sidebar-accent', 'sidebar-accent-foreground'],
+  ['host-badge', 'host-badge-foreground'],
   ['worktree-sidebar', 'worktree-sidebar-foreground'],
   ['worktree-sidebar-accent', 'worktree-sidebar-accent-foreground'],
   ['worktree-sidebar-active', 'worktree-sidebar-foreground'],
   ['tab-active', 'tab-active-foreground'], ['tab-inactive', 'tab-inactive-foreground'],
   ['tab-inactive', 'tab-active-foreground'], ['editor-surface', 'text-link']
 ];
-const rings = [['ring', 'background'], ['sidebar-ring', 'sidebar'], ['worktree-sidebar-ring', 'worktree-sidebar'],
-  ['tab-active-indicator', 'tab-active'], ['tab-active-indicator', 'sidebar']];
+// Orca 1.4.313 has exactly three rings; --tab-active-indicator is deprecated and has no consumer.
+const rings = [['ring', 'background'], ['sidebar-ring', 'sidebar'], ['worktree-sidebar-ring', 'worktree-sidebar']];
 // Tokens added for the JetBrains look (Orca plugin-theme-contrast-rules.ts); diff backgrounds only where a JetBrains scheme defines them.
 const gitStatuses = ['added', 'modified', 'deleted', 'renamed', 'untracked', 'copied', 'ignored'];
 export const jetbrainsTokens = ['floating-border', 'menu-separator', 'worktree-sidebar-section-divider', 'worktree-sidebar-active', 'worktree-sidebar-active-border', 'tab-bar', 'tab-active',
-  'tab-active-foreground', 'tab-active-indicator', 'tab-inactive', 'tab-inactive-foreground', 'split-divider',
-  'split-divider-hover', 'text-link', 'editor-selection', ...gitStatuses.map(s => `git-decoration-${s}`)].map(k => `--${k}`);
+  'tab-active-foreground', 'tab-inactive', 'tab-inactive-foreground', 'split-divider',
+  'split-divider-hover', 'text-link', 'host-badge', 'host-badge-foreground', ...gitStatuses.map(s => `git-decoration-${s}`)].map(k => `--${k}`);
 // Orca derives diff colors from the git decorations when a theme omits the hue, which is what
 // happens where no hue survives the row and chat tints Orca derives from it (see repairDiff).
-const optionalTokens = ['--diff-added', '--diff-removed', '--diff-added-background', '--diff-removed-background'];
+const optionalTokens = ['--diff-added', '--diff-removed', '--diff-added-background', '--diff-removed-background', '--editor-selection'];
 export const tokens = ['background', 'editor-surface', 'foreground', 'card', 'card-foreground',
   'popover', 'popover-foreground', 'primary', 'primary-foreground', 'secondary',
   'secondary-foreground', 'muted', 'muted-foreground', 'accent', 'accent-foreground',
   'border', 'input', 'ring', 'chart-1', 'chart-2', 'chart-3', 'chart-4', 'chart-5',
-  'sidebar', 'sidebar-foreground', 'sidebar-primary', 'sidebar-primary-foreground',
-  'sidebar-accent', 'sidebar-accent-foreground', 'sidebar-border', 'sidebar-ring',
+  'sidebar', 'sidebar-foreground', 'sidebar-accent', 'sidebar-accent-foreground', 'sidebar-border', 'sidebar-ring',
   'worktree-sidebar', 'worktree-sidebar-foreground', 'worktree-sidebar-accent',
   'worktree-sidebar-accent-foreground', 'worktree-sidebar-border', 'worktree-sidebar-ring'].map(k => `--${k}`);
 const ansi = ['black', 'red', 'green', 'yellow', 'blue', 'magenta', 'cyan', 'white',
@@ -91,9 +90,10 @@ for (const entry of apps) {
     `${entry.label}: the 37 base tokens plus the JetBrains chrome tokens`);
   for (const [k, v] of Object.entries(t)) check(k === '--editor-selection' ? /^#[0-9a-f]{8}$/i.test(v) : /^#[0-9a-f]{6}$/i.test(v),
     `${entry.label}: ${k} must be ${k === '--editor-selection' ? 'translucent' : 'opaque'} hex`);
-  const sel = t['--editor-selection'], alpha = parseInt(sel.slice(7), 16) / 255;
-  check(alpha < 1, `${entry.label}: editor selection must stay translucent for find matches`);
-  for (const f of [1, 0.5]) {
+  const sel = t['--editor-selection'];
+  const alpha = sel ? parseInt(sel.slice(7), 16) / 255 : 0;
+  check(!sel || alpha < 1, `${entry.label}: editor selection must stay translucent for find matches`);
+  for (const f of sel ? [1, 0.5] : []) {
     const painted = '#' + rgb(t['--editor-surface']).map((v, i) => Math.round(v + (rgb(sel)[i] - v) * alpha * f).toString(16).padStart(2, '0')).join('');
     check(contrast(painted, t['--foreground']) >= 4.5, `${entry.label}: selected text readable at ${f * 100}% selection opacity`);
   }
@@ -115,8 +115,12 @@ for (const entry of apps) {
     const value = t[`--${key}`];
     check(contrast(value, t['--foreground']) >= 4.5, `${entry.label}: ${key} text contrast`);
     check(contrast(value, t['--muted-foreground']) >= 4.5, `${entry.label}: ${key} muted text contrast`);
-    check(app.base === 'light' ? luminance(value) > 0.45 : luminance(value) < 0.16,
-      `${entry.label}: ${key} must stay within a cohesive ${app.base} surface range`);
+    // docs/design/state-contract.md: one 1.22:1 step per plane, and at most three steps, so
+    // the planes read as planes without the window drifting off the mode. Islands' own
+    // guideline is ~1.7:1 for three layers; Orca measures nine layer pairs at 1.2:1 each,
+    // which needs a fourth plane, hence 2.05.
+    const spread = contrast(value, t['--editor-surface']);
+    check(spread <= 2.05, `${entry.label}: ${key} is ${spread.toFixed(2)}:1 off the editor, past the contract's 2.05:1 stack`);
   }
   const sorted = surfaces.map(k => t[`--${k}`]).sort((a, b) => luminance(a) - luminance(b));
   check(new Set(sorted).size >= 2, `${entry.label}: needs layered surfaces`);
