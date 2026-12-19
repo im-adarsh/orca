@@ -31,23 +31,52 @@ The newer catalog includes **im Studio File Icons** (JetBrains-style, four varia
 
 Pick the same `im-herdr-…` name for app and terminal, then apply [the herdr setup checklist](presets/herdr-setup.json): JetBrains Mono for the IDE font too, Inactive Pane Opacity 80% (Orca has no focused-pane outline), Window Blur off, Default sidebar. Themes can color dividers. Orca controls the pane shape and corner radius. Details: [plugins/herdr-style](plugins/herdr-style/README.md).
 
-## Selection and focus
+## What every theme guarantees
 
-All 504 themes use their own accent for the active tab, selected file and current workspace. The workspace gets a separate outline. The active tab has a stronger label and a colored fill. Focus rings and hovered split dividers stand out from the surrounding panes.
+All 504 themes ship **the same feature set in their own colours**. If one theme gives the selected
+tab a colour, all of them do. One shared role engine (`scripts/theme-color.mjs`) derives every state
+from each family's own palette, and `npm test` fails if any of 95 roles is not prominent in any
+theme, in any family, mode, tab style or package.
 
-The generator adjusts each palette to keep tab labels at 4.5:1 or better against their backgrounds and the current workspace outline at 3:1 or better. The setup panel uses 6 px corners on controls, 8 px on tabs and 10 px on larger containers. Orca controls the corners of native tabs and panes.
+| | what you get, in the theme's own hues |
+|---|---|
+| **Layers** | seven planes — editor well, window frame, tab strip, file explorer, workspace rail, shell card, overlay — each a 1.22:1 step from the next, and none more than 2.05:1 off the editor. Dark mode puts the chrome *above* the content well, light and paper put grey chrome around a white one, the way GoLand's Islands does. |
+| **Active tab** | an accent-filled pill, 1.45:1 against the strip (1.92:1 in Filled), in every mode. Orca 1.4.313 hardcodes the pill's border to transparent and ignores `--tab-active-indicator`, so the fill carries the whole signal. |
+| **Inactive tab** | a recessed chip, 1.24:1 from the strip, so the resting pill and its 5% hover wash are both visible. Previously the resting pill was invisible in all 504 themes. |
+| **Selected rows** | accent-hued in every sidebar and list, and each region tints its own surface, so the menu selection and the file-explorer row are never the same colour. The row Orca actually paints — composited at 70–80% — still clears 1.2:1. |
+| **Current workspace** | its own fill, 1.9:1 off the rail and 1.24:1 away from hover, with a border that is visible **against that fill** rather than painted at the same value. |
+| **Focus rings** | all three rings at 3:1 on every surface they can land on, including the tab pill — a full point above Orca's own 2:1 floor. |
+| **Borders** | every divider set explicitly, 1.55:1 structural, 1.85:1 on inputs, 2:1 on floating edges. No theme inherits Orca's default edge any more. |
+| **Text** | foreground and muted at 4.5:1 on all seven planes, with headroom for the selection fills to come, plus readable labels on hovered and unfocused tabs. |
+| **Status hues** | all 21 git pairs at least ΔE 13 apart — `added` and `copied` were identical in all 504 themes before — and added-versus-removed diff rows distinguishable by **hue**, judged on CIE ΔE rather than on contrast alone. |
+
+The flat **herdr** families keep their single surface by design: only their nine layer roles are
+exempt, and their selection, borders, focus, text and status all meet the contract. Hover and
+selected cannot be separated in the sidebars — Orca reads one token for both states at an alpha the
+component picks — and rounded corners are fixed by Orca; both are listed with their evidence in
+[docs/design/state-contract.md](docs/design/state-contract.md) and
+[docs/design/evidence-index.md](docs/design/evidence-index.md). Rounded corners depend on upstream
+[stablyai/orca#71361](https://github.com/stablyai/orca/issues/71361).
 
 ## Tab style and mode
 
-Every family in **im Theme Collection** and **im Herdr-style Themes** is also available with a different tab treatment and in a different mode, referenced from GoLand's latest Islands UI. Those variants ship as extra plugins because Orca allows at most 64 themes per plugin — the two original packages, their plugin ids and all their theme ids are untouched, so an existing selection keeps working.
+Every family in **im Theme Collection** and **im Herdr-style Themes** is also available with a
+different tab treatment and in a different mode, referenced from GoLand's latest Islands UI. Those
+variants ship as extra plugins because Orca allows at most 64 themes per plugin — the two original
+packages, their plugin ids and all their theme ids are untouched, so an existing selection keeps
+working.
 
-Orca 1.4.312 ignores the legacy underline token. The **Underline** name remains for compatibility. See the [renderer findings](docs/rea/theme-states.md).
+Orca 1.4.313 ignores `--tab-active-indicator` and hardcodes the tab pill's border to transparent,
+so there is no underline left to draw. The style **id** is still `underline`, so nobody loses the
+theme they picked, but the display name is now **Pill** and that cell is the Islands pill. See
+[docs/design/evidence-index.md](docs/design/evidence-index.md) for where that was read in the
+shipped build.
 
-| Style | Active tab | Tab strip |
+| Style (id) | Active tab | Tab strip |
 |---|---|---|
-| Underline | subtle accent fill | the theme's frame color |
-| Filled | accent-tinted fill, like Islands' selected tab | the theme's frame color |
-| Tinted bar | accent fill | tinted toward the theme accent |
+| **Pill** (`underline`) | accent fill at 1.45:1, the Islands pill | the plain plane |
+| **Filled** (`filled`) | the loudest accent fill, 1.92:1 | the plain plane |
+| **Tinted Bar** (`tinted`) | accent fill at 1.45:1 | 30% accent, at the plane's own luminance so the strip keeps its layer |
 
 **Modes:** `dark`, `light` and `paper` — a warm, low-glare light reading surface in the spirit of `im-paper`.
 
@@ -55,11 +84,15 @@ Orca 1.4.312 ignores the legacy underline token. The **Underline** name remains 
 
 | | Dark | Light | Paper |
 |---|---|---|---|
-| **Underline** | im Themes · Underline Dark | im Themes · Underline Light | im Themes · Underline Paper |
+| **Pill** | im Themes · Pill Dark | im Themes · Pill Light | im Themes · Pill Paper |
 | **Filled** | im Themes · Filled Dark | im Themes · Filled Light | im Themes · Filled Paper |
-| **Tinted bar** | im Themes · Tinted Dark | im Themes · Tinted Light | im Themes · Tinted Paper |
+| **Tinted Bar** | im Themes · Tinted Bar Dark | im Themes · Tinted Bar Light | im Themes · Tinted Bar Paper |
 
-For example `im-tokyo-night-filled-paper` is Tokyo Night's palette on a warm paper surface with an accent-filled active tab, and lives in **im Themes · Filled Paper**. Pick the same name for the app theme and the terminal theme. The underline + the family's own mode is what the two original packages already ship, so those cells are absent from the variant plugins (Underline Dark holds the 23 families that ship light, Underline Light the 33 that ship dark).
+For example `im-tokyo-night-filled-paper` is Tokyo Night's palette on a warm paper surface with the
+loudest accent fill on the active tab, and lives in **im Themes · Filled Paper**. Pick the same name
+for the app theme and the terminal theme. The `underline` style in the family's own mode is what the
+two original packages already ship, so those cells are absent from the variant plugins (Pill Dark
+holds the 23 families that ship light, Pill Light the 33 that ship dark).
 
 Where a family has no theme in the mode you picked, the variant is **derived**: the surfaces are rebuilt from that family's own accent and surface tint, and its hues, code colors and ANSI colors are re-lifted to Orca's contrast floors for the new editor surface. The name still carries the mode; `docs/tab-variant-adaptations.json` records which themes are derived and how the Islands keys map onto Orca tokens.
 

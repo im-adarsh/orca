@@ -71,8 +71,8 @@ for(const {id,title,colors:c} of palettes){
  void title;
 }
 assert.equal(themes.length,17);
-const manifest={manifestVersion:2,id:'herdr-style',name:'im Herdr-style Themes',version:'1.1.0',execution:'data',
- description:'17 flat, single-surface app and terminal themes from herdr\'s built-in palettes, with accent-filled active tabs and bundled JetBrains Mono. Not affiliated with herdr.',
+const manifest={manifestVersion:2,id:'herdr-style',name:'im Herdr-style Themes',version:'1.2.0',execution:'data',
+ description:'17 flat, single-surface app and terminal themes from herdr\'s built-in palettes. One state contract: an accent-filled active tab pill, a recessed resting pill, accent row selection, a bordered current workspace, visible dividers and focus rings, and git statuses kept apart by hue. Bundled JetBrains Mono. Not affiliated with herdr.',
  license:'MIT AND Apache-2.0',repository:'https://github.com/im-adarsh/orca',engines:{orca:'>=1.4.253'},
  contributes:{themes,terminalThemes:terminals,
   fonts:[{family:'JetBrains Mono',faces:[{path:'fonts/JetBrainsMono-Variable.woff2',weight:'100 800'},{path:'fonts/JetBrainsMono-Italic-Variable.woff2',weight:'100 800',style:'italic'}]}]},

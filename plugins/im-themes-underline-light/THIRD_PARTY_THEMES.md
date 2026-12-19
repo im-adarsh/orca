@@ -1,6 +1,6 @@
 # Third-party palette acknowledgements
 
-**im Themes · Underline Light** contains 33 app and terminal themes derived from the palettes of two other packages in this
+**im Themes · Pill Light** contains 33 app and terminal themes derived from the palettes of two other packages in this
 repository, **im Theme Collection** and **im Herdr-style Themes**. Only the tab treatment and the mode
 differ; the colours still come from the sources below. Original themes remain the work of their authors.
 These adaptations are independent and are not endorsed by the original projects. No original application

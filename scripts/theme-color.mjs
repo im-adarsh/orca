@@ -186,7 +186,7 @@ export function applyText(t, dark) {
 export const TAB_STYLES = {
   underline: { label: 'Pill', strip: 0, active: 1.45 },      // id kept; the Islands pill
   filled: { label: 'Filled', strip: 0, active: 1.92 },       // the loudest fill
-  tinted: { label: 'Tinted bar', strip: 0.3, active: 1.45 }  // 30% accent in the strip itself
+  tinted: { label: 'Tinted Bar', strip: 0.3, active: 1.45 }  // 30% accent in the strip itself
 };
 export const TAB_INACTIVE_SEPARATION = 1.24;
 

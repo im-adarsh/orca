@@ -82,7 +82,7 @@ Fill only (§0). Accent-hued, prominent in **every** mode, and the three styles 
 |---|---|---|---|
 | `underline` | **Pill** | the plain plane | **1.45:1** |
 | `filled` | **Filled** | the plain plane | **1.92:1** |
-| `tinted` | **Tinted bar** | 30% accent at the plane's own luminance | **1.45:1** |
+| `tinted` | **Tinted Bar** | 30% accent at the plane's own luminance | **1.45:1** |
 
 The ids `underline`, `filled` and `tinted` are frozen so nobody loses the theme they picked; only
 the display names and descriptions changed. "Underline" has not drawn an underline since Orca

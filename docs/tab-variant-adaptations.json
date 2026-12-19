@@ -22,7 +22,7 @@
   "packages": [
     {
       "id": "im-themes-underline-dark",
-      "name": "im Themes · Underline Dark",
+      "name": "im Themes · Pill Dark",
       "path": "plugins/im-themes-underline-dark",
       "style": "underline",
       "mode": "dark",
@@ -31,7 +31,7 @@
     },
     {
       "id": "im-themes-underline-light",
-      "name": "im Themes · Underline Light",
+      "name": "im Themes · Pill Light",
       "path": "plugins/im-themes-underline-light",
       "style": "underline",
       "mode": "light",
@@ -40,7 +40,7 @@
     },
     {
       "id": "im-themes-underline-paper",
-      "name": "im Themes · Underline Paper",
+      "name": "im Themes · Pill Paper",
       "path": "plugins/im-themes-underline-paper",
       "style": "underline",
       "mode": "paper",
@@ -76,7 +76,7 @@
     },
     {
       "id": "im-themes-tinted-dark",
-      "name": "im Themes · Tinted Dark",
+      "name": "im Themes · Tinted Bar Dark",
       "path": "plugins/im-themes-tinted-dark",
       "style": "tinted",
       "mode": "dark",
@@ -85,7 +85,7 @@
     },
     {
       "id": "im-themes-tinted-light",
-      "name": "im Themes · Tinted Light",
+      "name": "im Themes · Tinted Bar Light",
       "path": "plugins/im-themes-tinted-light",
       "style": "tinted",
       "mode": "light",
@@ -94,7 +94,7 @@
     },
     {
       "id": "im-themes-tinted-paper",
-      "name": "im Themes · Tinted Paper",
+      "name": "im Themes · Tinted Bar Paper",
       "path": "plugins/im-themes-tinted-paper",
       "style": "tinted",
       "mode": "paper",
